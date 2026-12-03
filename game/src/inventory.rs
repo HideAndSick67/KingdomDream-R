@@ -29,6 +29,9 @@ use crate::item::{Item, ItemLayer, size_weight};
 use crate::popups::{PopupType, PopupWorldExt};
 use crate::whitelist::EntityWhitelist;
 
+#[path = "_KD/inventory_flags.rs"]
+mod kd_inventory_flags;
+
 /// Наибольший размер предмета, который влезает в карман (`PocketableItemSize`).
 pub const POCKETABLE_ITEM_SIZE: &str = "Small";
 
@@ -78,6 +81,7 @@ impl SlotFlags {
             .iter()
             .find(|(known, _)| known.eq_ignore_ascii_case(name))
             .map(|(_, bits)| *bits)
+            .or_else(|| kd_inventory_flags::named(name))
             .or_else(|| name.parse().ok())
     }
 
