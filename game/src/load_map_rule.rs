@@ -50,6 +50,7 @@ fn added(world: &mut World, rule: Entity) {
         let options = MapLoadOptions {
             initialize: true,
             map_id: None,
+            z: 0,
         };
         crate::map_commands::load_map_path(world, &crate::stations::resource_path(path), options)
             .and_then(|report| {

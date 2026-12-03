@@ -1118,6 +1118,7 @@ fn load_map_report(
     let options = astrocore_map::MapLoadOptions {
         initialize,
         map_id: None,
+        z: 0,
     };
     let report = match crate::map_commands::load_map_path(world, path, options) {
         Ok(report) => report,
@@ -1138,14 +1139,62 @@ pub fn load_game_map(
     game_map: &GameMap,
     initialize: bool,
 ) -> Option<(MapId, Vec<Entity>)> {
+    let levels = (|| {
+        let Some(pair) = crate::kd::levels::first_pair(game_map)? else {
+            return Ok(None);
+        };
+        let floor = crate::kd::levels::read_floor(world, &pair)?;
+        Ok::<_, String>(Some((pair, floor)))
+    })();
+    let levels = match levels {
+        Ok(levels) => levels,
+        Err(error) => {
+            eprintln!("карта {}: {error}", game_map.id);
+            return None;
+        }
+    };
     let path = crate::stations::resource_path(&game_map.map_path);
     let report = load_map_report(world, &path, initialize)?;
     let (map_entity, map_id) = report.maps.first().copied()?;
     if let Some(mut meta) = world.get_mut::<MetaData>(map_entity) {
         meta.name = Some(game_map.map_name.clone());
     }
-    setup_stations(world, game_map, &report.grids, None);
-    Some((map_id, report.grids))
+    let mut grids = report.grids.clone();
+    if let Some((pair, floor)) = levels {
+        let attach = (|| {
+            crate::kd::levels::require_complete(&report)?;
+            let base = report
+                .grids
+                .iter()
+                .copied()
+                .find(|&grid| {
+                    world
+                        .get::<crate::stations::BecomesStation>(grid)
+                        .is_some_and(|station| station.id == pair.station)
+                })
+                .ok_or("Vicho: базовый грид станции не найден")?;
+            let extra = crate::kd::levels::import_floor(world, map_id, &floor, initialize)?;
+            let stations = setup_stations(world, game_map, &report.grids, None);
+            if let Err(error) = crate::kd::levels::join_station(world, base, &extra) {
+                for station in stations {
+                    world.delete_entity(station);
+                }
+                return Err(error);
+            }
+            Ok::<_, String>(extra)
+        })();
+        match attach {
+            Ok(extra) => grids.extend(extra),
+            Err(error) => {
+                eprintln!("карта {}: {error}", game_map.id);
+                world.delete_entity(map_entity);
+                return None;
+            }
+        }
+    } else {
+        setup_stations(world, game_map, &report.grids, None);
+    }
+    Some((map_id, grids))
 }
 
 // Раунд.

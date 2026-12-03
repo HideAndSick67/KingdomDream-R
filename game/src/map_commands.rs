@@ -132,7 +132,7 @@ fn user_file(world: &World, path: &str) -> Result<PathBuf, String> {
 }
 
 /// Текст файла карты: из данных пользователя, иначе из ресурсов игры.
-fn read_map_file(world: &World, path: &str) -> Result<String, String> {
+pub(crate) fn read_map_file(world: &World, path: &str) -> Result<String, String> {
     if let Ok(file) = user_file(world, path)
         && let Ok(text) = std::fs::read_to_string(&file)
     {
@@ -167,6 +167,7 @@ fn load_map_file(world: &mut World, id: MapId, path: &str) -> Result<usize, Stri
     let options = MapLoadOptions {
         initialize: false,
         map_id: Some(id),
+        z: 0,
     };
     Ok(load_map_path(world, path, options)?.entities)
 }
