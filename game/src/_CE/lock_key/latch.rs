@@ -1,6 +1,6 @@
 //! Направленная защёлка (CESharedLockKeySystem.DirectionalLatch.cs),
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: опционального звука отказа из CEDoorInteractionPopup.
+//! Звук отказа берётся из CEDoorInteractionPopup, если настроен.
 
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
 use astrocore_map::TransformWorldExt;
@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Side,
+    ce::door_popup,
     examine::loc,
     hands::Hands,
     lock::{self, Lock},
@@ -76,6 +77,7 @@ fn add_verb(world: &mut World, target: Entity, event: &mut GetVerbs) {
             };
             let text = loc(world, key, &[]);
             world.popup_entity_for(&text, target, user, PopupType::Small);
+            door_popup::play_sound(world, target);
         } else if locked {
             lock::try_unlock(world, target, user);
         } else {

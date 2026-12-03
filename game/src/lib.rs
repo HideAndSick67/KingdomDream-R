@@ -636,6 +636,7 @@ pub fn install_content(world: &mut World, side: Side) {
     emag::install(world, side);
     lock::install(world, side);
     ce::lock_key::install(world, side);
+    ce::door_popup::install(world, side);
     lights::install(world, side);
     gravity::install(world, side);
     projectiles::install(world, side);
