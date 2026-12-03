@@ -1,7 +1,8 @@
 //! Профили ключей и замков: Content.Shared/_CE/LockKey и Content.Server/_CE/LockKey,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: встраивания замка, отмычек и направленной защёлки.
+//! Нет пока: отмычек и направленной защёлки.
 
+mod embedding;
 mod interaction;
 mod shapes;
 
@@ -71,5 +72,6 @@ pub(crate) fn install(world: &mut World, side: Side) {
     if side.is_server() {
         shapes::install(world);
         interaction::install(world);
+        embedding::install(world);
     }
 }
