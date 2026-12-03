@@ -1,9 +1,10 @@
 //! Профили ключей и замков: Content.Shared/_CE/LockKey и Content.Server/_CE/LockKey,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: отмычек и направленной защёлки.
+//! Нет пока: направленной защёлки и записи опыта вора.
 
 mod embedding;
 mod interaction;
+mod lockpick;
 mod shapes;
 
 use astrocore_audio::{AudioParams, SoundSpecifier};
@@ -69,6 +70,7 @@ pub(crate) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<RandomLock>("CELockRandomShape");
     world.register_net_serde::<Key>();
     world.register_net_serde::<ShapedLock>();
+    lockpick::install(world, side);
     if side.is_server() {
         shapes::install(world);
         interaction::install(world);
