@@ -1,7 +1,9 @@
 //! Опыт от отмычки: Content.Shared/_CE/Thief/CEThiefLockpickEvent.cs,
 //! Content.Shared/_CE/Roles/CEThiefRoleComponent.cs и Content.Server/_CE/Thief/CEThiefPointSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: начислений за кражу/цели и назначения роли при старте раунда.
+//! Нет пока: начислений за кражу и назначения роли при старте раунда.
+
+mod objectives;
 
 use astrocore_ecs::RegistryWorldExt;
 use astrocore_net::NetRegistryWorldExt;
@@ -9,6 +11,7 @@ use bevy_ecs::{component::Component, entity::Entity, world::World};
 use serde::{Deserialize, Serialize};
 
 use crate::{
+    Side,
     fixed_point::FixedPoint2,
     mind::{self, Mind},
     roles,
@@ -48,9 +51,12 @@ pub(super) struct ThiefLockpick {
     pub result: PickResult,
 }
 
-pub(crate) fn install(world: &mut World) {
+pub(crate) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<CeThiefRole>("CEThiefRole");
     world.register_net_serde::<CeThiefRole>();
+    if side.is_server() {
+        objectives::install(world);
+    }
 }
 
 pub(super) fn award_lockpick(world: &mut World, _: Entity, event: &mut ThiefLockpick) {
