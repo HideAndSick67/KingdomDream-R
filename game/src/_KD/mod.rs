@@ -1,6 +1,7 @@
 //! Изолированные модули переноса KingdomDream. Карта и происхождение описаны в levels.
 //! Нет пока: подключение остальных механик КД.
 pub(crate) mod levels;
+mod levels_plan;
 mod floor_hatch;
 
 mod aperture_ambience;

@@ -1139,13 +1139,7 @@ pub fn load_game_map(
     game_map: &GameMap,
     initialize: bool,
 ) -> Option<(MapId, Vec<Entity>)> {
-    let levels = (|| {
-        let Some(pair) = crate::kd::levels::first_pair(game_map)? else {
-            return Ok(None);
-        };
-        let floor = crate::kd::levels::read_floor(world, &pair)?;
-        Ok::<_, String>(Some((pair, floor)))
-    })();
+    let levels = crate::kd::levels::read_all(world, game_map);
     let levels = match levels {
         Ok(levels) => levels,
         Err(error) => {
@@ -1154,13 +1148,13 @@ pub fn load_game_map(
         }
     };
     let path = crate::stations::resource_path(&game_map.map_path);
-    let report = load_map_report(world, &path, initialize)?;
+    let report = load_map_report(world, &path, initialize && levels.is_none())?;
     let (map_entity, map_id) = report.maps.first().copied()?;
     if let Some(mut meta) = world.get_mut::<MetaData>(map_entity) {
         meta.name = Some(game_map.map_name.clone());
     }
     let mut grids = report.grids.clone();
-    if let Some((pair, floor)) = levels {
+    if let Some(input) = levels {
         let attach = (|| {
             crate::kd::levels::require_complete(&report)?;
             let base = report
@@ -1170,16 +1164,19 @@ pub fn load_game_map(
                 .find(|&grid| {
                     world
                         .get::<crate::stations::BecomesStation>(grid)
-                        .is_some_and(|station| station.id == pair.station)
+                        .is_some_and(|station| station.id == input.station)
                 })
                 .ok_or("Vicho: базовый грид станции не найден")?;
-            let extra = crate::kd::levels::import_floor(world, map_id, &floor, initialize)?;
+            let extra = crate::kd::levels::import_floors(world, map_id, &input.floors)?;
             let stations = setup_stations(world, game_map, &report.grids, None);
             if let Err(error) = crate::kd::levels::join_station(world, base, &extra) {
                 for station in stations {
                     world.delete_entity(station);
                 }
                 return Err(error);
+            }
+            if initialize {
+                world.initialize_map(map_entity);
             }
             Ok::<_, String>(extra)
         })();

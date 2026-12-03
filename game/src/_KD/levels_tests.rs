@@ -1,6 +1,7 @@
 //! Юнит-тесты модуля levels для переноса КД.
 
-use super::*;
+use crate::kd::levels_plan::{for_map, ordered};
+use crate::stations::GameMap;
 use std::collections::BTreeMap;
 
 fn map(id: &str) -> GameMap {
@@ -18,7 +19,7 @@ fn map(id: &str) -> GameMap {
 
 #[test]
 fn saltern_stays_on_the_normal_loading_path() {
-    assert!(first_pair(&map("Saltern")).unwrap().is_none());
+    assert!(for_map(&map("Saltern")).unwrap().is_none());
 }
 
 #[test]
@@ -35,9 +36,10 @@ fn vicho_selects_minus_one_by_list_order_not_filename() {
             components: vec![node],
         },
     );
-    let pair = first_pair(&map).unwrap().unwrap();
+    let plan = for_map(&map).unwrap().unwrap();
+    let below = &plan.files.iter().find(|(z, _)| *z == -1).unwrap().1;
     assert_eq!(
-        (pair.station.as_str(), pair.below.as_str()),
+        (plan.station.as_str(), below.as_str()),
         ("Vicho", "Nearest.yml")
     );
     assert_eq!(
@@ -46,6 +48,30 @@ fn vicho_selects_minus_one_by_list_order_not_filename() {
             (-2, "Deep".into()),
             (-1, "Nearest".into()),
             (1, "Upper".into())
+        ]
+    );
+}
+
+
+#[test]
+fn loads_every_original_vicho_floor_except_the_base_file() {
+    let mut map = map("Vicho");
+    map.stations.insert(
+        "Vicho".into(),
+        crate::stations::StationConfig {
+            station_proto: "Station".into(),
+            components: vec![astrocore_data::parse_yaml(
+                "type: CEStationZLevels\nmapsBelow: [/Vicho-1.yml]\nmapsAbove: [/Vicho1.yml, /Vicho2.yml, /Vicho3.yml]"
+            ).unwrap()],
+        },
+    );
+    assert_eq!(
+        for_map(&map).unwrap().unwrap().files,
+        vec![
+            (-1, "Vicho-1.yml".into()),
+            (1, "Vicho1.yml".into()),
+            (2, "Vicho2.yml".into()),
+            (3, "Vicho3.yml".into()),
         ]
     );
 }
