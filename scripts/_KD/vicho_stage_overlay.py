@@ -15,7 +15,8 @@ from shutil import copyfile
 from private_overlay.records import records, write
 from private_overlay.reach import reachable
 from vicho_bundle_paths import assets
-from vicho_bundle_source import safe_output
+from vicho_bundle_source import DONOR, regular_files, safe_output
+from private_overlay.source_assets import original_path, required_defaults
 from vicho_dependencies import index, map_requirements, pack_path, read, vicho_prototype
 
 
@@ -82,9 +83,12 @@ def stage_yaml(output, donor, baseline, build_index, baseline_index, selected):
 
 def stage_assets(output, donor, baseline, build, refs):
     missing = []
+    aliases = {}
     for relative in sorted(refs):
-        src = pack_path(donor, relative)
+        src, original = original_path(donor, relative)
         dest = pack_path(output, relative)
+        if original != relative:
+            aliases[relative] = original
         if src.is_dir():
             if not (src / "meta.json").is_file():
                 missing.append(relative)
@@ -98,7 +102,7 @@ def stage_assets(output, donor, baseline, build, refs):
             copyfile(src, dest)
         elif not any(pack_path(root, relative).exists() for root in (baseline, build)):
             missing.append(relative)
-    return missing
+    return missing, aliases
 
 
 def main():
@@ -107,7 +111,14 @@ def main():
     p.add_argument("baseline", type=Path, help="Resources пригодной ванильной базы")
     p.add_argument("build", type=Path, help="Resources текущего KingdomDream-R")
     p.add_argument("output", type=Path, help="новый каталог вне Git")
+    p.add_argument(
+        "--from-checkout", action="store_true",
+        help="первый аргумент — корень чистой копии KingdomDream закреплённой ревизии",
+    )
     args = p.parse_args()
+    if args.from_checkout:
+        regular_files(args.donor)
+        args.donor = args.donor / "Resources"
     target = safe_output(args.output, args.donor)
     donor, donor_errors = index(args.donor)
     baseline, baseline_errors = index(args.baseline)
@@ -124,8 +135,11 @@ def main():
     for origin, _, data in selected.values():
         if origin == "donor":
             requested_assets.update(assets(data))
-    missing_assets = stage_assets(output, args.donor, args.baseline, args.build, requested_assets)
+            requested_assets.update(required_defaults(data))
+    missing_assets, aliases = stage_assets(output, args.donor, args.baseline, args.build, requested_assets)
     manifest = {
+        "donor_commit": DONOR if args.from_checkout else None,
+        "resource_aliases": aliases,
         "runtime_verified": False,
         "maps": paths,
         "selected": {f"{kind}:{name}": {"origin": src, "file": path}
