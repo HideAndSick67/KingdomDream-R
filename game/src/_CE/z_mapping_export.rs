@@ -28,7 +28,7 @@ fn serialise(world: &mut World, root: Entity) -> Result<Vec<(i16, String)>, Stri
     }
 
     // Подготавливаем снапшоты гридов до сериализации их файловых этажей.
-    crate::decals::write_for_save(world, root);
+    crate::decals::write_for_floor_save(world, root, &floors);
     crate::atmos::write_for_save(world, root);
     floors.into_iter().map(|(z, floor)| {
         let mut saved = world.save_floor(floor, MapSaveOptions::default())

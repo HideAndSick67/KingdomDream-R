@@ -1,6 +1,6 @@
 //! Маппинг Vicho: CEGameMapMappingZNetworkCommand.cs и CEZLevelMappingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления или удаления отдельных этажей.
+//! Все палубы загружаются на один MapId. Нет пока: декалей в нескольких локальных слоях одного грида, добавления или удаления отдельных этажей.
 
 use std::collections::BTreeSet;
 

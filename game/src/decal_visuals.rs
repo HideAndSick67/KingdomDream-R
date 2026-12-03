@@ -105,6 +105,14 @@ fn draw(
         let Some(transform) = world.world_transform(grid) else {
             continue;
         };
+        if transform.level != eye.level {
+            if let Some(mut state) = drawn.remove(&grid) {
+                for sprite in state.sprites.drain(..) {
+                    commands.entity(sprite).despawn();
+                }
+            }
+            continue;
+        }
         let placement = (
             Vec2::new(transform.position.x, transform.position.y),
             transform.rotation.0,

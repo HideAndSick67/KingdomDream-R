@@ -160,6 +160,16 @@ fn erase_rect_on_level(world: &mut World, map: MapId, min: Vec2, max: Vec2, leve
 
 /// Удаляет декали гридов карты в прямоугольнике карты.
 pub fn erase_decals(world: &mut World, map: MapId, min: Vec2, max: Vec2) -> usize {
+    erase_decals_on_level(world, map, min, max, None)
+}
+
+fn erase_decals_on_level(
+    world: &mut World,
+    map: MapId,
+    min: Vec2,
+    max: Vec2,
+    level: Option<i16>,
+) -> usize {
     let Some(grids) = world
         .map_entity(map)
         .and_then(|map| world.get::<Map>(map))
@@ -172,6 +182,9 @@ pub fn erase_decals(world: &mut World, map: MapId, min: Vec2, max: Vec2) -> usiz
         let Some(transform) = world.world_transform(grid) else {
             continue;
         };
+        if level.is_some_and(|z| transform.level != z) {
+            continue;
+        }
         let (a, b) = (transform.to_local(min), transform.to_local(max));
         removed += crate::decals::remove_in(world, grid, a.min(b), a.max(b));
     }
@@ -248,17 +261,15 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
                 let Some(z) = z_mapping::working_level(world, session, map) else { return; };
                 let network = z_mapping::is_network_mapping(world, map);
                 erase_rect_on_level(world, map, min.min(*max), min.max(*max), network.then_some(z));
-                // Декали пока не имеют собственного z. Не стираем их с других этажей.
-                if !network {
-                    erase_decals(world, map, min.min(*max), min.max(*max));
-                }
+                erase_decals_on_level(world, map, min.min(*max), min.max(*max), network.then_some(z));
             }
         }
         PlacementRequest::EraseDecals { map, min, max } => {
-            if min.is_finite() && max.is_finite()
-                && !z_mapping::is_network_mapping(world, MapId(*map))
-            {
-                erase_decals(world, MapId(*map), min.min(*max), min.max(*max));
+            if min.is_finite() && max.is_finite() {
+                let map = MapId(*map);
+                let Some(z) = z_mapping::working_level(world, session, map) else { return; };
+                let level = z_mapping::is_network_mapping(world, map).then_some(z);
+                erase_decals_on_level(world, map, min.min(*max), min.max(*max), level);
             }
         }
         PlacementRequest::Decal {
@@ -273,19 +284,22 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
             let known = world
                 .get_resource::<astrocore_prototypes::Prototypes>()
                 .is_some_and(|p| p.resolved_node("decal", id).is_some());
-            if !known || !corner.is_finite() || !rotation.is_finite()
-                || z_mapping::is_network_mapping(world, MapId(*map))
-            {
+            if !known || !corner.is_finite() || !rotation.is_finite() {
                 return;
             }
-            // Угол декали — в клетке под её центром.
+            let map = MapId(*map);
+            let Some(z) = z_mapping::working_level(world, session, map) else { return; };
+            // В Vicho каждый файловый этаж имеет собственные гриды. Декаль лежит
+            // на локальном z=0 грида; общий грид с вложенными слоями пока не поддержан.
             let center = *corner + Vec2::splat(0.5);
-            let Some(grid) = world.find_grid_at(MapCoordinates::new(MapId(*map), center)) else {
+            let Some(grid) = world.find_grid_at(MapCoordinates::on_level(map, center, z)) else {
                 return;
             };
-            let local = world
-                .world_transform(grid)
-                .map_or(*corner, |transform| transform.to_local(*corner));
+            let Some(transform) = world.world_transform(grid) else { return; };
+            if z_mapping::is_network_mapping(world, map) && transform.level != z {
+                return;
+            }
+            let local = transform.to_local(*corner);
             crate::decals::place(
                 world,
                 grid,

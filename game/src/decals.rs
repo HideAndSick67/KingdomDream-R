@@ -419,9 +419,19 @@ fn typed(name: &str, fields: DataMap) -> DataNode {
 /// Перед сохранением карты или грида: чанк-сущности гридов получают декали в формате SS14, грид —
 /// их список в `ChunkContainer`; пустые чанк-сущности удаляются.
 pub fn write_for_save(world: &mut World, root: Entity) {
+    write_chunks(world, root, &[]);
+}
+
+/// Сохранить нумерацию и ссылки декалей в файле именно того этажа, где находится грид.
+/// Формат исходных декалей не меняется; этаж задаётся владельцем файлового чанка.
+pub(crate) fn write_for_floor_save(world: &mut World, root: Entity, floors: &[(i16, Entity)]) {
+    write_chunks(world, root, floors);
+}
+
+fn write_chunks(world: &mut World, root: Entity, floors: &[(i16, Entity)]) {
     let grids = saved_grids(world, root);
-    // Корень — карта или отдельный грид (ADR-0020 движка): чанки сохраняются с ним.
-    let map = root;
+    // Корень — карта или отдельный грид (ADR-0020 движка); для экспорта этажей
+    // каждый чанк принадлежит файловому корню своего грида.
     let map_entity = world
         .get::<Transform>(root)
         .and_then(Transform::map)
@@ -430,6 +440,17 @@ pub fn write_for_save(world: &mut World, root: Entity) {
         .get::<Map>(map_entity)
         .is_some_and(|m| m.paused || !m.initialized);
     for grid in grids {
+        let mut map = root;
+        if !floors.is_empty() {
+            let mut ancestor = Some(grid);
+            while let Some(entity) = ancestor {
+                if floors.iter().any(|&(_, floor)| floor == entity) {
+                    map = entity;
+                    break;
+                }
+                ancestor = world.parent(entity);
+            }
+        }
         let decals = world.get::<GridDecals>(grid).cloned().unwrap_or_default();
         let mut links = world
             .get::<DecalChunkEntities>(grid)
@@ -479,6 +500,11 @@ pub fn write_for_save(world: &mut World, root: Entity) {
                 }
             };
             let uid = file_uid(world, entity, map, true);
+            if !floors.is_empty()
+                && let Some(mut file) = world.get_mut::<MapFileEntity>(entity)
+            {
+                file.nullspace_of = Some(map);
+            }
             uids.push(uid);
             let mut link = DataMap::new();
             link.insert("root", DataNode::plain(grid_uid.to_string()));
