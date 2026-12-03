@@ -278,7 +278,9 @@ trigger_on!(
 );
 trigger_on!(
     /// Спуск «использовать» (`TriggerOnActivateComponent`).
-    TriggerOnActivate { require_complex: bool = true }
+    TriggerOnActivate {
+        require_complex: bool = true
+    }
 );
 trigger_on!(
     /// Спуск приземлением (`TriggerOnLandComponent`).

@@ -12,8 +12,8 @@ use std::collections::HashMap;
 use astrocore_math::{Angle, Direction, Vec2};
 
 use super::components::{
-    AIRLOCK, AIRLOCK_MASK, ALL_DIR_MASK, ARRAY_SIZE, CHUNK_SIZE, DIRECTIONS, FLOOR_MASK, NavMap,
-    WALL, WALL_MASK, tile_from_index,
+    AIRLOCK, AIRLOCK_MASK, ALL_DIR_MASK, CHUNK_SIZE, DIRECTIONS, FLOOR_MASK, NavMap, WALL,
+    WALL_MASK, tile_from_index,
 };
 
 /// Отступ полной стены и шлюза от края клетки (`FullWallInstep`).
@@ -148,13 +148,13 @@ pub fn build(nav: &NavMap) -> NavMapGeometry {
     let west_mask = WEST << WALL;
     let north_mask = NORTH << WALL;
     for (&origin, chunk) in &nav.chunks {
-        for i in 0..ARRAY_SIZE {
+        for (i, &tile_data) in chunk.tile_data.iter().enumerate() {
             let rel = tile_from_index(i);
             let tile = (origin.0 * CHUNK_SIZE + rel.0, origin.1 * CHUNK_SIZE + rel.1);
-            if chunk.tile_data[i] & FLOOR_MASK != 0 {
+            if tile_data & FLOOR_MASK != 0 {
                 geometry.floors.push(tile);
             }
-            let data = chunk.tile_data[i] & WALL_MASK;
+            let data = tile_data & WALL_MASK;
             if data == 0 {
                 continue;
             }
@@ -192,8 +192,8 @@ pub fn build(nav: &NavMap) -> NavMapGeometry {
         .extend(combined.into_iter().map(|(a, b)| (v(a), v(b))));
     // Шлюзы (`UpdateNavMapAirlocks`).
     for (&origin, chunk) in &nav.chunks {
-        for i in 0..ARRAY_SIZE {
-            let data = chunk.tile_data[i] & AIRLOCK_MASK;
+        for (i, &tile_data) in chunk.tile_data.iter().enumerate() {
+            let data = tile_data & AIRLOCK_MASK;
             if data == 0 {
                 continue;
             }

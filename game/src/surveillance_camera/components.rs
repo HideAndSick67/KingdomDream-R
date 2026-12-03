@@ -175,7 +175,10 @@ routable!(
 );
 routable!(
     /// Данные камеры (`SurveillanceCameraDataPayload`).
-    SurveillanceCameraData { name: String, subnet: String }
+    SurveillanceCameraData {
+        name: String,
+        subnet: String
+    }
 );
 
 /// Монитор подключается к подсети (`SurveillanceCameraSubnetConnectPayload`).
