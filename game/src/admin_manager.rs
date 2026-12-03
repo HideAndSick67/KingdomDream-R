@@ -244,7 +244,8 @@ pub fn command_flags(command: &str) -> Option<&'static [u32]> {
         | "rmmap" => &[MAPPING],
         "querymappaused" => &[DEBUG, MAPPING],
         "lsmap" => &[DEBUG],
-        "mapping" | "toggleautosave" | "znetwork-gamemap-mapping" | "znetwork-level" | "znetwork-save" | "znetwork-load" => {
+        "mapping" | "toggleautosave" | "znetwork-gamemap-mapping" | "znetwork-level" | "znetwork-save" | "znetwork-load"
+        | "znetwork-add-above" | "znetwork-add-below" => {
             &[SERVER, MAPPING]
         }
         "pausemap" | "unpausemap" => &[SERVER, MAPPING],

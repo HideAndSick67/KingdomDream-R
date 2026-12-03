@@ -1,9 +1,11 @@
 //! Маппинг Vicho: CEGameMapMappingZNetworkCommand.cs и CEZLevelMappingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Все палубы загружаются на один MapId. Нет пока: декалей в нескольких локальных слоях одного грида, добавления или удаления отдельных этажей.
+//! Все палубы загружаются на один MapId. Нет пока: декалей в нескольких локальных слоях одного грида, вставки или удаления отдельных этажей.
 
 use std::collections::BTreeSet;
 
+#[path = "z_mapping_add.rs"]
+mod add;
 #[path = "z_mapping_export.rs"]
 mod export;
 #[path = "z_mapping_import.rs"]
@@ -163,6 +165,7 @@ pub(crate) fn register(world: &mut World) {
 pub(crate) fn install(world: &mut World) {
     export::install(world);
     import::install(world);
+    add::install(world);
     world.register_command(ConsoleCommand {
         name: "znetwork-gamemap-mapping",
         description: "Открыть многоэтажную игровую карту для маппинга.",
