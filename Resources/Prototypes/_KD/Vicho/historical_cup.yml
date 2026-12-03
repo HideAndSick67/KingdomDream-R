@@ -1,0 +1,22 @@
+# Адаптировано с Resources/Prototypes/_KD/Enchantment/example_items.yml,
+# KingdomDream @ fc9a79882a4050fec931a8d8aa64a19ed3889eda.
+# Нет пока: редактирования чар этого предмета в общем интерфейсе зачарования.
+- type: entity
+  id: KDDrinkGoldenCupEnchanted
+  parent: [DrinkBaseMaterialGold, DrinkBaseCup]
+  name: enchanted golden cup
+  description: An enchanted cup that restores mana and health while held.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Drinks/golden_cup.rsi
+  - type: StaticPrice
+    price: 25000
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: CP14HealingEffectHealBrute
+          Quantity: 20
+  - type: KDHeldRegeneration
+    manaPerSecond: 10
+    healthPerSecond: 5

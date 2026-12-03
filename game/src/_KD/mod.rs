@@ -4,6 +4,7 @@ pub(crate) mod levels;
 mod levels_plan;
 mod floor_hatch;
 mod skill_tome;
+mod held_regeneration;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -13,6 +14,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     floor_hatch::install(world, side);
     crate::ce::skill_points::install(world);
     skill_tome::install(world, side);
+    held_regeneration::install(world, side);
     aperture_audio::install(world, side);
     aperture_ambience::install(world, side);
     aperture_light::install(world, side);
