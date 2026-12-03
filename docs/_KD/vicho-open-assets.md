@@ -13,3 +13,5 @@
 - `Resources/Textures/_KD/Objects/Specific/Fishing/worm.rsi`
 
 Лицензия: https://creativecommons.org/licenses/by-sa/4.0/ . Сведения об авторах оставлены в исходном `meta.json` каждого набора. PNG и метаданные перенесены без изменений.
+
+Дополнительно: `Resources/Textures/_KD/Objects/Misc/scroll.rsi`, CC BY-SA 4.0, автор указан в оригинальном `meta.json`. Набор взят из ревизии экспорта карты: `fc9a79882a4050fec931a8d8aa64a19ed3889eda`.
