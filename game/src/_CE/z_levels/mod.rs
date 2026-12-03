@@ -2,6 +2,7 @@
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: представления соседних этажей и взаимодействия через них.
 
+pub mod chasm;
 mod components;
 mod ground;
 pub mod landing;
@@ -11,4 +12,5 @@ pub mod network;
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     movement::install(world, side);
     landing::install(world, side);
+    chasm::install(world, side);
 }

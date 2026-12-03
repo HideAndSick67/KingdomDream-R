@@ -1,6 +1,6 @@
 //! Вертикальная физика по CESharedZLevelsSystem.Movement.cs и .Activation.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: провал в бездну, тянущиеся предметы и клиентское предсказание.
+//! Нет пока: тянущиеся предметы и клиентское предсказание.
 
 use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, MetaData, Paused, RegistryWorldExt, Update};
 use astrocore_map::{MapWorldExt, Transform, TransformWorldExt};
@@ -11,7 +11,7 @@ use bevy_ecs::{
     world::World,
 };
 
-use super::{components::{CeZLevelHighGround, CeZPhysics}, ground, network};
+use super::{chasm, components::{CeZLevelHighGround, CeZPhysics}, ground, network};
 use crate::Side;
 
 const GRAVITY: f32 = 9.8;
@@ -63,6 +63,9 @@ fn update(world: &mut World) {
 }
 
 fn step(world: &mut World, entity: Entity, dt: f32) {
+    if chasm::in_progress(world, entity) {
+        return;
+    }
     let Some(status) = world_body(world, entity) else {
         return;
     };
@@ -105,8 +108,13 @@ fn step(world: &mut World, entity: Entity, dt: f32) {
             state.local_position += 1.0;
             fell = !state.current_sticky_ground;
         } else {
-            // Самостоятельная механика бездны ещё не перенесена. Не удаляем
-            // сущность и не переносим её на незагруженный этаж.
+            if network::offset(world, position, -1).is_none()
+                && ground.is_none()
+                && chasm::begin_below_network(world, entity)
+            {
+                return;
+            }
+            // При отмене попытки или при неудаче перехода остаёмся на этом этаже.
             state.local_position = 0.0;
             state.velocity = 0.0;
         }
