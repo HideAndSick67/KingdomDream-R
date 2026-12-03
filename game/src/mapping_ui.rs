@@ -21,6 +21,9 @@ use bevy::ui::DeprecatedInteraction as Interaction;
 use crate::dev_console::DevConsole;
 use crate::placement::PlacementRequest;
 
+#[path = "mapping_decks_ui.rs"]
+mod decks;
+
 /// Сколько строк палитры видно.
 const ROWS: usize = 28;
 /// Наибольшее число клеток одной заливки.
@@ -674,16 +677,17 @@ fn palette(
     style: Res<UiStyle>,
     panels: Query<Entity, With<PalettePanel>>,
     mut catalog: Local<Option<Catalog>>,
-    mut shown: Local<Option<u64>>,
+    mut shown: Local<Option<(u64, Option<decks::DeckView>)>>,
 ) {
     let world = &game.0;
     let Some(current) = world.get_resource::<MappingTools>() else {
         return;
     };
-    if *shown == Some(current.version) {
+    let snapshot = (current.version, current.palette.and_then(|_| decks::view(world)));
+    if shown.as_ref() == Some(&snapshot) {
         return;
     }
-    *shown = Some(current.version);
+    *shown = Some(snapshot.clone());
     for panel in &panels {
         commands.entity(panel).despawn();
     }
@@ -732,6 +736,9 @@ fn palette(
         Palette::Decals => "Декали (F8)",
     };
     commands.spawn((ChildOf(panel), style.text(title, 16.0)));
+    if let (_, Some(deck)) = &snapshot {
+        decks::controls(&mut commands, &style, panel, deck);
+    }
     let cursor = if current.typing { "_" } else { "" };
     spawn_button(
         &mut commands,

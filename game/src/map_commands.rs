@@ -1010,6 +1010,7 @@ fn explosion(world: &mut World, shell: &mut ConsoleShell, args: &[String]) {
 }
 
 pub fn install(world: &mut World, side: Side) {
+    crate::ce::z_mapping::register(world);
     if !side.is_server() {
         return;
     }

@@ -14,13 +14,14 @@ use astrocore_map::{
     EntityCoordinates, Map, MapCoordinates, MapGrid, MapId, MapSaveWorldExt, MapWorldExt, TransformWorldExt,
 };
 use astrocore_math::Vec2;
-use astrocore_net::Session;
+use astrocore_net::{NetRegistryWorldExt, Session};
 use astrocore_prototypes::Prototypes;
 use bevy_ecs::{component::Component, entity::Entity, world::World};
+use serde::{Deserialize, Serialize};
 
 use crate::{game_ticker, map_commands::{AdminGhost, aghost_toggle}, stations};
 
-#[derive(Component)]
+#[derive(Component, Clone, Deserialize, Serialize)]
 struct MappingDecks(BTreeSet<i16>);
 
 fn levels(world: &World, root: Entity) -> BTreeSet<i16> {
@@ -153,6 +154,10 @@ pub(crate) fn floor_anchor(world: &World, map: MapId, level: i16) -> Option<Enti
 
 pub(crate) fn saved_levels(world: &World, root: Entity) -> Option<&BTreeSet<i16>> {
     Some(&world.get::<MappingDecks>(root)?.0)
+}
+
+pub(crate) fn register(world: &mut World) {
+    world.register_net_serde::<MappingDecks>();
 }
 
 pub(crate) fn install(world: &mut World) {
