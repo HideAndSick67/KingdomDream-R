@@ -192,8 +192,13 @@ pub(crate) fn player_map(world: &bevy_ecs::world::World) -> Option<MapId> {
 /// Центр клетки под точкой карты: клетка грида под точкой или клетка карты.
 pub fn snap_to_cell(world: &bevy_ecs::world::World, map: MapId, point: Vec2) -> Vec2 {
     let point = astrocore_math::Vec2::new(point.x, point.y);
+    let z = world.get_resource::<ClientNet>()
+        .and_then(|net| net.attached)
+        .and_then(|player| world.map_coordinates(player))
+        .filter(|at| at.map == map)
+        .map_or(0, |at| at.z);
     let snapped = match world
-        .find_grid_at(MapCoordinates::new(map, point))
+        .find_grid_at(MapCoordinates::on_level(map, point, z))
         .and_then(|grid| world.world_transform(grid))
     {
         Some(grid) => {

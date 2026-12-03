@@ -1,6 +1,6 @@
 //! Маппинг Vicho: CEGameMapMappingZNetworkCommand.cs и CEZLevelMappingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Все палубы загружаются на один MapId. Нет пока: UI выбора, редактирования вне z=0, добавления и экспорта сети.
+//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления и экспорта сети.
 
 use std::collections::BTreeSet;
 
@@ -33,6 +33,22 @@ fn levels(world: &World, root: Entity) -> BTreeSet<i16> {
         }));
     }
     levels
+}
+
+/// На обычной карте размещение остаётся на базовом этаже.
+pub(crate) fn working_level(world: &World, session: Entity, map: MapId) -> Option<i16> {
+    let root = world.map_entity(map)?;
+    let Some(decks) = world.get::<MappingDecks>(root) else {
+        return Some(0);
+    };
+    let player = world.get::<Session>(session)?.attached?;
+    world.get::<AdminGhost>(player)?;
+    let at = world.map_coordinates(player)?;
+    (at.map == map && decks.0.contains(&at.z)).then_some(at.z)
+}
+
+pub(crate) fn is_network_mapping(world: &World, map: MapId) -> bool {
+    world.map_entity(map).is_some_and(|root| world.get::<MappingDecks>(root).is_some())
 }
 
 fn move_to(world: &mut World, player: Entity, map: MapId, xy: Vec2, z: i16) -> Result<(), String> {

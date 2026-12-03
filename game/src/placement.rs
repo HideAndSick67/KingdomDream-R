@@ -17,7 +17,7 @@ use bevy_ecs::entity::Entity;
 use bevy_ecs::world::World;
 use serde::{Deserialize, Serialize};
 
-use crate::Side;
+use crate::{Side, ce::z_mapping};
 
 /// Запрос размещения (`MsgPlacement`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -88,15 +88,22 @@ fn erasable(world: &World, entity: Entity) -> bool {
 
 /// Ставит тайл в точке карты; без грида под точкой создаёт грид.
 pub fn place_tile(world: &mut World, map: MapId, position: Vec2, tile: &str) -> bool {
+    place_tile_on_level(world, map, position, 0, tile)
+}
+
+fn place_tile_on_level(world: &mut World, map: MapId, position: Vec2, level: i16, tile: &str) -> bool {
     let Some(tile) = world.resource::<TileDefinitions>().tile(tile) else {
         return false;
     };
-    let at = MapCoordinates::new(map, position);
+    let at = MapCoordinates::on_level(map, position, level);
     if let Some(grid) = world.find_grid_at(at) {
-        let local = world
-            .world_transform(grid)
-            .map_or(position, |transform| transform.to_local(position));
-        return world.set_tile(grid, TileCoord::containing(local, 0), tile);
+        let Some(transform) = world.world_transform(grid) else {
+            return false;
+        };
+        let Some(local_z) = level.checked_sub(transform.level) else {
+            return false;
+        };
+        return world.set_tile(grid, TileCoord::containing(transform.to_local(position), local_z), tile);
     }
     if tile == Tile::EMPTY {
         return false;
@@ -110,11 +117,15 @@ pub fn place_tile(world: &mut World, map: MapId, position: Vec2, tile: &str) -> 
     if world.set_world_position(grid, corner).is_err() {
         return false;
     }
-    world.set_tile(grid, TileCoord::new(0, 0, 0), tile)
+    world.set_tile(grid, TileCoord::new(0, 0, level), tile)
 }
 
 /// Удаляет всё в прямоугольнике карты; возвращает, сколько удалено.
 pub fn erase_rect(world: &mut World, map: MapId, min: Vec2, max: Vec2) -> usize {
+    erase_rect_on_level(world, map, min, max, None)
+}
+
+fn erase_rect_on_level(world: &mut World, map: MapId, min: Vec2, max: Vec2, level: Option<i16>) -> usize {
     let found: Vec<Entity> = world
         .query::<(Entity, &MetaData)>()
         .iter(world)
@@ -129,6 +140,7 @@ pub fn erase_rect(world: &mut World, map: MapId, min: Vec2, max: Vec2) -> usize 
             continue;
         };
         let inside = at.map == map
+            && level.is_none_or(|z| z == at.z)
             && at.position.x >= min.x
             && at.position.y >= min.y
             && at.position.x <= max.x
@@ -176,7 +188,11 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
             if !position.is_finite() || !rotation.is_finite() {
                 return;
             }
-            let at = MapCoordinates::new(MapId(*map), *position);
+            let map = MapId(*map);
+            let Some(level) = z_mapping::working_level(world, session, map) else {
+                return;
+            };
+            let at = MapCoordinates::on_level(map, *position, level);
             if let Ok(entity) = world.spawn_on_map(prototype, at)
                 && *rotation != 0.0
             {
@@ -188,26 +204,43 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
             map,
             position,
         } => {
-            if position.is_finite() {
-                place_tile(world, MapId(*map), *position, tile);
+            let map = MapId(*map);
+            if position.is_finite()
+                && let Some(level) = z_mapping::working_level(world, session, map)
+            {
+                place_tile_on_level(world, map, *position, level, tile);
             }
         }
         PlacementRequest::EraseEntity { entity } => {
             let Some(entity) = world.resource::<NetEntities>().entity(*entity) else {
                 return;
             };
+            if let Some(at) = world.map_coordinates(entity)
+                && z_mapping::is_network_mapping(world, at.map)
+                && z_mapping::working_level(world, session, at.map) != Some(at.z)
+            {
+                return;
+            }
             if erasable(world, entity) {
                 world.delete_entity(entity);
             }
         }
         PlacementRequest::EraseRect { map, min, max } => {
             if min.is_finite() && max.is_finite() {
-                erase_rect(world, MapId(*map), min.min(*max), min.max(*max));
-                erase_decals(world, MapId(*map), min.min(*max), min.max(*max));
+                let map = MapId(*map);
+                let Some(z) = z_mapping::working_level(world, session, map) else { return; };
+                let network = z_mapping::is_network_mapping(world, map);
+                erase_rect_on_level(world, map, min.min(*max), min.max(*max), network.then_some(z));
+                // Декали пока не имеют собственного z. Не стираем их с других этажей.
+                if !network {
+                    erase_decals(world, map, min.min(*max), min.max(*max));
+                }
             }
         }
         PlacementRequest::EraseDecals { map, min, max } => {
-            if min.is_finite() && max.is_finite() {
+            if min.is_finite() && max.is_finite()
+                && !z_mapping::is_network_mapping(world, MapId(*map))
+            {
                 erase_decals(world, MapId(*map), min.min(*max), min.max(*max));
             }
         }
@@ -223,7 +256,9 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
             let known = world
                 .get_resource::<astrocore_prototypes::Prototypes>()
                 .is_some_and(|p| p.resolved_node("decal", id).is_some());
-            if !known || !corner.is_finite() || !rotation.is_finite() {
+            if !known || !corner.is_finite() || !rotation.is_finite()
+                || z_mapping::is_network_mapping(world, MapId(*map))
+            {
                 return;
             }
             // Угол декали — в клетке под её центром.
