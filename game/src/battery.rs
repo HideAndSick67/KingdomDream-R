@@ -139,6 +139,7 @@ pub fn change_charge(world: &mut World, entity: Entity, amount: f32) -> f32 {
     if amount == 0.0 {
         return 0.0;
     }
+    crate::ce::magic_energy::before_add(world, entity, amount);
     let old = charge(world, entity);
     let delta = write_charge(world, entity, old + amount);
     if delta != 0.0 {

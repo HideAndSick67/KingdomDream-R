@@ -2,5 +2,6 @@
 //! Нет пока: полный набор игровых систем и интерфейсов _CE.
 
 pub(crate) mod lock_key;
+pub(crate) mod magic_energy;
 pub(crate) mod skill_points;
 pub mod z_levels;
