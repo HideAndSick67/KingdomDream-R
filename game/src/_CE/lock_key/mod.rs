@@ -1,9 +1,11 @@
 //! Профили ключей и замков: Content.Shared/_CE/LockKey и Content.Server/_CE/LockKey,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: направленной защёлки и записи опыта вора.
+//! Нет пока: записи опыта вора и редакторов профиля.
 
 mod embedding;
 mod interaction;
+mod latch;
+pub(crate) use latch::has_directional_latch;
 mod lockpick;
 mod shapes;
 
@@ -70,6 +72,7 @@ pub(crate) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<RandomLock>("CELockRandomShape");
     world.register_net_serde::<Key>();
     world.register_net_serde::<ShapedLock>();
+    latch::install(world, side);
     lockpick::install(world, side);
     if side.is_server() {
         shapes::install(world);

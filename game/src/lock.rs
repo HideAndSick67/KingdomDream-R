@@ -99,7 +99,7 @@ pub fn is_locked(world: &World, entity: Entity) -> bool {
 }
 
 /// Может ли действующий переключать замок (`CanToggleLock`).
-fn can_toggle(world: &mut World, entity: Entity, user: Entity, quiet: bool) -> bool {
+pub(crate) fn can_toggle(world: &mut World, entity: Entity, user: Entity, quiet: bool) -> bool {
     let Some(lock) = world.get::<Lock>(entity).cloned() else {
         return false;
     };
@@ -305,7 +305,7 @@ pub fn install(world: &mut World, side: Side) {
         let Some(lock) = world.get::<Lock>(entity).cloned() else {
             return;
         };
-        if !lock.show_lock_verbs {
+        if !lock.show_lock_verbs || crate::ce::lock_key::has_directional_latch(world, entity) {
             return;
         }
         let user = event.user;
