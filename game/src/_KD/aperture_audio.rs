@@ -1,7 +1,6 @@
 //! Звук через проёмы: KDZLevelsAudioSystem.cs и CESharedZLevelsSystem.View.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: переброса постоянных AmbientSound; позиционные звуки используют
-//! исходный файл, параметры и лимит дальности.
+//! Позиционные звуки используют исходный файл, параметры и лимит дальности.
 
 use astrocore_audio::SoundProjections;
 use astrocore_console::{CVarDef, CVarFlags, ConfigWorldExt};
@@ -28,19 +27,22 @@ pub(super) fn install(world: &mut World, side: Side) {
 }
 
 fn project(world: &mut World, sound: &mut SoundProjections) {
-    if !world.cvar(&ENABLED) {
-        return;
+    let origin = sound.origin;
+    sound.routes.extend(routes(world, origin));
+}
+
+pub(super) fn routes(world: &World, origin: MapCoordinates) -> Vec<MapCoordinates> {
+    let mut routes = Vec::new();
+    if !world.cvar(&ENABLED) || !origin.position.is_finite() {
+        return routes;
     }
-    let Some(map) = world.map_entity(sound.origin.map) else {
-        return;
+    let Some(map) = world.map_entity(origin.map) else {
+        return routes;
     };
     let depth = world.cvar(&MAX_DEPTH).clamp(0, 3);
     for step in [-1, 1] {
-        let mut level = sound.origin.z;
-        let mut from = sound.origin.position;
-        if !from.is_finite() {
-            return;
-        }
+        let mut level = origin.z;
+        let mut from = origin.position;
         for _ in 0..depth {
             let Some(target) = level.checked_add(step) else {
                 break;
@@ -48,11 +50,12 @@ fn project(world: &mut World, sound: &mut SoundProjections) {
             let Some(opening) = nearest(world, map, level.max(target), from) else {
                 break;
             };
-            sound.routes.push(MapCoordinates::on_level(sound.origin.map, opening, target));
+            routes.push(MapCoordinates::on_level(origin.map, opening, target));
             level = target;
             from = opening;
         }
     }
+    routes
 }
 
 fn nearest(world: &World, map: Entity, upper: i16, from: Vec2) -> Option<Vec2> {
