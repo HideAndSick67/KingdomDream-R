@@ -66,12 +66,15 @@ fn write_new(folder: &Path, name: &str, files: &[(i16, String)]) -> std::io::Res
     result
 }
 
+pub(super) fn valid_name(name: &str) -> bool {
+    !name.is_empty() && name.len() <= 40
+        && name.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
+        && name.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+}
+
 fn export(world: &mut World, shell: &mut ConsoleShell, args: &[String]) {
     let [name] = args else { return shell.write_error("znetwork-save <имя>"); };
-    if name.is_empty() || name.len() > 40
-        || !name.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
-        || !name.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
-    {
+    if !valid_name(name) {
         return shell.write_error("имя: латиница, цифры и подчёркивания; начало с буквы");
     }
     let Some(root) = shell.player

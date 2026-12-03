@@ -28,6 +28,11 @@ pub(crate) fn bind_station(world: &mut World, base: Entity, extra: &[Entity]) {
             levels.insert(position.z);
         }
     }
+    bind_mapping(world, map, levels);
+}
+
+/// Тот же набор связей для карты, открытой без запуска станции.
+pub(crate) fn bind_mapping(world: &mut World, map: Entity, levels: BTreeSet<i16>) {
     let apertures = super::view_rules::apertures(world, levels.clone());
     world.entity_mut(map).insert((LevelNetwork(levels), apertures));
 }

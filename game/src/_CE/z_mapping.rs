@@ -1,11 +1,13 @@
 //! Маппинг Vicho: CEGameMapMappingZNetworkCommand.cs и CEZLevelMappingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления и импорта сохранённого набора.
+//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления или удаления отдельных этажей.
 
 use std::collections::BTreeSet;
 
 #[path = "z_mapping_export.rs"]
 mod export;
+#[path = "z_mapping_import.rs"]
+mod import;
 
 use astrocore_console::{ConsoleCommand, ConsoleShell, ConsoleWorldExt};
 use astrocore_map::{
@@ -155,6 +157,7 @@ pub(crate) fn saved_levels(world: &World, root: Entity) -> Option<&BTreeSet<i16>
 
 pub(crate) fn install(world: &mut World) {
     export::install(world);
+    import::install(world);
     world.register_command(ConsoleCommand {
         name: "znetwork-gamemap-mapping",
         description: "Открыть многоэтажную игровую карту для маппинга.",
