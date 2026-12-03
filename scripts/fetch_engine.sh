@@ -5,8 +5,9 @@ set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 rev=$(tr -d '[:space:]' < engine.rev)
 dir=../Astrocore-Engine
+source=https://github.com/HideAndSick67/Astrocore-Engine.git
 if [ ! -d "$dir/.git" ]; then
-    git clone https://github.com/Astrocore-Studio/Astrocore-Engine.git "$dir"
+    git clone "$source" "$dir"
 fi
 if [ -n "$(git -C "$dir" status --porcelain)" ]; then
     echo "В $dir есть незакоммиченные изменения: ревизию не меняю." >&2
