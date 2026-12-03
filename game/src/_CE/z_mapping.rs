@@ -1,12 +1,15 @@
 //! Маппинг Vicho: CEGameMapMappingZNetworkCommand.cs и CEZLevelMappingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления и экспорта сети.
+//! Все палубы загружаются на один MapId. Нет пока: UI выбора, декалей в многоэтажном режиме, добавления и импорта сохранённого набора.
 
 use std::collections::BTreeSet;
 
+#[path = "z_mapping_export.rs"]
+mod export;
+
 use astrocore_console::{ConsoleCommand, ConsoleShell, ConsoleWorldExt};
 use astrocore_map::{
-    EntityCoordinates, Map, MapCoordinates, MapGrid, MapId, MapWorldExt, TransformWorldExt,
+    EntityCoordinates, Map, MapCoordinates, MapGrid, MapId, MapSaveWorldExt, MapWorldExt, TransformWorldExt,
 };
 use astrocore_math::Vec2;
 use astrocore_net::Session;
@@ -138,7 +141,20 @@ fn layer(world: &mut World, shell: &mut ConsoleShell, args: &[String]) {
     shell.write_line(format!("Этаж обзора: {z}"));
 }
 
+/// Не позволяет записать новые объекты другого этажа под общий Map root.
+pub(crate) fn floor_anchor(world: &World, map: MapId, level: i16) -> Option<Entity> {
+    let map = world.map_entity(map)?;
+    let mut at_level = world.floor_roots(map).into_iter().filter(|(z, _)| *z == level);
+    let (_, root) = at_level.next()?;
+    at_level.next().is_none().then_some(root)
+}
+
+pub(crate) fn saved_levels(world: &World, root: Entity) -> Option<&BTreeSet<i16>> {
+    Some(&world.get::<MappingDecks>(root)?.0)
+}
+
 pub(crate) fn install(world: &mut World) {
+    export::install(world);
     world.register_command(ConsoleCommand {
         name: "znetwork-gamemap-mapping",
         description: "Открыть многоэтажную игровую карту для маппинга.",

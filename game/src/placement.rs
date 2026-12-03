@@ -8,7 +8,7 @@
 use astrocore_console::ConsoleShell;
 use astrocore_ecs::{LifecycleWorldExt, MetaData};
 use astrocore_map::{
-    Map, MapCoordinates, MapGrid, MapId, MapWorldExt, SpawnWorldExt, Tile, TileCoord,
+    EntityCoordinates, Map, MapCoordinates, MapGrid, MapId, MapWorldExt, SpawnWorldExt, Tile, TileCoord,
     TileDefinitions, TransformWorldExt,
 };
 use astrocore_math::{Angle, Vec2};
@@ -108,16 +108,21 @@ fn place_tile_on_level(world: &mut World, map: MapId, position: Vec2, level: i16
     if tile == Tile::EMPTY {
         return false;
     }
-    let Some(map_entity) = world.map_entity(map) else {
-        return false;
+    let anchor = if z_mapping::is_network_mapping(world, map) {
+        z_mapping::floor_anchor(world, map, level)
+    } else {
+        world.map_entity(map)
     };
-    // Новый грид: начало координат в углу клетки (`PlaceNewTile`).
-    let grid = world.create_grid(map_entity);
+    let Some(anchor) = anchor else { return false; };
+    // Новый грид наследует корень файлового этажа на карте маппинга.
+    let grid = world.create_grid(anchor);
     let corner = position.floor();
     if world.set_world_position(grid, corner).is_err() {
         return false;
     }
-    world.set_tile(grid, TileCoord::new(0, 0, level), tile)
+    let Some(transform) = world.world_transform(grid) else { return false; };
+    let Some(local_z) = level.checked_sub(transform.level) else { return false; };
+    world.set_tile(grid, TileCoord::new(0, 0, local_z), tile)
 }
 
 /// Удаляет всё в прямоугольнике карты; возвращает, сколько удалено.
@@ -193,8 +198,20 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
                 return;
             };
             let at = MapCoordinates::on_level(map, *position, level);
-            if let Ok(entity) = world.spawn_on_map(prototype, at)
-                && *rotation != 0.0
+            let spawned = if z_mapping::is_network_mapping(world, map)
+                && world.find_grid_at(at).is_none()
+            {
+                let Some(root) = z_mapping::floor_anchor(world, map, level) else { return; };
+                let Some(pose) = world.world_transform(root) else { return; };
+                let Some(local_z) = level.checked_sub(pose.level) else { return; };
+                world.spawn_attached(
+                    prototype,
+                    EntityCoordinates::on_level(root, pose.to_local(*position), local_z),
+                )
+            } else {
+                world.spawn_on_map(prototype, at)
+            };
+            if let Ok(entity) = spawned && *rotation != 0.0
             {
                 let _ = world.set_local_rotation(entity, Angle(*rotation));
             }

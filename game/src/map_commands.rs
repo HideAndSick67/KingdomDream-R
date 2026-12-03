@@ -122,7 +122,7 @@ fn next_map_id(world: &World) -> MapId {
 }
 
 /// Файл в каталоге данных пользователя.
-fn user_file(world: &World, path: &str) -> Result<PathBuf, String> {
+pub(crate) fn user_file(world: &World, path: &str) -> Result<PathBuf, String> {
     let relative = normalize_path(path).map_err(|error| error.to_string())?;
     if relative.is_empty() {
         return Err("пустой путь".into());
