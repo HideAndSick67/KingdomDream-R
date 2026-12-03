@@ -4,7 +4,11 @@
 
 mod components;
 mod ground;
+pub mod landing;
 pub mod movement;
 pub mod network;
 
-pub(crate) use movement::install;
+pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
+    movement::install(world, side);
+    landing::install(world, side);
+}
