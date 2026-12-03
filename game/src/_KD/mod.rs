@@ -3,4 +3,9 @@
 pub(crate) mod levels;
 mod floor_hatch;
 
-pub(crate) use floor_hatch::install;
+mod aperture_audio;
+
+pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
+    floor_hatch::install(world, side);
+    aperture_audio::install(world, side);
+}
