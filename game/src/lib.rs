@@ -830,6 +830,7 @@ pub fn install_content(world: &mut World, side: Side) {
     electrocution::install(world, side);
     doors::install(world, side);
     kd::install(world, side);
+    ce::z_levels::install(world, side);
     docking::install(world, side);
     shuttles::install(world, side);
     wires::install(world, side);
