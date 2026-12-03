@@ -1,11 +1,13 @@
 //! Проекция и формула затухания KDZLevelProjectedLightingSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: слияния длинных проёмов и переноса направленных масок.
+//! Как в КД, выход из проёма — точечный свет без маски источника.
 
 use astrocore_light::{PointLight, ProjectedLight, collect_occluders};
 use astrocore_map::{ApertureView, MapCoordinates, TransformWorldExt};
 use astrocore_math::Vec2;
 use bevy_ecs::{entity::Entity, world::World};
+
+use super::clusters::{self, Candidate};
 
 const MAX_SEARCH_RADIUS: f32 = 16.0;
 const MAX_OPENINGS: usize = 8;
@@ -60,6 +62,7 @@ pub(super) fn collect(
             }
         }
         openings.sort_by(|(a, _), (b, _)| a.total_cmp(b));
+        let mut candidates = Vec::new();
         for (distance, point) in openings.into_iter().take(MAX_OPENINGS) {
             if occlusion.as_ref().is_some_and(|(pose, source, walls)| {
                 !walls.visible(*source, pose.to_local(point))
@@ -74,13 +77,18 @@ pub(super) fn collect(
             }
             let radius = (radius - distance).min(MAX_RADIUS);
             let direction = (point - origin.position).normalize_or_zero();
-            result.push(ProjectedLight {
-                z: target,
-                position: point + direction * radius.min(0.5),
-                radius,
-                energy,
-                color: light.color,
+            candidates.push(Candidate {
+                opening: point,
+                light: ProjectedLight {
+                    z: target,
+                    position: point + direction * radius.min(0.5),
+                    radius,
+                    energy,
+                    color: light.color,
+                    softness: light.softness,
+                },
             });
         }
+        clusters::emit(&candidates, result);
     }
 }
