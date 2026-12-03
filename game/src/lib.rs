@@ -635,6 +635,7 @@ pub fn install_content(world: &mut World, side: Side) {
     limited_charges::install(world, side);
     emag::install(world, side);
     lock::install(world, side);
+    ce::lock_key::install(world, side);
     lights::install(world, side);
     gravity::install(world, side);
     projectiles::install(world, side);
