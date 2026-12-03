@@ -2,6 +2,7 @@
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: записи опыта вора и редакторов профиля.
 
+mod editors;
 mod embedding;
 mod interaction;
 mod latch;
@@ -72,6 +73,7 @@ pub(crate) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<RandomLock>("CELockRandomShape");
     world.register_net_serde::<Key>();
     world.register_net_serde::<ShapedLock>();
+    editors::install(world, side);
     latch::install(world, side);
     lockpick::install(world, side);
     if side.is_server() {
