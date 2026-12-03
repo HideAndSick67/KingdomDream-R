@@ -32,8 +32,8 @@ pub const PLAYER_PROTOTYPE: CVarDef<&str> = CVarDef::new(
 /// (`scripts/fetch_reference.sh`).
 pub const DEFAULT_SS14_RESOURCES: &str = "../reference/space-station-14/Resources";
 
-/// Каталоги контента: свой каталог `Resources` игры, затем каталог SS14. Каталог SS14
-/// задаёт переменная окружения `ASTRO_SS14_RESOURCES`.
+/// Каталоги контента: свой `Resources`, затем подготовленный оверлей КД
+/// (`ASTRO_KD_RESOURCES`), затем ваниль SS14 (`ASTRO_SS14_RESOURCES`).
 pub fn mount_resources() -> Result<(Resources, PathBuf), String> {
     let ss14 =
         std::env::var("ASTRO_SS14_RESOURCES").unwrap_or_else(|_| DEFAULT_SS14_RESOURCES.into());
@@ -47,6 +47,16 @@ pub fn mount_resources() -> Result<(Resources, PathBuf), String> {
     let mut resources = Resources::default();
     if Path::new("Resources").is_dir() {
         resources.mount("Resources");
+    }
+    if let Some(overlay) = std::env::var_os("ASTRO_KD_RESOURCES") {
+        let overlay = PathBuf::from(overlay);
+        if !overlay.join("Prototypes").is_dir() {
+            return Err(format!(
+                "ASTRO_KD_RESOURCES должен указывать на каталог Resources подготовленного оверлея: {}",
+                overlay.display()
+            ));
+        }
+        resources.mount(overlay);
     }
     resources.mount(&ss14);
     Ok((resources, ss14))
