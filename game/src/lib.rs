@@ -165,6 +165,8 @@ pub mod item_slots;
 pub mod item_toggle;
 pub mod jittering;
 pub mod job_specials;
+#[path = "_CE/mod.rs"]
+pub mod ce;
 #[path = "_KD/mod.rs"]
 mod kd;
 pub mod kitchen_spike;

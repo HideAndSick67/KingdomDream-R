@@ -1,7 +1,7 @@
 //! Сборка первой пары Vicho на одном MapId.
 //! Источник: Content.Server/_CE/ZLevels/Core/CEZLevelsSystem.cs и
 //! Resources/Prototypes/_KD/Maps/Vicho.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: прочие этажи, переходы, люки, падение и межэтажное представление.
+//! Нет пока: загрузка остальных этажей и перенос настроек карты по этажам.
 
 use astrocore_data::DataNode;
 use astrocore_map::{MapId, MapLoadOptions, MapLoadReport, MapLoadWorldExt};
@@ -119,6 +119,7 @@ pub(crate) fn join_station(
     for &grid in extra {
         add_grid_to_station(world, station, grid, None);
     }
+    crate::ce::z_levels::network::bind_station(world, base, extra);
     Ok(())
 }
 
