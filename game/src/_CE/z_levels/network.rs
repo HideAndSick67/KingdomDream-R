@@ -28,7 +28,8 @@ pub(crate) fn bind_station(world: &mut World, base: Entity, extra: &[Entity]) {
             levels.insert(position.z);
         }
     }
-    world.entity_mut(map).insert(LevelNetwork(levels));
+    let apertures = super::view_rules::apertures(world, levels.clone());
+    world.entity_mut(map).insert((LevelNetwork(levels), apertures));
 }
 
 pub(super) fn contains(world: &World, position: MapCoordinates) -> bool {
