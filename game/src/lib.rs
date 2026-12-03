@@ -827,6 +827,7 @@ pub fn install_content(world: &mut World, side: Side) {
     stamina::install(world, side);
     electrocution::install(world, side);
     doors::install(world, side);
+    kd::install(world, side);
     docking::install(world, side);
     shuttles::install(world, side);
     wires::install(world, side);
