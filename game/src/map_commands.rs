@@ -755,7 +755,7 @@ fn tpgrid(world: &mut World, shell: &mut ConsoleShell, args: &[String]) {
 // ---------------------------------------------------------------- маппинг
 
 /// Игрок становится админ-призраком или возвращается в своё тело.
-fn aghost_toggle(world: &mut World, session: Entity) -> Result<Entity, String> {
+pub(crate) fn aghost_toggle(world: &mut World, session: Entity) -> Result<Entity, String> {
     let body = world
         .get::<Session>(session)
         .and_then(|state| state.attached)
@@ -1015,6 +1015,7 @@ pub fn install(world: &mut World, side: Side) {
     }
     world.register_cvar(&USER_DATA);
     world.register_cvar(&LOGIN_LOCAL);
+    crate::ce::z_mapping::install(world);
     for command in [
         command(
             "addmap",
