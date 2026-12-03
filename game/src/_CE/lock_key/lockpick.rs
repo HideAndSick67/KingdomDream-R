@@ -1,6 +1,6 @@
 //! Подбор профиля и износ отмычки: CELockpickComponent.cs и CESharedLockKeySystem,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: начисления опыта вора (CEThiefLockpickEvent).
+//! Опыт вора начисляется отдельно, через CEThiefLockpickEvent.
 
 use astrocore_audio::{AudioParams, AudioWorldExt, SoundSpecifier};
 use astrocore_ecs::{EventWorldExt, LifecycleWorldExt, RegistryWorldExt};
@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Side,
+    ce::thief::{self, PickResult, ThiefLockpick},
     do_after::{DoAfterArgs, DoAfterDone, DoAfterWorldExt},
     examine::loc,
     lock::{self, Lock},
@@ -56,6 +57,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     if side.is_server() {
         world.subscribe::<Lockpick, GetVerbs>(add_verbs);
         world.subscribe::<ShapedLock, DoAfterDone<TryPin>>(finish);
+        world.subscribe::<ShapedLock, ThiefLockpick>(thief::award_lockpick);
     }
 }
 
@@ -116,6 +118,13 @@ fn finish(world: &mut World, target: Entity, event: &mut DoAfterDone<TryPin>) {
         (matched, completed, next, state.shape.len())
     };
     event.handled = true;
+    let result = if completed {
+        PickResult::OpenedProfile
+    } else if matched {
+        PickResult::CorrectPin
+    } else {
+        PickResult::FailedPin
+    };
     if matched {
         world.play_entity(&tool.success_sound, target, None);
         if completed {
@@ -152,6 +161,7 @@ fn finish(world: &mut World, target: Entity, event: &mut DoAfterDone<TryPin>) {
         };
         notice(world, label, target, event.user);
     }
+    world.raise_and_broadcast(target, &mut ThiefLockpick { user: event.user, result });
 }
 
 fn notice(world: &mut World, label: &str, target: Entity, user: Entity) {

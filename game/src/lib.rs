@@ -697,6 +697,7 @@ pub fn install_content(world: &mut World, side: Side) {
     damage_overlay::install(world, side);
     mind::install(world, side);
     roles::install(world, side);
+    ce::thief::install(world);
     objectives::install(world, side);
     npc_faction::install(world, side);
     antag_selection::install(world, side);

@@ -5,5 +5,6 @@ pub(crate) mod door_popup;
 pub(crate) mod lock_key;
 pub(crate) mod magic_energy;
 pub(crate) mod skill_points;
+pub(crate) mod thief;
 pub mod z_levels;
 pub(crate) mod z_mapping;

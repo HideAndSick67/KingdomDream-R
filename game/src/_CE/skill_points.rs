@@ -1,6 +1,8 @@
 //! Хранилище очков навыков и TryAddSkillPoints из Content.Shared/_CE/Skill,
 //! KingdomDream @ fc9a79882a4050fec931a8d8aa64a19ed3889eda.
-//! Нет пока: деревьев навыков, обучения, списания, интерфейса и начисления опыта.
+//! Нет пока: деревьев навыков, обучения, списания, интерфейса и других источников опыта.
+
+pub(super) mod experience;
 
 use std::collections::{BTreeMap, BTreeSet};
 
