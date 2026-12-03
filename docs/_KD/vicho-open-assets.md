@@ -15,3 +15,5 @@
 Лицензия: https://creativecommons.org/licenses/by-sa/4.0/ . Сведения об авторах оставлены в исходном `meta.json` каждого набора. PNG и метаданные перенесены без изменений.
 
 Дополнительно: `Resources/Textures/_KD/Objects/Misc/scroll.rsi`, CC BY-SA 4.0, автор указан в оригинальном `meta.json`. Набор взят из ревизии экспорта карты: `fc9a79882a4050fec931a8d8aa64a19ed3889eda`.
+
+Сундук CE (CC BY-SA 4.0, vladimir.s): исходный набор `Resources/Textures/_CE/Structures/Furniture/Storage/Chests/chest.rsi` добавлен без изменений. Для `base_chest.yml` сохранён исторический адрес `Resources/Textures/_CE/Structures/Storage/Crates/chest.rsi`, указывающий на те же Git-объекты. Ревизия исходника: bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
