@@ -3,3 +3,13 @@
 Исходные файлы не изменялись. Рисунок напольного люка (закрыто/открыто) и тайлы cave, planks и roof_red выпущены под CC BY-SA 3.0. См. сохранённые сведения об авторах в метаданных RSI и attributions.yml рядом с тайлами.
 
 Лицензия: https://creativecommons.org/licenses/by-sa/3.0/ . Источник файлов: KingdomDream, ревизия bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Пути ресурсов сохранены для исходных прототипов.
+
+## Наборы RSI, CC BY-SA 4.0
+
+- `Resources/Textures/_CE/Objects/Materials/stone.rsi`
+- `Resources/Textures/_CE/Objects/Materials/wood.rsi`
+- `Resources/Textures/_CE/Objects/tile.rsi`
+- `Resources/Textures/_KD/Objects/Materials/desert.rsi`
+- `Resources/Textures/_KD/Objects/Specific/Fishing/worm.rsi`
+
+Лицензия: https://creativecommons.org/licenses/by-sa/4.0/ . Сведения об авторах оставлены в исходном `meta.json` каждого набора. PNG и метаданные перенесены без изменений.
