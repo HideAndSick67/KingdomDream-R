@@ -1,0 +1,9 @@
+{
+  "Audio/Machines/airlock_deny.ogg": "de9412cd8ce817f3f921edf93c2825bbf1403614a4a5ceaa1c6899e3c9ef7ae2",
+  "Audio/_KD/Structures/gates/cupboard_close.ogg": "20195b4e3378c573840c6d7b6ceacf972a31437b5bf89b4439785d98772e4386",
+  "Audio/_KD/Structures/gates/cupboard_open.ogg": "cdb1512021f463549a99cbd4f5b3d2b31ded21ba0c8a4d57724c458cf8fc5f05",
+  "Prototypes/Entities/Structures/Doors/Floor/floorhatch.yml": "2523173f04ccd8d8f1ccd40192f35f86c3ac2d53385c8b5c8718f332af8a535a",
+  "Textures/Structures/Doors/Floor/floorhatch.rsi/closed.png": "0dc83b1592d2ea55604b96854512b210119fc80757faa803d893892fe420c9c0",
+  "Textures/Structures/Doors/Floor/floorhatch.rsi/meta.json": "e544fdcd2e98f6a451f55d4ad5fb9f3af6ea1600160c3589f691b31cf5243c02",
+  "Textures/Structures/Doors/Floor/floorhatch.rsi/open.png": "447f7dab6b4d623a520aee3af94ddb6653557f962176e924db1acce24428c6ba"
+}
