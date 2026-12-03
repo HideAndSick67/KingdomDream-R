@@ -15,7 +15,7 @@ from shutil import copyfile
 import yaml
 
 
-class ResourceLoader(yaml.SafeLoader):
+class ResourceLoader(getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
     """Сохраняет данные с тегами SS14, не создавая объекты C#."""
 
 

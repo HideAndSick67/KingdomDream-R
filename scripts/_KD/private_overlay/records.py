@@ -1,5 +1,6 @@
 """Выбор оригинальных YAML-записей без пересериализации тегов Robust."""
 from pathlib import Path
+import re
 
 import yaml
 
@@ -14,13 +15,32 @@ def records(root: Path, relative: str):
     data = yaml.load(text, Loader=ResourceLoader)
     if not isinstance(tree, yaml.SequenceNode) or not isinstance(data, list):
         raise ValueError(f"Ожидался список прототипов: {relative}")
+    if tree.flow_style or tree.start_mark.column != 0:
+        raise ValueError(f"Ожидался блочный список прототипов: {relative}")
     for node, item in zip(tree.value, data, strict=True):
-        if node.start_mark.column != 2:
-            raise ValueError(f"Ожидалась запись верхнего уровня: {relative}")
+        start = item_start(text, node.start_mark.index, relative)
         key = None
         if isinstance(item, dict) and isinstance(item.get("type"), str) and isinstance(item.get("id"), str):
             key = (item["type"], item["id"])
-        yield key, "- " + text[node.start_mark.index:node.end_mark.index].rstrip()
+        yield key, text[start:node.end_mark.index].rstrip()
+
+
+def item_start(text: str, index: int, relative: str) -> int:
+    """Начало записи включая исходный дефис и пробелы, включая дефис на отдельной строке."""
+    start = text.rfind("\n", 0, index) + 1
+    prefix = text[start:index]
+    if re.fullmatch(r"-[ \t]+", prefix):
+        return start
+    if not prefix.strip():
+        while start > 0:
+            previous = text.rfind("\n", 0, start - 1) + 1
+            line = text[previous:start - 1]
+            if re.fullmatch(r"-[ \t]*(?:#.*)?", line):
+                return previous
+            if line.strip() and not line.lstrip().startswith("#"):
+                break
+            start = previous
+    raise ValueError(f"Ожидалась запись верхнего уровня: {relative}")
 
 
 def write(path: Path, source, title: str):
