@@ -65,7 +65,7 @@ fn nearest(world: &World, map: Entity, upper: i16, from: Vec2) -> Option<Vec2> {
         for y in min.y..=max.y {
             let middle = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
             let distance = from.distance_squared(middle);
-            if distance <= limit && aperture.contains(world, middle) {
+            if distance <= limit && aperture.contains_tile(world, middle) {
                 best = Some(middle);
                 limit = distance;
             }

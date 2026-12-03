@@ -1,6 +1,6 @@
 //! Оптическая прозрачность тайлов по KDZLevelOpeningCache.IsOpeningTile и
 //! CESharedZLevelsSystem.View.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: окклюдеров пола, взгляда вверх, видимости глубже одной палубы сверху,
+//! Нет пока: взгляда вверх, видимости глубже одной палубы сверху,
 //! а также отдельного расчёта света и слышимости.
 
 use std::collections::BTreeSet;
