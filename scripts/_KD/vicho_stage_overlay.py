@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+from private_overlay.locale import stage_locale
 from private_overlay.records import records, write
 from private_overlay.reach import reachable
 from vicho_bundle_paths import assets
@@ -116,8 +117,9 @@ def main():
         help="первый аргумент — корень чистой копии KingdomDream закреплённой ревизии",
     )
     args = p.parse_args()
+    tracked = None
     if args.from_checkout:
-        regular_files(args.donor)
+        tracked = regular_files(args.donor)
         args.donor = args.donor / "Resources"
     target = safe_output(args.output, args.donor)
     donor, donor_errors = index(args.donor)
@@ -142,6 +144,7 @@ def main():
         "resource_aliases": aliases,
         "runtime_verified": False,
         "maps": paths,
+        "locale_files": stage_locale(output, args.donor, tracked),
         "selected": {f"{kind}:{name}": {"origin": src, "file": path}
                      for (kind, name), (src, path, _) in sorted(selected.items())},
         "unresolved": sorted(missing),
