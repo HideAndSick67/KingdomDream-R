@@ -4,6 +4,7 @@
 //! Нет пока: начислений за кражу и назначения роли при старте раунда.
 
 mod objectives;
+mod rule;
 
 use astrocore_ecs::RegistryWorldExt;
 use astrocore_net::NetRegistryWorldExt;
@@ -54,6 +55,7 @@ pub(super) struct ThiefLockpick {
 pub(crate) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<CeThiefRole>("CEThiefRole");
     world.register_net_serde::<CeThiefRole>();
+    rule::install(world, side.is_server());
     if side.is_server() {
         objectives::install(world);
     }
