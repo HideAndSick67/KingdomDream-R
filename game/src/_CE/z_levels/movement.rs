@@ -1,6 +1,6 @@
 //! Вертикальная физика по CESharedZLevelsSystem.Movement.cs и .Activation.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: тянущиеся предметы и клиентское предсказание.
+//! Нет пока: клиентское предсказание.
 
 use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, MetaData, Paused, RegistryWorldExt, Update};
 use astrocore_map::{MapWorldExt, Transform, TransformWorldExt};

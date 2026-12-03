@@ -8,9 +8,11 @@ mod ground;
 pub mod landing;
 pub mod movement;
 pub mod network;
+mod pulling;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);
+    pulling::install(world, side);
 }
