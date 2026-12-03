@@ -1,0 +1,16 @@
+# Адаптировано с Resources/Prototypes/_KD/Enchantment/example_items.yml,
+# KingdomDream @ fc9a79882a4050fec931a8d8aa64a19ed3889eda (ревизия экспорта Vicho−1).
+# Нет пока: общий UI чар. Использует существующий исходный skillPoint HarmfulMagic.
+- type: entity
+  id: KDTomeHarmfulMagic
+  parent: BookBase
+  name: tome of harmful magic
+  description: Reading this tome grants one Harmful Magic skill point on first use.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Misc/scroll.rsi
+    layers:
+    - state: icon
+  - type: KDSkillTome
+    pointType: HarmfulMagic
+    value: 1

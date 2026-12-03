@@ -1,4 +1,5 @@
 //! Системы _CE из KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: остальные системы _CE, не относящиеся к этажам.
+//! Нет пока: полный набор игровых систем и интерфейсов _CE.
 
+pub(crate) mod skill_points;
 pub mod z_levels;
