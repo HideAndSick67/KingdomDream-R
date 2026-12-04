@@ -4,9 +4,8 @@
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: сбор, выдача урожая и метаболизм реагентов.
 
-use std::collections::BTreeMap;
-
 use bevy_ecs::component::Component;
+use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 
 use super::growth::Plant;
@@ -14,13 +13,14 @@ use super::growth::Plant;
 #[derive(Component, Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub(super) struct Producing {
-    pub(super) gather_keys: BTreeMap<String, GatherEntry>,
+    // Как в словаре исходного конфига: при нехватке ресурсов важен порядок ключей.
+    pub(super) gather_keys: IndexMap<String, GatherEntry>,
     pub(super) gather_offset: f32,
 }
 
 impl Default for Producing {
     fn default() -> Self {
-        Self { gather_keys: BTreeMap::new(), gather_offset: 0.7 }
+        Self { gather_keys: IndexMap::new(), gather_offset: 0.7 }
     }
 }
 

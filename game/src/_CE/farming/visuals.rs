@@ -4,8 +4,9 @@
 
 use astrocore_client::Sprite;
 use astrocore_ecs::{ComponentInit, EventWorldExt, GameRng, RegistryWorldExt};
-use astrocore_net::StateApplied;
-use bevy_ecs::{component::Component, entity::Entity, world::World};
+use astrocore_net::{StateApplied, StateApplying};
+use indexmap::IndexSet;
+use bevy_ecs::{component::Component, entity::Entity, resource::Resource, world::World};
 use serde::{Deserialize, Serialize};
 
 use super::growth::Plant;
@@ -112,15 +113,29 @@ fn update(world: &mut World, entity: Entity) {
     world.entity_mut(entity).insert(current);
 }
 
+#[derive(Resource, Default)]
+struct PendingVisuals(IndexSet<Entity>);
+
+pub(super) fn queue_update(world: &mut World, entity: Entity) {
+    if let Some(mut pending) = world.get_resource_mut::<PendingVisuals>() {
+        pending.0.insert(entity);
+    }
+}
+
 pub(super) fn install(world: &mut World) {
+    world.init_resource::<PendingVisuals>();
     world.register_data_component_as::<PlantVisuals>("CEPlantVisuals");
     world.subscribe::<PlantVisuals, ComponentInit>(|world, entity, _| update(world, entity));
+    world.subscribe_broadcast::<StateApplying>(|world, _| {
+        // Не оставляем записи после неудачно применённого пакета.
+        world.resource_mut::<PendingVisuals>().0.clear();
+    });
     world.subscribe_broadcast::<StateApplied>(|world, _| {
-        let mut query = world.query::<(Entity, &Plant, &PlantVisuals, &Sprite)>();
-        let plants: Vec<_> = query.iter(world).map(|(entity, _, _, _)| entity).collect();
-        for entity in plants {
+        let mut pending = std::mem::take(&mut world.resource_mut::<PendingVisuals>().0);
+        for entity in pending.drain(..) {
             update(world, entity);
         }
+        world.resource_mut::<PendingVisuals>().0 = pending;
     });
 }
 

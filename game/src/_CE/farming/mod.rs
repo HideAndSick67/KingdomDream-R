@@ -9,13 +9,17 @@ use astrocore_ecs::{
 };
 use astrocore_map::{MapWorldExt, TileDefinitions};
 use astrocore_net::NetRegistryWorldExt;
-use bevy_ecs::{component::Component, entity::Entity, query::Without, world::World};
+use bevy_ecs::{
+    change_detection::DetectChangesMut,
+    component::Component, entity::Entity, query::Without, world::World,
+};
 
 use crate::Side;
 
 #[cfg(feature = "client")]
 mod fruit_visuals;
 mod growth;
+mod network;
 mod produce;
 #[cfg(feature = "client")]
 mod visuals;
@@ -48,30 +52,29 @@ fn init(world: &mut World, entity: Entity) {
 }
 
 fn update_plant(world: &mut World, entity: Entity) {
-    let Some(mut after) = world.get::<Plant>(entity).cloned() else { return; };
     let energy = world.get::<EnergyFromLight>(entity).copied().map_or(0.0, |source| {
         source.gain(super::roof::under_sunlight(world, entity))
     });
     let soil = world.tile_of(entity)
         .and_then(|tile| world.get_resource::<TileDefinitions>()?.get(tile.tile.type_id))
-        .and_then(|definition| after.soil_resource_gathering.get(&definition.id).copied())
+        .and_then(|definition| world.get::<Plant>(entity)?.soil_resource_gathering.get(&definition.id).copied())
         .unwrap_or(0.0);
-    after.adjust_budgets(energy, 0.0);
-    if after.growth_level >= 1.0
-        && let Some(mut producing) = world.get::<Producing>(entity).cloned()
-        && producing.grow_fruit(&mut after)
-        && let Some(mut current) = world.get_mut::<Producing>(entity)
+    let mut components = world.query::<(&mut Plant, Option<&mut Producing>, Option<&Growing>)>();
+    let Ok((mut plant, producing, growing)) = components.get_mut(world, entity) else { return; };
+    let before = (plant.energy, plant.resource, plant.growth_level);
+    let state = plant.bypass_change_detection();
+    state.adjust_budgets(energy, 0.0);
+    if let Some(mut producing) = producing
+        && producing.bypass_change_detection().grow_fruit(state)
     {
-        *current = producing;
+        producing.set_changed();
     }
-    after.adjust_budgets(0.0, soil);
-    if let Some(growing) = world.get::<Growing>(entity) {
-        after.grow(*growing);
+    state.adjust_budgets(0.0, soil);
+    if let Some(growing) = growing {
+        state.grow(*growing);
     }
-    if let Some(mut current) = world.get_mut::<Plant>(entity) {
-        if current.energy != after.energy { current.energy = after.energy; }
-        if current.resource != after.resource { current.resource = after.resource; }
-        if current.growth_level != after.growth_level { current.growth_level = after.growth_level; }
+    if before != (state.energy, state.resource, state.growth_level) {
+        plant.set_changed();
     }
 }
 
@@ -100,8 +103,8 @@ pub(super) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<Growing>("CEPlantGrowing");
     world.register_data_component_as::<EnergyFromLight>("CEPlantEnergyFromLight");
     world.register_data_component_as::<Producing>("CEPlantProducing");
-    world.register_net_serde::<Plant>();
-    world.register_net_serde::<Producing>();
+    world.register_net_component::<Plant>();
+    world.register_net_component::<Producing>();
     #[cfg(feature = "client")]
     if !side.is_server() {
         visuals::install(world);
