@@ -3,9 +3,10 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального и звукового оформления, долива луж и админ-команд.
+//! Нет пока: визуального и звукового оформления, админ-команд и температурного эффекта.
 
 mod cover;
+mod flood;
 mod rain;
 
 use astrocore_data::{DataNode, from_node};
@@ -156,4 +157,12 @@ pub(super) fn install(world: &mut World, side: Side) {
         });
         world.add_game_systems(Update, update);
     }
+}
+
+pub(crate) fn rain_evaporation_factor(
+    world: &World,
+    puddle: Entity,
+    volume: crate::fixed_point::FixedPoint2,
+) -> crate::fixed_point::FixedPoint2 {
+    flood::evaporation_factor(world, puddle, volume)
 }

@@ -20,7 +20,7 @@ mod aperture_ambience;
 mod aperture_audio;
 mod aperture_speech;
 mod aperture_light;
-mod weather;
+pub(crate) mod weather;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     expendable_light::install(world, side);

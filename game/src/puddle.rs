@@ -423,12 +423,14 @@ fn tick_evaporation(world: &mut World) {
                 )
             })
             .collect();
+        let rain = crate::kd::weather::rain_evaporation_factor(world, puddle, solution.volume);
         let emptied = containers::modify(world, soln, |s, _| {
             for (id, factor) in &proportions {
                 let tick = evaporation.evaporation_amount
                     * FixedPoint2::from_f32(EVAPORATION_COOLDOWN as f32)
                     * speed
-                    * *factor;
+                    * *factor
+                    * rain;
                 s.split_with_only(tick, &[id.as_str()]);
             }
             s.volume == FixedPoint2::ZERO

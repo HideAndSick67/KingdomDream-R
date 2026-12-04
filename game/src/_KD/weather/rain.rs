@@ -1,6 +1,6 @@
 //! Дождевые лужи около игроков по Content.Server/Weather/WeatherSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: промывки существующих луж, ускоренного испарения и следов снега.
+//! Нет пока: следов снега.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -16,12 +16,15 @@ use crate::fixed_point::FixedPoint2;
 use crate::random::{GameRandom, random};
 use crate::solution::Solution;
 
-use super::{NetworkWeather, cover, positive};
+use super::{NetworkWeather, cover, flood, positive};
 
 const SAMPLE_RADIUS: i32 = 48;
 
 #[derive(Component, Default)]
-struct FallTimers(BTreeMap<usize, f64>);
+struct FallTimers {
+    spill: BTreeMap<usize, f64>,
+    flood: BTreeMap<usize, f64>,
+}
 
 #[derive(Deserialize)]
 struct WeatherDefinition {
@@ -44,6 +47,10 @@ struct PuddleEffect {
     min_quantity: Option<f64>,
     max_quantity: Option<f64>,
     #[serde(default)]
+    floods_puddles: bool,
+    flood_interval_seconds: Option<f64>,
+    max_puddle_volume: Option<f64>,
+    #[serde(default)]
     tile_whitelist: Vec<String>,
     #[serde(default)]
     tile_blacklist: Vec<String>,
@@ -62,7 +69,8 @@ pub(super) fn update(world: &mut World, now: f64) {
         .filter_map(|(map, weather)| {
             let elapsed = now - weather.starts_at;
             let timers = world.get::<FallTimers>(map);
-            let due = timers.is_none_or(|t| t.0.is_empty() || t.0.values().any(|at| *at <= elapsed));
+            let due = timers.is_none_or(|t| t.spill.is_empty()
+                || t.spill.values().chain(t.flood.values()).any(|at| *at <= elapsed));
             due.then(|| (map, weather.prototype.clone(), elapsed))
         })
         .collect();
@@ -73,27 +81,41 @@ pub(super) fn update(world: &mut World, now: f64) {
         else {
             continue;
         };
+        if world.get::<FallTimers>(map).is_none() {
+            world.entity_mut(map).insert(FallTimers::default());
+        }
         for (index, effect) in definition.effects.iter().enumerate() {
-            if world.get::<FallTimers>(map).and_then(|t| t.0.get(&index)).is_some_and(|at| *at > elapsed) {
-                continue;
+            let Some(mut timers) = world.get_mut::<FallTimers>(map) else { break; };
+            let wash = effect.kind == "Puddle" && effect.floods_puddles
+                && timers.flood.get(&index).is_none_or(|at| *at <= elapsed);
+            if wash {
+                timers.flood.insert(index, elapsed + positive(effect.flood_interval_seconds, 5.0));
             }
-            let next = elapsed + positive(effect.interval_seconds, 30.0);
-            if let Some(mut timers) = world.get_mut::<FallTimers>(map) {
-                timers.0.insert(index, next);
-            } else {
-                world.entity_mut(map).insert(FallTimers(BTreeMap::from([(index, next)])));
+            let due = timers.spill.get(&index).is_none_or(|at| *at <= elapsed);
+            if due {
+                timers.spill.insert(index, elapsed + positive(effect.interval_seconds, 30.0));
             }
-            if effect.kind == "Puddle" && effect.amount.unwrap_or(1) > 0 {
+            if wash {
+                let (min, max) = effect.quantity_bounds();
+                let cap = effect.max_puddle_volume.filter(|v| v.is_finite()).unwrap_or(0.0);
+                flood::fill(world, map, effect.reagent.as_deref().unwrap_or("Water"), min, max, cap);
+            }
+            if due && effect.kind == "Puddle" && effect.amount.unwrap_or(1) > 0 {
                 spill(world, map, effect);
             }
         }
     }
 }
 
+impl PuddleEffect {
+    fn quantity_bounds(&self) -> (f64, f64) {
+        let default = positive(self.quantity, 10.0);
+        (positive(self.min_quantity, default), positive(self.max_quantity, default))
+    }
+}
+
 fn spill(world: &mut World, map: Entity, effect: &PuddleEffect) {
-    let default_volume = positive(effect.quantity, 10.0);
-    let min = positive(effect.min_quantity, default_volume);
-    let max = positive(effect.max_quantity, default_volume);
+    let (min, max) = effect.quantity_bounds();
     let chance = effect.chance.filter(|n| n.is_finite()).unwrap_or(1.0).clamp(0.0, 1.0);
     let levels: Vec<_> = world.get::<LevelApertures>(map)
         .map(|data| data.levels.iter().copied().collect())
@@ -159,7 +181,9 @@ fn spill(world: &mut World, map: Entity, effect: &PuddleEffect) {
         for &tile in tiles.iter().take(count) {
             let quantity = super::sample(world, min, max) as f32;
             let solution = Solution::of(reagent, FixedPoint2::from_f32(quantity));
-            crate::puddle::try_spill_at_tile(world, tile, &solution, false, true);
+            if let Some(puddle) = crate::puddle::try_spill_at_tile(world, tile, &solution, false, true) {
+                flood::mark_rain(world, puddle);
+            }
         }
     }
 }
