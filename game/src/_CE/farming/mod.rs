@@ -1,7 +1,7 @@
 //! Серверный рост растений _CE: пассивная энергия, почва и расход при росте.
 //! Источник: Content.Server/_CE/Farming/CEFarmingSystem{,.Resourse}.cs и
 //! Content.Shared/_CE/Farming/Components @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: реагенты, семена, плоды, сбор, проверка посадки и смена спрайтов.
+//! Нет пока: реагенты, семена, плоды, сбор, проверка посадки и внешний вид плодов.
 
 use astrocore_ecs::{
     EntityUnpaused, EventWorldExt, GameRng, GameTime, GameWorldExt, MapInit,
@@ -14,6 +14,8 @@ use bevy_ecs::{component::Component, entity::Entity, query::Without, world::Worl
 use crate::Side;
 
 mod growth;
+#[cfg(feature = "client")]
+mod visuals;
 use growth::{EnergyFromLight, Growing, Plant};
 
 #[derive(Component)]
@@ -86,6 +88,10 @@ pub(super) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<Growing>("CEPlantGrowing");
     world.register_data_component_as::<EnergyFromLight>("CEPlantEnergyFromLight");
     world.register_net_serde::<Plant>();
+    #[cfg(feature = "client")]
+    if !side.is_server() {
+        visuals::install(world);
+    }
     if side.is_server() {
         world.subscribe::<Plant, MapInit>(|world, entity, _| init(world, entity));
         world.subscribe::<Plant, EntityUnpaused>(|world, entity, event| {
