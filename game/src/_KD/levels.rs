@@ -83,10 +83,11 @@ pub(crate) fn install_daylight(
     game_map: &GameMap,
     input: &StationInputs,
 ) {
-    let Some(environment) = game_map.stations.get(&input.station)
-        .and_then(|station| station.components.iter().find(|node| {
-            node.get("type").and_then(DataNode::as_str) == Some("CEStationZLevels")
-        }))
+    let Some(station) = game_map.stations.get(&input.station) else { return; };
+    super::weather::attach(world, map, &station.components);
+    let Some(environment) = station.components.iter().find(|node| {
+        node.get("type").and_then(DataNode::as_str) == Some("CEStationZLevels")
+    })
         .and_then(|levels| levels.get("zLevelsComponentOverrides"))
         .and_then(DataNode::as_seq)
     else {

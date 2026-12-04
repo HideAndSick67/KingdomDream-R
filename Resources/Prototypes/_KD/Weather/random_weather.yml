@@ -1,0 +1,14 @@
+# Из Resources/Prototypes/_KD/weather.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: randomWeather
+  id: KDVichoWeather
+  minIntervalSeconds: 600
+  maxIntervalSeconds: 1200
+  weather:
+  - weather: CERain
+    chance: 0.65
+    minDurationSeconds: 90
+    maxDurationSeconds: 180
+  - weather: CEStorm
+    chance: 0.35
+    minDurationSeconds: 60
+    maxDurationSeconds: 150
