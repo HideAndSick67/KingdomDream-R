@@ -650,6 +650,7 @@ pub fn install_content(world: &mut World, side: Side) {
     gas_tank::install(world, side);
     radiation::install(world, side);
     singularity::install(world, side);
+    ce::ore_vein::install(world, side);
     destructible::install(world, side);
     explosion::install(world, side);
     multipart::install(world, side);
