@@ -1,7 +1,7 @@
 //! Серверная проверка покрытия осадков на плитке.
 //! Источник: SharedWeatherSystem.CanWeatherAffect и CEWeatherSystem.TryGetSurfaceTile,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: ручной маски Roof на гриде и клиентского кэша.
+//! Нет пока: ручной маски Roof на гриде.
 
 use std::collections::BTreeSet;
 
@@ -52,11 +52,14 @@ pub(super) fn water_cells(world: &mut World) -> BTreeSet<(Entity, TileCoord)> {
     bodies.into_iter().filter_map(|entity| world.tile_of(entity).map(|tile| (tile.grid, tile.coord))).collect()
 }
 
+pub(super) fn locally_covered(world: &World, grid: &MapGrid, tile: TileRef) -> bool {
+    crate::ce::roof::has_local_roof(world, tile)
+        || grid.anchored_at(tile.coord).iter().any(|&e| world.get::<BlockWeather>(e).is_some())
+}
+
 pub(super) fn covered(world: &World, map: Entity, level: i16, tile: TileRef) -> bool {
     let Some(grid) = world.get::<MapGrid>(tile.grid) else { return true; };
-    if crate::ce::roof::has_local_roof(world, tile)
-        || grid.anchored_at(tile.coord).iter().any(|&e| world.get::<BlockWeather>(e).is_some())
-    {
+    if locally_covered(world, grid, tile) {
         return true;
     }
 

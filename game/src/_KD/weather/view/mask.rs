@@ -5,13 +5,10 @@
 
 use std::collections::BTreeSet;
 
-use astrocore_map::{Map, MapGrid, TileCoord, TileRef, TransformWorldExt, WorldTransform};
 use bevy::asset::RenderAssetUsages;
 use bevy::mesh::PrimitiveTopology;
 use bevy::prelude::*;
 use bevy_ecs::world::World;
-
-use super::super::cover;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) struct Bounds {
@@ -29,32 +26,11 @@ impl Bounds {
     }
 }
 
-struct Grid<'a> {
-    entity: Entity,
-    grid: &'a MapGrid,
-    pose: WorldTransform,
-    local_level: i16,
-}
+mod grids;
 
 pub(super) fn mesh(world: &World, map: Entity, level: i16, bounds: Bounds, outdoor: &BTreeSet<u16>) -> Mesh {
-    let grids: Vec<_> = world.get::<Map>(map).into_iter().flat_map(|map| map.grids())
-        .filter_map(|&entity| {
-            let grid = world.get::<MapGrid>(entity)?;
-            let pose = world.world_transform(entity)?;
-            let local_level = level.checked_sub(pose.level)?;
-            Some(Grid { entity, grid, pose, local_level })
-        }).collect();
-    let exposed = |x, y| {
-        let center = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
-        grids.iter().all(|entry| {
-            let coord = TileCoord::containing(entry.pose.to_local(center), entry.local_level);
-            let tile = entry.grid.tile(coord);
-            if entry.grid.chunk(coord.chunk()).is_some() && !outdoor.contains(&tile.type_id) {
-                return false;
-            }
-            !cover::covered(world, map, level, TileRef { grid: entry.entity, coord, tile })
-        })
-    };
+    let coverage = grids::Coverage::new(world, map, level, bounds);
+    let exposed = |x, y| coverage.exposed(Vec2::new(x as f32 + 0.5, y as f32 + 0.5), outdoor);
     let mut vertices = Vec::new();
     for y in bounds.min.y..bounds.max.y {
         let mut x = bounds.min.x;
