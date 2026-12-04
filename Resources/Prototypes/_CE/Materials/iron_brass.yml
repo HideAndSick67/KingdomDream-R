@@ -1,0 +1,18 @@
+# Источник: Resources/Prototypes/_CE/Materials/simple.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: material
+  id: CEIron
+  stackEntity: CEScrapIron1
+  name: ce-material-iron
+  unit: materials-unit-bar
+  icon: { sprite: _CE/Objects/Materials/Metals/iron_scrap.rsi, state: scrap }
+  color: "#9093a1"
+  price: 1.2
+
+- type: material
+  id: CEBrass
+  stackEntity: CEScrapBrass1
+  name: ce-material-brass
+  unit: materials-unit-bar
+  icon: { sprite: _CE/Objects/Materials/Metals/brass_scrap.rsi, state: scrap }
+  color: "#bb7547"
+  price: 1.4

@@ -1,6 +1,6 @@
 # Прототип: Resources/Prototypes/_CE/Entities/Structures/Industrial/conveyor.yml,
 # KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4; оригинальная RSI совпадает с CrystallEdge.
-# Нет пока: рецепта, строительного графа и лестничных лент.
+# Для лестничных лент используются отдельные прототипы.
 - type: entity
   id: CEConveyorBelt
   name: conveyor belt
@@ -52,6 +52,9 @@
     powerLoad: 0.1
   - type: ExtensionCableReceiver
     receptionRange: 0
+  - type: Construction
+    graph: CEConveyorBelt
+    node: CEConveyorBelt
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic

@@ -1,0 +1,13 @@
+# Источник: Resources/Prototypes/_CE/Recipes/Construction/conveyor.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: construction
+  hide: false
+  id: CEConveyorBelt
+  graph: CEConveyorBelt
+  startNode: start
+  targetNode: CEConveyorBelt
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
