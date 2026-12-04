@@ -9,6 +9,7 @@ pub mod flight;
 mod flight_battery;
 mod flight_control;
 mod flight_trail;
+mod ghost_mover;
 mod ground;
 pub mod landing;
 pub(crate) mod look_down;
@@ -26,6 +27,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     flight_battery::install(world, side);
     flight_control::install(world, side);
     flight_trail::install(world, side);
+    ghost_mover::install(world, side);
     vehicle::install(world, side);
     viewer::install(world, side);
     look_down::install(world, side);
