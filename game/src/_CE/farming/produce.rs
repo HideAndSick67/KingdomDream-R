@@ -2,7 +2,7 @@
 //! Источник: Content.Shared/_CE/Farming/Components/CEPlantProducingComponent.cs,
 //! Content.Server/_CE/Farming/CEFarmingSystem.Resourse.cs
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: сбор, выдача урожая и метаболизм реагентов.
+//! Нет пока: метаболизм реагентов.
 
 use bevy_ecs::component::Component;
 use indexmap::IndexMap;
