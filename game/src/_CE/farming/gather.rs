@@ -7,7 +7,7 @@ use std::f32::consts::TAU;
 
 use astrocore_audio::{AudioWorldExt, SoundSpecifier};
 use astrocore_ecs::{EventWorldExt, GameRng, RegistryWorldExt};
-use astrocore_map::{SpawnWorldExt, TransformWorldExt};
+use astrocore_map::{EntityCoordinates, SpawnWorldExt, TransformWorldExt};
 use astrocore_math::{Angle, Vec2};
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 use indexmap::IndexSet;
@@ -40,10 +40,10 @@ struct GatherOnInteract {
     experience_for_gathering_amount: f32,
 }
 
-const fn default_delay() -> f64 { 1.0 }
-fn default_sound() -> SoundSpecifier { SoundSpecifier::collection("CEGrassGathering") }
-fn default_experience() -> String { "Athletic".into() }
-const fn default_amount() -> f32 { 0.02 }
+pub(super) const fn default_delay() -> f64 { 1.0 }
+pub(super) fn default_sound() -> SoundSpecifier { SoundSpecifier::collection("CEGrassGathering") }
+pub(super) fn default_experience() -> String { "Athletic".into() }
+pub(super) const fn default_amount() -> f32 { 0.02 }
 
 #[derive(Clone)]
 struct Gather {
@@ -52,7 +52,7 @@ struct Gather {
 
 // RoundToEqualLevels(growth, 1, maxProduce + 1) из Content.Shared/Rounding/ContentHelpers.cs.
 // MidpointRounding.ToZero усекает дробную часть, а полная зрелость даёт ровно maxProduce.
-fn produce_count(growth: f32, maximum: i32) -> i32 {
+pub(super) fn produce_count(growth: f32, maximum: i32) -> i32 {
     if !growth.is_finite() || growth <= 0.0 || maximum <= 0 {
         return 0;
     }
@@ -118,24 +118,32 @@ fn done(world: &mut World, entity: Entity, event: &mut DoAfterDone<Gather>) {
     }
     for (_, prototype, count) in picked {
         for _ in 0..count {
-            let (delta, rotation) = world.get_resource_mut::<GameRng>().map_or(
-                (Vec2::ZERO, Angle::ZERO),
-                |mut rng| {
-                    let radius_limit = rng.range_f32(0.0, offset);
-                    let direction = Angle::radians(rng.range_f32(0.0, TAU));
-                    let radius = rng.range_f32(0.0, radius_limit);
-                    let rotation = Angle::radians(rng.range_f32(0.0, TAU));
-                    (direction.rotate(Vec2::new(radius, 0.0)), rotation)
-                },
-            );
-            let mut spawn_at = at;
-            spawn_at.position += delta;
-            if let Ok(item) = world.spawn_attached(&prototype, spawn_at) {
-                let _ = world.set_local_rotation(item, rotation);
+            if spawn_drop(world, &prototype, at, offset, true) {
                 experience::try_add(world, event.user, &xp_kind, xp_amount);
             }
         }
     }
+}
+
+// RobustToolbox RandomExtensions.NextVector2 @ b6ddb30dd86d34f6772b7b063eca0438a82ce47b.
+pub(super) fn spawn_drop(
+    world: &mut World, prototype: &str, mut at: EntityCoordinates,
+    radius: f32, random_radius_limit: bool,
+) -> bool {
+    let (delta, rotation) = world.get_resource_mut::<GameRng>().map_or(
+        (Vec2::ZERO, Angle::ZERO),
+        |mut rng| {
+            let limit = if random_radius_limit { rng.range_f32(0.0, radius) } else { radius };
+            let direction = Angle::radians(rng.range_f32(0.0, TAU));
+            let length = rng.range_f32(0.0, limit);
+            let rotation = Angle::radians(rng.range_f32(0.0, TAU));
+            (direction.rotate(Vec2::new(length, 0.0)), rotation)
+        },
+    );
+    at.position += delta;
+    let Ok(item) = world.spawn_attached(prototype, at) else { return false; };
+    let _ = world.set_local_rotation(item, rotation);
+    true
 }
 
 pub(super) fn install(world: &mut World, side: Side) {
