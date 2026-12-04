@@ -199,7 +199,9 @@ fn weightless_of(world: &World, entity: Entity) -> (bool, bool) {
     if matches!(body.body_type, BodyType::Static | BodyType::Kinematic) {
         return (false, false);
     }
-    if crate::ce::z_levels::air_caught::is_active(world, entity) {
+    if crate::ce::z_levels::air_caught::is_active(world, entity)
+        || crate::ce::z_levels::flight::is_active(world, entity)
+    {
         return (true, false);
     }
     if let Some(ignore) = world.get::<MovementIgnoreGravity>(entity) {

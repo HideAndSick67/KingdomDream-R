@@ -5,6 +5,7 @@
 pub(crate) mod air_caught;
 pub mod chasm;
 mod components;
+pub mod flight;
 mod ground;
 pub mod landing;
 pub mod movement;
@@ -15,6 +16,7 @@ mod view_rules;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     air_caught::install(world, side);
+    flight::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);

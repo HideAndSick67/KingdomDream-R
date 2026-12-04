@@ -11,7 +11,7 @@ use bevy_ecs::{
     world::World,
 };
 
-use super::{air_caught, chasm, components::{CeZLevelHighGround, CeZPhysics}, ground, network};
+use super::{air_caught, chasm, components::{CeZLevelHighGround, CeZPhysics}, flight, ground, network};
 use crate::Side;
 
 const GRAVITY: f32 = 9.8;
@@ -86,7 +86,10 @@ fn step(world: &mut World, entity: Entity, dt: f32) {
     if air_caught::is_active(world, entity) {
         state.velocity = air_caught::correction(state.local_position);
     } else if status == BodyStatus::OnGround {
-        state.velocity -= GRAVITY * state.gravity_multiplier * dt;
+        let delta = flight::velocity_delta(
+            world, entity, position.z, state.local_position, state.velocity,
+        ).unwrap_or(-GRAVITY * state.gravity_multiplier);
+        state.velocity += delta * dt;
     }
     state.local_position += state.velocity * dt;
 
