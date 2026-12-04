@@ -7,7 +7,7 @@
 pub mod fire;
 pub mod gas;
 pub mod grid;
-mod map_air;
+pub(crate) mod map_air;
 pub mod overlay;
 pub mod sim;
 mod split;
@@ -318,14 +318,19 @@ fn update_tile_data(world: &mut World, grid_entity: Entity, grid: &mut GridAtmos
     };
     update_airtight_data(world, grid_entity, grid, tile);
     if map_atmosphere {
+        let (air, space) = map_air::sample(world, grid_entity, coord.z);
         if !grid.tile(tile).map_atmosphere {
-            let (air, space) = map_air::sample(world, grid_entity, coord.z);
             let t = grid.tile_mut(tile);
-            t.air = Some(air);
-            t.space = space;
             t.map_atmosphere = true;
             t.in_map_tiles = true;
             grid.map_tiles.insert(tile);
+        }
+        let t = grid.tile_mut(tile);
+        if t.air.as_ref() != Some(&air) || t.space != space {
+            t.air_archived = Some(air.clone());
+            t.air = Some(air);
+            t.archived_cycle = 0;
+            t.space = space;
         }
         return;
     }

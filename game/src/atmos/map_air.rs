@@ -1,7 +1,7 @@
 //! Неизменная смесь наружного воздуха, отдельная для каждого мирового Z карты.
 //! Источник: Content.Server/Atmos/EntitySystems/AtmosphereSystem.{Map,GridAtmosphere}.cs
 //! и MapAtmosphere в файлах Vicho, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: обновления от погоды и пересчёта уже поставленных смесей после переноса грида.
+//! Нет пока: пересчёта уже поставленных смесей после переноса грида.
 
 use std::collections::BTreeMap;
 
@@ -9,7 +9,7 @@ use astrocore_data::DataNode;
 use astrocore_map::{Map, MapLoaded, MapPreserved, Transform, TransformWorldExt};
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 
-use super::GasMixture;
+use super::{GasMixture, GridAtmosphere};
 use super::gas::{TCMB, TMAX};
 
 #[derive(Clone)]
@@ -21,6 +21,9 @@ struct Layer {
 
 #[derive(Component, Default)]
 struct MapAir(BTreeMap<i16, Layer>);
+
+#[derive(Component)]
+struct WeatherOffset(f32);
 
 fn decode(node: &DataNode, source: Entity) -> Option<Layer> {
     let space = !node.get("space").and_then(DataNode::as_str)
@@ -78,13 +81,49 @@ fn layer_at(world: &World, map: Entity, z: i16) -> Option<&Layer> {
     Some(layer)
 }
 
+pub(crate) fn has_authored_air(world: &World, map: Entity) -> bool {
+    world.get::<MapAir>(map).is_some()
+}
+
+pub(crate) fn baseline(world: &World, map: Entity, z: i16) -> Option<f32> {
+    let layer = layer_at(world, map, z)?;
+    Some(layer.mixture.temperature())
+}
+
+/// Сдвиг относится только к смеси карты. Состав, базовая температура и YAML не меняются.
+pub(crate) fn set_weather_offset(world: &mut World, map: Entity, offset: f32) {
+    if world.get::<WeatherOffset>(map).map_or(0.0, |t| t.0) == offset {
+        return;
+    }
+    let Some(map_data) = world.get::<Map>(map) else { return; };
+    let grids: Vec<_> = std::iter::once(map)
+        .chain(map_data.grids().iter().copied().filter(|g| *g != map))
+        .collect();
+    if offset == 0.0 {
+        world.entity_mut(map).remove::<WeatherOffset>();
+    } else {
+        world.entity_mut(map).insert(WeatherOffset(offset));
+    }
+    for grid in grids {
+        let Some(mut atmos) = world.get_mut::<GridAtmosphere>(grid) else { continue; };
+        let mut coords = Vec::with_capacity(atmos.map_tiles.len());
+        coords.extend(atmos.map_tiles.iter().map(|tile| atmos.tile(tile).coord));
+        for coord in coords {
+            atmos.invalidate(coord);
+        }
+    }
+}
+
 pub(super) fn sample(world: &World, grid: Entity, local_z: i16) -> (GasMixture, bool) {
-    let layer = (|| {
+    let sample = (|| {
         let map = world.get::<Transform>(grid)?.map()?;
         let z = world.world_transform(grid)?.level.checked_add(local_z)?;
-        layer_at(world, map, z)
+        let layer = layer_at(world, map, z)?;
+        let offset = world.get::<WeatherOffset>(map).map_or(0.0, |t| t.0);
+        let temperature = (layer.mixture.temperature() + offset).clamp(TCMB, TMAX);
+        Some((layer.mixture.clone().with_temperature(temperature), layer.space))
     })();
-    layer.map_or_else(|| (GasMixture::space(), true), |l| (l.mixture.clone(), l.space))
+    sample.unwrap_or_else(|| (GasMixture::space(), true))
 }
 
 #[cfg(test)]

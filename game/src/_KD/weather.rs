@@ -3,13 +3,15 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального слоя внутри нижнего проёма, выбора конкретной погоды командой и температурного эффекта.
+//! Нет пока: визуального слоя внутри нижнего проёма, выбора конкретной погоды
+//! командой и прямого охлаждения воздуха внутри тайлов.
 
 mod audio;
 mod commands;
 mod cover;
 mod flood;
 mod rain;
+mod temperature;
 #[cfg(feature = "client")]
 mod view;
 #[cfg(feature = "client")]
@@ -183,6 +185,7 @@ fn update(world: &mut World) {
         start_random(world, map, &prototype, now, !first);
     }
     rain::update(world, now);
+    temperature::update(world);
 }
 
 pub(super) fn install(world: &mut World, side: Side) {
