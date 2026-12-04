@@ -80,6 +80,10 @@ impl Plant {
         self.resource = adjusted(self.resource, soil, self.resource_max);
     }
 
+    pub(super) fn adjust_growth(&mut self, delta: f32) {
+        self.growth_level = adjusted(self.growth_level, delta, 1.0);
+    }
+
     pub(super) fn grow(&mut self, input: Growing) {
         if self.growth_level >= 1.0 || self.energy < input.energy_cost || self.resource < input.resource_cost
             || !input.energy_cost.is_finite() || !input.resource_cost.is_finite()
@@ -88,7 +92,7 @@ impl Plant {
             return;
         }
         self.adjust_budgets(-input.energy_cost, -input.resource_cost);
-        self.growth_level = (self.growth_level + input.growth_per_update).clamp(0.0, 1.0);
+        self.adjust_growth(input.growth_per_update);
     }
 }
 

@@ -1,7 +1,7 @@
 //! Серверный рост растений _CE: пассивная энергия, почва и расход при росте.
 //! Источник: Content.Server/_CE/Farming/CEFarmingSystem{,.Resourse}.cs и
 //! Content.Shared/_CE/Farming/Components @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: реагенты, семена и проверка посадки.
+//! Нет пока: семена и проверка посадки.
 
 use astrocore_ecs::{
     EntityUnpaused, EventWorldExt, GameRng, GameTime, GameWorldExt, MapInit,
@@ -21,11 +21,14 @@ mod additional;
 mod fruit_visuals;
 mod gather;
 mod growth;
+mod metabolism;
 mod network;
+mod plant_solution;
 mod produce;
 #[cfg(feature = "client")]
 mod visuals;
 use growth::{EnergyFromLight, Growing, Plant};
+use metabolism::Metabolizer;
 use produce::Producing;
 
 #[derive(Component)]
@@ -57,15 +60,25 @@ fn update_plant(world: &mut World, entity: Entity) {
     let energy = world.get::<EnergyFromLight>(entity).copied().map_or(0.0, |source| {
         source.gain(super::roof::under_sunlight(world, entity))
     });
+    if energy != 0.0 && let Some(mut plant) = world.get_mut::<Plant>(entity) {
+        let old = plant.energy;
+        plant.bypass_change_detection().adjust_budgets(energy, 0.0);
+        if plant.energy != old {
+            plant.set_changed();
+        }
+    }
+    let dose = metabolism::consume(world, entity);
     let soil = world.tile_of(entity)
         .and_then(|tile| world.get_resource::<TileDefinitions>()?.get(tile.tile.type_id))
         .and_then(|definition| world.get::<Plant>(entity)?.soil_resource_gathering.get(&definition.id).copied())
         .unwrap_or(0.0);
-    let mut components = world.query::<(&mut Plant, Option<&mut Producing>, Option<&Growing>)>();
-    let Ok((mut plant, producing, growing)) = components.get_mut(world, entity) else { return; };
+    let mut components = world.query::<(&mut Plant, Option<&Metabolizer>, Option<&mut Producing>, Option<&Growing>)>();
+    let Ok((mut plant, metabolizer, producing, growing)) = components.get_mut(world, entity) else { return; };
     let before = (plant.energy, plant.resource, plant.growth_level);
     let state = plant.bypass_change_detection();
-    state.adjust_budgets(energy, 0.0);
+    if let (Some(metabolizer), Some(dose)) = (metabolizer, dose) {
+        metabolizer.apply(state, dose);
+    }
     if let Some(mut producing) = producing
         && producing.bypass_change_detection().grow_fruit(state)
     {
@@ -107,6 +120,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<Producing>("CEPlantProducing");
     world.register_net_component::<Plant>();
     world.register_net_component::<Producing>();
+    metabolism::install(world, side);
     gather::install(world, side);
     additional::install(world, side);
     #[cfg(feature = "client")]
