@@ -3,12 +3,16 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального оформления, админ-команд и температурного эффекта.
+//! Нет пока: визуального слоя внутри нижнего проёма, админ-команд и температурного эффекта.
 
 mod audio;
 mod cover;
 mod flood;
 mod rain;
+#[cfg(feature = "client")]
+mod view;
+#[cfg(feature = "client")]
+pub use view::WeatherViewPlugin;
 
 use astrocore_data::{DataNode, from_node};
 use astrocore_ecs::{EntityUnpaused, EventWorldExt, GameTime, GameWorldExt, Paused, Update};

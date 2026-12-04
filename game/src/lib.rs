@@ -169,6 +169,8 @@ pub mod job_specials;
 pub mod ce;
 #[path = "_KD/mod.rs"]
 mod kd;
+#[cfg(feature = "client")]
+pub use kd::weather::WeatherViewPlugin;
 pub mod kitchen_spike;
 pub mod labels;
 pub mod lathe;
