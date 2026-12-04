@@ -7,6 +7,7 @@
 pub mod fire;
 pub mod gas;
 pub mod grid;
+mod map_air;
 pub mod overlay;
 pub mod sim;
 mod split;
@@ -318,10 +319,10 @@ fn update_tile_data(world: &mut World, grid_entity: Entity, grid: &mut GridAtmos
     update_airtight_data(world, grid_entity, grid, tile);
     if map_atmosphere {
         if !grid.tile(tile).map_atmosphere {
-            // Атмосфера карты (`MapAtmosphereComponent`) — космос, пока карты без неё.
+            let (air, space) = map_air::sample(world, grid_entity, coord.z);
             let t = grid.tile_mut(tile);
-            t.air = Some(GasMixture::space());
-            t.space = true;
+            t.air = Some(air);
+            t.space = space;
             t.map_atmosphere = true;
             t.in_map_tiles = true;
             grid.map_tiles.insert(tile);
@@ -1375,6 +1376,7 @@ fn preserved_atmosphere(world: &World, grid: Entity) -> Option<DataNode> {
 
 /// Файл загружен: гриды с записью `GridAtmosphere` получают атмосферу с воздухом из неё.
 fn adopt(world: &mut World, loaded: &MapLoaded) {
+    map_air::adopt(world, loaded);
     for &grid in &loaded.grids {
         let Some(node) = preserved_atmosphere(world, grid) else {
             continue;
