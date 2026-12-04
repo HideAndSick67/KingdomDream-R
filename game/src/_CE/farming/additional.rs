@@ -59,7 +59,7 @@ fn interact(world: &mut World, entity: Entity, event: &mut InteractUsing) {
         return;
     }
     let mut request = DoAfterArgs::new(
-        event.user, config.gather_delay, Some(entity), Some(event.used), Some(entity),
+        event.user, config.gather_delay, None, Some(event.used), Some(entity),
     );
     request.break_on_damage = true;
     request.break_on_move = true;
