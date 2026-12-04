@@ -107,7 +107,7 @@ pub fn entities_in_range_unoccluded(world: &World, a: Entity, b: Entity, range: 
 }
 
 /// Между точками нет непрозрачных преград (`InRangeUnOccluded`).
-fn in_range_unoccluded(
+pub(crate) fn in_range_unoccluded(
     world: &World,
     from: MapCoordinates,
     to: MapCoordinates,

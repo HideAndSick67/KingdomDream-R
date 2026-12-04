@@ -1180,7 +1180,7 @@ fn incapacitated(world: &World, entity: Entity) -> bool {
     )
 }
 
-/// Получатели речи (`GetRecipients`): игроки на той же карте в радиусе; слышащие всё —
+/// Получатели речи (`GetRecipients`): игроки на том же этаже в радиусе; слышащие всё —
 /// и вне радиуса.
 pub fn recipients(
     world: &mut World,
@@ -1198,7 +1198,7 @@ pub fn recipients(
         let Some(to) = world.map_coordinates(listener) else {
             continue;
         };
-        if to.map != from.map {
+        if to.map != from.map || to.z != from.z {
             continue;
         }
         let observer = world.get::<GhostHearing>(listener).is_some();

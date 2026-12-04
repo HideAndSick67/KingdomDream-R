@@ -58,7 +58,7 @@ pub(super) fn routes(world: &World, origin: MapCoordinates) -> Vec<MapCoordinate
     routes
 }
 
-fn nearest(world: &World, map: Entity, upper: i16, from: Vec2) -> Option<Vec2> {
+pub(super) fn nearest(world: &World, map: Entity, upper: i16, from: Vec2) -> Option<Vec2> {
     let aperture = ApertureView::new(world, map, upper)?;
     let min = (from - Vec2::splat(RADIUS)).floor().as_ivec2();
     let max = (from + Vec2::splat(RADIUS)).floor().as_ivec2();
