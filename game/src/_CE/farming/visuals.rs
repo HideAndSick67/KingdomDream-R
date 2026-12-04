@@ -1,6 +1,6 @@
 //! Клиентские стадии роста из исходных RSI.
 //! Источник: Content.Client/_CE/Farming/{CEClientFarmingSystem,CEPlantVisualsComponent}.cs
-//! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Нет пока: слоёв созревающих плодов.
+//! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Плоды рисуются отдельными слоями.
 
 use astrocore_client::Sprite;
 use astrocore_ecs::{ComponentInit, EventWorldExt, GameRng, RegistryWorldExt};
@@ -81,6 +81,10 @@ fn update(world: &mut World, entity: Entity) {
         | (Some(DrawStage::Mature(a)), DrawStage::Mature(b)) => *a == b,
         _ => false,
     };
+    super::fruit_visuals::update(world, entity, match current {
+        DrawStage::Growing(_) => None,
+        DrawStage::Mature(variant) => Some(variant),
+    });
     if same {
         return;
     }

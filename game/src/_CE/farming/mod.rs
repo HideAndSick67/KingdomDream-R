@@ -1,7 +1,7 @@
 //! Серверный рост растений _CE: пассивная энергия, почва и расход при росте.
 //! Источник: Content.Server/_CE/Farming/CEFarmingSystem{,.Resourse}.cs и
 //! Content.Shared/_CE/Farming/Components @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: реагенты, семена, плоды, сбор, проверка посадки и внешний вид плодов.
+//! Нет пока: реагенты, семена, сбор и проверка посадки.
 
 use astrocore_ecs::{
     EntityUnpaused, EventWorldExt, GameRng, GameTime, GameWorldExt, MapInit,
@@ -13,10 +13,14 @@ use bevy_ecs::{component::Component, entity::Entity, query::Without, world::Worl
 
 use crate::Side;
 
+#[cfg(feature = "client")]
+mod fruit_visuals;
 mod growth;
+mod produce;
 #[cfg(feature = "client")]
 mod visuals;
 use growth::{EnergyFromLight, Growing, Plant};
+use produce::Producing;
 
 #[derive(Component)]
 struct NextUpdate(f64);
@@ -52,7 +56,15 @@ fn update_plant(world: &mut World, entity: Entity) {
         .and_then(|tile| world.get_resource::<TileDefinitions>()?.get(tile.tile.type_id))
         .and_then(|definition| after.soil_resource_gathering.get(&definition.id).copied())
         .unwrap_or(0.0);
-    after.adjust_budgets(energy, soil);
+    after.adjust_budgets(energy, 0.0);
+    if after.growth_level >= 1.0
+        && let Some(mut producing) = world.get::<Producing>(entity).cloned()
+        && producing.grow_fruit(&mut after)
+        && let Some(mut current) = world.get_mut::<Producing>(entity)
+    {
+        *current = producing;
+    }
+    after.adjust_budgets(0.0, soil);
     if let Some(growing) = world.get::<Growing>(entity) {
         after.grow(*growing);
     }
@@ -87,7 +99,9 @@ pub(super) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<Plant>("CEPlant");
     world.register_data_component_as::<Growing>("CEPlantGrowing");
     world.register_data_component_as::<EnergyFromLight>("CEPlantEnergyFromLight");
+    world.register_data_component_as::<Producing>("CEPlantProducing");
     world.register_net_serde::<Plant>();
+    world.register_net_serde::<Producing>();
     #[cfg(feature = "client")]
     if !side.is_server() {
         visuals::install(world);
