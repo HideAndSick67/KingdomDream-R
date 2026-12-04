@@ -19,6 +19,8 @@
     size: Normal
   - type: Circuitboard
 
+
+
 - type: entity
   id: CEMachineCoreFunnel
   parent: CEBaseMachineCore
@@ -34,4 +36,22 @@
       Magic: 1
       Cycle: 3
       Order: 3
+  # KD edit end
+
+
+- type: entity
+  id: CEMachineCoreDrill
+  parent: CEBaseMachineCore
+  name: drill machine core
+  components:
+  - type: MachineBoard
+    prototype: CEDrill
+  - type: StaticPrice
+    price: 100
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Chaos: 6
+      Earth: 3
   # KD edit end

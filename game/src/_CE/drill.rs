@@ -1,7 +1,7 @@
 //! Стационарный бур с питанием, уроном по лучу и бонусной добычей.
 //! Источник: `Content.Shared/_CE/Drill/{CEDrillComponent,CESharedDrillSystem}.cs`
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Как в исходнике, нулевая маска не задевает цели.
+//! Группы луча по умолчанию соответствуют исходнику; явная маска 0 отключает попадания.
 //! Нет пока: клиентское предсказание и красная вспышка попадания.
 
 use std::{collections::HashSet, time::Duration};
@@ -9,7 +9,7 @@ use std::{collections::HashSet, time::Duration};
 use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, MetaData, Paused, RegistryWorldExt, Update};
 use astrocore_map::TransformWorldExt;
 use astrocore_math::Vec2;
-use astrocore_physics::{CollisionGroups, Ray, RayWorldExt};
+use astrocore_physics::{CollisionGroups, Ray, RayWorldExt, group_bits};
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 use serde::{Deserialize, Serialize};
 
@@ -37,7 +37,12 @@ struct Drill {
 impl Default for Drill {
     fn default() -> Self {
         Self {
-            collision_mask: CollisionGroups(0),
+            collision_mask: CollisionGroups(
+                ["MobMask", "Impassable", "MachineMask", "Opaque"]
+                    .into_iter()
+                    .filter_map(group_bits)
+                    .fold(0, |mask, group| mask | group),
+            ),
             enabled: false,
             jitter_amplitude: 0.5,
             jitter_freq: 1000.0,

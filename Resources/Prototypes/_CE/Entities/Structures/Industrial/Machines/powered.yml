@@ -1,0 +1,10 @@
+# Источник: Resources/Prototypes/_CE/Entities/Structures/Industrial/Machines/base.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  abstract: true
+  parent: BaseMachine
+  id: CEBaseMachinePowered
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 1
+  - type: ExtensionCableReceiver
+    receptionRange: 0
