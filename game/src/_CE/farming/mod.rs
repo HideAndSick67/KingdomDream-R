@@ -7,7 +7,6 @@ use astrocore_ecs::{
     EntityUnpaused, EventWorldExt, GameRng, GameTime, GameWorldExt, MapInit,
     MetaData, Paused, RegistryWorldExt, Update,
 };
-use astrocore_map::{MapWorldExt, TileDefinitions};
 use astrocore_net::NetRegistryWorldExt;
 use bevy_ecs::{
     change_detection::DetectChangesMut,
@@ -17,6 +16,7 @@ use bevy_ecs::{
 use crate::Side;
 
 mod additional;
+mod examine;
 #[cfg(feature = "client")]
 mod fruit_visuals;
 mod gather;
@@ -27,6 +27,7 @@ mod network;
 mod plant_solution;
 mod produce;
 mod seeds;
+mod soil;
 #[cfg(feature = "client")]
 mod visuals;
 use growth::{EnergyFromLight, Growing, Plant};
@@ -70,10 +71,7 @@ fn update_plant(world: &mut World, entity: Entity) {
         }
     }
     let dose = metabolism::consume(world, entity);
-    let soil = world.tile_of(entity)
-        .and_then(|tile| world.get_resource::<TileDefinitions>()?.get(tile.tile.type_id))
-        .and_then(|definition| world.get::<Plant>(entity)?.soil_resource_gathering.get(&definition.id).copied())
-        .unwrap_or(0.0);
+    let soil = soil::passive_resource(world, entity);
     let mut components = world.query::<(&mut Plant, Option<&Metabolizer>, Option<&mut Producing>, Option<&Growing>)>();
     let Ok((mut plant, metabolizer, producing, growing)) = components.get_mut(world, entity) else { return; };
     let before = (plant.energy, plant.resource, plant.growth_level);
@@ -128,6 +126,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     additional::install(world, side);
     seeds::install(world, side);
     kudzu::install(world, side);
+    examine::install(world, side);
     #[cfg(feature = "client")]
     if !side.is_server() {
         visuals::install(world);

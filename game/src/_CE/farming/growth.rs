@@ -47,8 +47,8 @@ impl Default for Growing {
 #[serde(default)]
 pub(super) struct EnergyFromLight {
     energy: f32,
-    daytime: bool,
-    nighttime: bool,
+    pub(super) daytime: bool,
+    pub(super) nighttime: bool,
 }
 
 impl Default for EnergyFromLight {

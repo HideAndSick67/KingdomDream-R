@@ -32,9 +32,9 @@ struct OnDestruct {
 
 #[derive(Component, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct OnInteract {
+pub(super) struct OnInteract {
     #[serde(default)]
-    produce: IndexMap<String, i32>,
+    pub(super) produce: IndexMap<String, i32>,
     tool_whitelist: Option<EntityWhitelist>,
     #[serde(default = "default_delay")]
     gather_delay: f64,
