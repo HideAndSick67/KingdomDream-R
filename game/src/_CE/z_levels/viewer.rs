@@ -35,7 +35,11 @@ fn notify(world: &mut World, viewer: Entity, key: &str) {
     world.popup_entity_for(&message, viewer, viewer, PopupType::SmallCaution);
 }
 
-fn disable(world: &mut World, viewer: Entity, feedback: bool) {
+pub(super) fn has_viewer(world: &World, entity: Entity) -> bool {
+    world.get::<LevelViewer>(entity).is_some()
+}
+
+pub(super) fn disable(world: &mut World, viewer: Entity, feedback: bool) {
     if world.get::<UpperLevelView>(viewer).is_none() {
         return;
     }
@@ -51,6 +55,7 @@ fn disable(world: &mut World, viewer: Entity, feedback: bool) {
 }
 
 fn detach(world: &mut World, viewer: Entity) {
+    super::look_down::cancel(world, viewer);
     disable(world, viewer, false);
     if let Some(action) = world.get::<LevelViewer>(viewer).map(|c| c.action) {
         world.remove_action(viewer, action);
@@ -97,6 +102,7 @@ fn toggle(world: &mut World, viewer: Entity, event: &mut ActionEvent) {
         notify(world, viewer, "kd-zlevel-look-up-fail");
         return;
     }
+    super::look_down::cancel(world, viewer);
     world.entity_mut(viewer).insert(UpperLevelView);
     world.set_toggled(event.action, true);
     notify(world, viewer, "kd-zlevel-look-up-enabled");

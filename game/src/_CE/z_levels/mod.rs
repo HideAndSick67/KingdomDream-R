@@ -11,6 +11,7 @@ mod flight_control;
 mod flight_trail;
 mod ground;
 pub mod landing;
+pub(crate) mod look_down;
 pub mod movement;
 pub mod network;
 mod pulling;
@@ -27,6 +28,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     flight_trail::install(world, side);
     vehicle::install(world, side);
     viewer::install(world, side);
+    look_down::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);

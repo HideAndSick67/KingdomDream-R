@@ -138,13 +138,17 @@ pub fn bindings(resources: &Resources) -> Bindings {
         contexts.add(name, parent.unwrap_or(COMMON_CONTEXT));
         contexts.add_functions(name, functions.iter().copied());
     }
+    contexts.add_functions("human", [crate::ce::z_levels::look_down::KEY]);
     contexts.set_active("human");
     let mut keys = KeyBindings::default();
     let loaded = resources
         .read_to_string("keybinds.yml")
         .map_err(|error| error.to_string())
         .and_then(|text| astrocore_data::parse_yaml(&text).map_err(|error| error.to_string()))
-        .and_then(|node| keys.load_defaults(&node).map_err(|error| error.to_string()));
+        .and_then(|mut node| {
+            crate::ce::z_levels::look_down::add_default(&mut node);
+            keys.load_defaults(&node).map_err(|error| error.to_string())
+        });
     match loaded {
         Ok(()) => {
             if let Ok(text) = std::fs::read_to_string("keybinds.yml")
