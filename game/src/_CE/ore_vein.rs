@@ -1,7 +1,7 @@
 //! Добыча руды по порогам накопленного урона.
 //! Источник: `Content.Shared/_CE/OreVein/{CEOreVeinComponent,CEOreVeinSystem}.cs`
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: дополнительные броски механического бура и предсказание на клиенте.
+//! Нет пока: предсказание на клиенте.
 
 use astrocore_audio::{AudioWorldExt, SoundSpecifier};
 use astrocore_data::DataNode;
@@ -68,13 +68,20 @@ fn on_damage(world: &mut World, vein: Entity, event: &mut DamageChanged) {
     };
     state.mines_remaining -= 1;
     let depleted = state.mines_remaining == 0;
+    let extraction = state.max_mines.saturating_sub(state.mines_remaining);
+    let bonus = event.origin.is_some_and(|origin| {
+        super::drill::gets_extra_ore(world, origin, extraction)
+    });
 
     if world.contains_resource::<Prototypes>() {
-        let loot = world.resource_scope(|world, prototypes: bevy_ecs::world::Mut<Prototypes>| {
-            table_spawns(&def.table, &prototypes, &mut random(world))
-        });
-        for item in loot {
-            let _ = world.spawn_on_map(&item, at);
+        let rolls = if bonus { 2 } else { 1 };
+        for _ in 0..rolls {
+            let loot = world.resource_scope(|world, prototypes: bevy_ecs::world::Mut<Prototypes>| {
+                table_spawns(&def.table, &prototypes, &mut random(world))
+            });
+            for item in loot {
+                let _ = world.spawn_on_map(&item, at);
+            }
         }
     }
     world.play_at(&def.spawn_sound, at, None);
