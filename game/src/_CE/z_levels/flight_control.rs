@@ -9,10 +9,10 @@ use astrocore_map::TransformWorldExt;
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 use serde::{Deserialize, Serialize};
 
-use super::{components::CeZPhysics, flight, network};
+use super::{components::CeZPhysics, flight, network, vehicle};
 use crate::{
     Side,
-    actions::{ActionEvent, ActionsWorldExt},
+    actions::{Action, ActionEvent, ActionsWorldExt, ensure_action},
     do_after::{DoAfterArgs, DoAfterDone, DoAfterWorldExt},
 };
 
@@ -73,7 +73,11 @@ fn map_init(world: &mut World, entity: Entity, _: &mut MapInit) {
         &control.toggle_action_proto,
     ]) {
         if action.is_none() {
-            *action = world.add_action(entity, prototype, None);
+            *action = if vehicle::is_flight_vehicle(world, entity) {
+                ensure_action(world, entity, None, prototype)
+            } else {
+                world.add_action(entity, prototype, None)
+            };
         }
     }
     if let Some(mut control) = world.get_mut::<ControllableFlight>(entity) {
@@ -88,13 +92,20 @@ fn removed(world: &mut World, entity: Entity, _: &mut ComponentRemove) {
         return;
     };
     for action in actions.into_iter().flatten() {
-        world.remove_action(entity, action);
+        if let Some(owner) = world.get::<Action>(action).and_then(|component| component.attached_entity) {
+            world.remove_action(owner, action);
+        }
         world.queue_delete(action);
     }
 }
 
 fn on_action(world: &mut World, entity: Entity, event: &mut ActionEvent) {
-    if event.handled || event.performer != entity || !flight::has_flyer(world, entity) {
+    let allowed = if vehicle::is_flight_vehicle(world, entity) {
+        vehicle::operator(world, entity) == Some(event.performer)
+    } else {
+        event.performer == entity
+    };
+    if event.handled || !allowed || !flight::has_flyer(world, entity) {
         return;
     }
     let Some(control) = world.get::<ControllableFlight>(entity) else {
@@ -136,7 +147,9 @@ fn on_action(world: &mut World, entity: Entity, event: &mut ActionEvent) {
 }
 
 fn done(world: &mut World, entity: Entity, event: &mut DoAfterDone<StartFlight>) {
-    if event.cancelled || event.handled {
+    if event.cancelled || event.handled
+        || (vehicle::is_flight_vehicle(world, entity) && vehicle::operator(world, entity).is_none())
+    {
         if !flight::is_active(world, entity) {
             flight::set_visuals(world, entity, false);
         }
@@ -146,6 +159,22 @@ fn done(world: &mut World, entity: Entity, event: &mut DoAfterDone<StartFlight>)
         flight::set_visuals(world, entity, false);
     }
     event.handled = true;
+}
+
+pub(super) fn grant_actions(world: &mut World, entity: Entity, user: Entity) {
+    if let Some(actions) = world.get::<ControllableFlight>(entity).map(|c| c.actions) {
+        for action in actions.into_iter().flatten() {
+            world.add_action_direct(user, action);
+        }
+    }
+}
+
+pub(super) fn revoke_actions(world: &mut World, entity: Entity, user: Entity) {
+    if let Some(actions) = world.get::<ControllableFlight>(entity).map(|c| c.actions) {
+        for action in actions.into_iter().flatten() {
+            world.remove_action(user, action);
+        }
+    }
 }
 
 pub(super) fn install(world: &mut World, side: Side) {

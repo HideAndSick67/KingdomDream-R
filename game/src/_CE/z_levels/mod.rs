@@ -14,6 +14,7 @@ pub mod movement;
 pub mod network;
 mod pulling;
 mod safe_fall;
+mod vehicle;
 mod view_rules;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
@@ -21,6 +22,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     flight::install(world, side);
     flight_battery::install(world, side);
     flight_control::install(world, side);
+    vehicle::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);
