@@ -1,0 +1,13 @@
+# Источник: KingdomDream / Resources/Prototypes/_CE/Entities/Stations/base.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4
+
+- type: entity
+  id: CEBaseStationArrivals
+  abstract: true
+  components:
+    - type: CEStationArrivals
+
+- type: entity
+  id: CEBaseStationEconomy
+  abstract: true
+  components:
+  - type: CEStationEconomy

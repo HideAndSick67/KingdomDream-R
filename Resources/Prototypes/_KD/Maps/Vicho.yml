@@ -1,0 +1,79 @@
+# Источник: KingdomDream / Resources/Prototypes/_KD/Maps/Vicho.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4
+
+- type: gameMap
+  id: Vicho
+  mapName: Vicho
+  mapPath: /Maps/_KD/Vicho/Vicho0.yml
+  minPlayers: 0
+  stations:
+    Vicho:
+      stationProto: CEStandardImperialFloatingIsland
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "Vicho"
+      - type: StationJobs
+        availableJobs:
+          #Citizens
+          KDTaverner: [ 1, 1 ]
+          KDAristocrat: [ 1, 1 ]
+          KDPeasant: [ -1, -1 ]
+          KDBeggar: [ -1, -1 ]
+          KDLumberjack: [ 3, 3 ]
+          KDYeomen: [ 2, 2 ]
+          KDJester: [ 1, 1 ]
+          KDMercenary: [ 1, 1 ]
+          #Guild
+          KDNobleman: [ 1, 1 ]
+          KDSmelter: [ 1, 1 ]
+          #Guard
+          KDSergeant: [ 1, 1]
+          KDGuardsman: [ 3, 3 ]
+          KDRecruit: [ 2, 2 ]
+          #Command
+          KDGuardCommander: [ 1, 1 ]
+          KDHeadman: [ 1, 1 ]
+          KDGuardZhelejov: [ 1, 1 ]
+          KDChurchLady: [1, 1]
+          KDCourtMage: [ 1, 1]
+          #Church
+          KDChurchPreacher: [1, 1]
+          KDChurchInquisitor: [1, 1]
+          KDChurchPilgrim: [1, 1]
+          KDChurchFlagellant: [2, 2]
+          # Miner Brotherhood
+          KDMiner: [ 3, 3 ]
+          KDMasterMiner: [ 1, 1]
+      - type: RandomWeather
+        prototype: KDVichoWeather
+      - type: CEStationZLevels
+        mapsBelow:
+        - /Maps/_KD/Vicho/Vicho-1.yml
+        mapsAbove:
+        - /Maps/_KD/Vicho/Vicho1.yml
+        - /Maps/_KD/Vicho/Vicho2.yml
+        - /Maps/_KD/Vicho/Vicho3.yml
+        zLevelsComponentOverrides:
+        - type: MapAtmosphere
+          space: False
+          mixture:
+            volume: 2500
+            immutable: True
+            temperature: 293.15
+            moles:
+              Oxygen: 21.824879
+              Nitrogen: 82.10312
+        - type: Parallax
+          parallax: CESky
+        - type: SunShadowCycle
+          offset: 100
+          duration: 1200
+        - type: LightCycle
+          offset: 100
+          duration: 1800
+          originalColor: "#75e3ff"
+          dayDurationMultiplier: 2.0
+          nightDurationMultiplier: 1.0
+        - type: CEZLevelMapRoof
+        - type: SunShadow
+        - type: MapLight
+          ambientLightColor: "#75e3ff"
