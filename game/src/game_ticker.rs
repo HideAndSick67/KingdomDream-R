@@ -1175,6 +1175,7 @@ pub fn load_game_map(
                 }
                 return Err(error);
             }
+            crate::kd::levels::install_daylight(world, map_entity, game_map, &input);
             if initialize {
                 world.initialize_map(map_entity);
             }

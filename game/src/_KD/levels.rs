@@ -1,7 +1,7 @@
 //! Сборка Vicho на одном MapId.
 //! Источник: Content.Server/_CE/ZLevels/Core/CEZLevelsSystem.cs и
 //! Resources/Prototypes/_KD/Maps/Vicho.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: перенос настроек окружения отдельно для каждого этажа.
+//! Нет пока: погоды, крыш и атмосферы по этажам.
 
 use astrocore_data::DataNode;
 use astrocore_map::{MapId, MapLoadOptions, MapLoadReport, MapLoadWorldExt};
@@ -75,6 +75,25 @@ pub(crate) fn import_floors(
         grids.extend(report.grids);
     }
     Ok(grids)
+}
+
+pub(crate) fn install_daylight(
+    world: &mut World,
+    map: Entity,
+    game_map: &GameMap,
+    input: &StationInputs,
+) {
+    let Some(environment) = game_map.stations.get(&input.station)
+        .and_then(|station| station.components.iter().find(|node| {
+            node.get("type").and_then(DataNode::as_str) == Some("CEStationZLevels")
+        }))
+        .and_then(|levels| levels.get("zLevelsComponentOverrides"))
+        .and_then(DataNode::as_seq)
+    else {
+        return;
+    };
+    let floors = std::iter::once(0).chain(input.floors.iter().map(|floor| floor.z));
+    crate::ce::day_cycle::attach(world, map, floors, environment);
 }
 
 pub(crate) fn join_station(
