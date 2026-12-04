@@ -1,0 +1,48 @@
+# Референс: Content.Shared/_CE/ZLevels/Flight и Resources/Prototypes/_CE/Entities/Actions/flight.yml,
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4; также публичный crystall-edge @ ea62c034.
+
+- type: entity
+  id: CEActionZFlightUp
+  name: Move up
+  description: Move up one Z-Level
+  components:
+  - type: Action
+    useDelay: 1.5
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    state: up
+  - type: InstantAction
+    event: !type:CEZFlightActionUp
+
+- type: entity
+  id: CEActionZFlightDown
+  name: Move down
+  description: Move down one Z-Level
+  components:
+  - type: Action
+    useDelay: 1.5
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    state: down
+  - type: InstantAction
+    event: !type:CEZFlightActionDown
+
+- type: entity
+  id: CEActionZFlightToggle
+  name: Toggle flight mode
+  description: Toggle flight mode on or off
+  components:
+  - type: Action
+    useDelay: 1.5
+  - type: InstantAction
+    event: !type:ToggleActionEvent
+  - type: Sprite
+    sprite: _CE/Actions/misc.rsi
+    layers:
+    - state: toggle_flight
+  - type: GenericVisualizer
+    visuals:
+      enum.ActionState.Toggled:
+        0:
+          True: { state: toggle_flight_on }
+          False: { state: toggle_flight }

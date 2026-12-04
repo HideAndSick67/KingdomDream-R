@@ -50,6 +50,10 @@ pub struct FlightStarted;
 #[derive(Debug)]
 pub struct FlightStopped;
 
+pub(super) fn has_flyer(world: &World, entity: Entity) -> bool {
+    world.get::<CeZFlyer>(entity).is_some()
+}
+
 pub fn is_active(world: &World, entity: Entity) -> bool {
     world.get::<CeZFlyer>(entity).is_some_and(|flight| flight.active)
 }
