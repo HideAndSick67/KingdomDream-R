@@ -1,0 +1,10 @@
+# Refs: crystallpunk-14/crystall-edge @ 73d0f016b63758814bd4d3ef7c5d778e6e0af3ad, Resources/Prototypes/_CE/Entities/Effects/misc.yml
+- type: entity
+  id: CEOverchargeBrightVFX
+  parent: CEOverchargeVFX
+  suffix: Bright
+  components:
+  - type: PointLight
+    radius: 5
+    energy: 5
+    netsync: false
