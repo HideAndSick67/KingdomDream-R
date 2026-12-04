@@ -37,6 +37,7 @@ use crate::tag::TagWorldExt;
 use crate::tools::{ToolWorldExt, register_tool_event};
 
 mod guided;
+mod guided_interaction;
 
 /// Сущность в графе строительства (`ConstructionComponent`).
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1631,6 +1632,7 @@ pub fn install(world: &mut World, side: Side) {
         world.register_net_event::<StartStructureConstruction>();
         return;
     }
+    guided_interaction::install(world);
     register_tool_event::<ConstructionDoAfter>(world);
     world.register_net_event::<StartStructureConstruction>();
     world.subscribe_net_event::<StartStructureConstruction>(|world, event| {
