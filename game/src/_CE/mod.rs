@@ -2,6 +2,7 @@
 //! Нет пока: полный набор игровых систем и интерфейсов _CE.
 
 pub(crate) mod auto_tile_placement;
+pub(crate) mod conveyor;
 pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
 pub(crate) mod drill;

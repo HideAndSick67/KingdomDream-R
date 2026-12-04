@@ -632,6 +632,7 @@ pub fn install_content(world: &mut World, side: Side) {
     power_monitoring::install(world, side);
     container_fill::install(world, side);
     conveyor::install(world, side);
+    ce::conveyor::install(world, side);
     item_slots::install(world, side);
     flatpack::install(world, side);
     ame::install(world, side);
