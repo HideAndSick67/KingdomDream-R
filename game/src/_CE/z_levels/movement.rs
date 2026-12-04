@@ -11,7 +11,7 @@ use bevy_ecs::{
     world::World,
 };
 
-use super::{air_caught, chasm, components::{CeZLevelHighGround, CeZPhysics}, flight, ground, network};
+use super::{air_caught, chasm, components::{CeZLevelHighGround, CeZPhysics}, flight, flight_trail, ground, network};
 use crate::Side;
 
 const GRAVITY: f32 = 9.8;
@@ -144,9 +144,11 @@ fn step(world: &mut World, entity: Entity, dt: f32) {
     if let Some(position) = world.map_coordinates(entity) {
         state.current_z_level = i32::from(position.z);
     }
+    let trace_height = state.local_position;
     if let Some(mut component) = world.get_mut::<CeZPhysics>(entity) {
         *component = state;
     }
+    flight_trail::sample(world, entity, trace_height);
     if let Some(impact_speed) = hit {
         world.raise(entity, &mut LevelHit { impact_speed });
     }

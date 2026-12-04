@@ -9,7 +9,7 @@ use astrocore_net::{AppearanceWorldExt, NetRegistryWorldExt};
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 use serde::{Deserialize, Serialize};
 
-use super::components::CeZPhysics;
+use super::{components::CeZPhysics, flight_trail};
 use crate::{
     Side,
     ambient_sound::set_ambience,
@@ -54,6 +54,10 @@ pub(super) fn has_flyer(world: &World, entity: Entity) -> bool {
     world.get::<CeZFlyer>(entity).is_some()
 }
 
+pub(super) fn active_trace(world: &World, entity: Entity) -> Option<&str> {
+    world.get::<CeZFlyer>(entity).filter(|flyer| flyer.active)?.flight_vfx.as_deref()
+}
+
 pub fn is_active(world: &World, entity: Entity) -> bool {
     world.get::<CeZFlyer>(entity).is_some_and(|flight| flight.active)
 }
@@ -90,6 +94,9 @@ pub fn try_activate(world: &mut World, entity: Entity) -> bool {
     }
     refresh_weightless(world, entity);
     set_visuals(world, entity, true);
+    if let Some(physics) = world.get::<CeZPhysics>(entity) {
+        flight_trail::sample(world, entity, physics.local_position);
+    }
     world.raise(entity, &mut FlightStarted);
     true
 }

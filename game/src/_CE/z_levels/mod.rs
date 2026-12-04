@@ -8,6 +8,7 @@ mod components;
 pub mod flight;
 mod flight_battery;
 mod flight_control;
+mod flight_trail;
 mod ground;
 pub mod landing;
 pub mod movement;
@@ -22,6 +23,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     flight::install(world, side);
     flight_battery::install(world, side);
     flight_control::install(world, side);
+    flight_trail::install(world, side);
     vehicle::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
