@@ -119,6 +119,16 @@ pub(super) fn install(world: &mut World, side: Side) {
         return;
     }
     world.subscribe::<StrapVehicle, BuckleChanged>(changed);
+    world.subscribe::<StrapVehicle, crate::buckle::BuckleAttempt>(|world, entity, event| {
+        if event.strap == entity && !event.unbuckle && crate::foldable::is_folded(world, entity) {
+            event.cancelled = true;
+        }
+    });
+    world.subscribe::<StrapVehicle, crate::foldable::FoldAttempt>(|world, entity, event| {
+        if operator(world, entity).is_some() {
+            event.cancelled = true;
+        }
+    });
     world.subscribe::<Vehicle, MapInit>(|world, vehicle, _| refresh(world, vehicle));
     world.subscribe::<Vehicle, UpdateCanMove>(|world, vehicle, event| {
         if operator(world, vehicle).is_none()
