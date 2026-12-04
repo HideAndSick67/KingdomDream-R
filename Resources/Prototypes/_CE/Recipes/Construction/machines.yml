@@ -1,0 +1,10 @@
+# Источник: Resources/Prototypes/_CE/Recipes/Construction/machines.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: construction
+  hide: false
+  id: CEMachine
+  graph: CEMachine
+  startNode: start
+  targetNode: machine
+  category: construction-category-machines
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false

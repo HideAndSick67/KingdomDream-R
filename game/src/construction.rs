@@ -40,6 +40,7 @@ mod guided;
 mod guided_interaction;
 mod machine_board;
 mod machine_frame;
+mod machine_stock;
 
 /// Сущность в графе строительства (`ConstructionComponent`).
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -525,6 +526,7 @@ pub fn perform_action(world: &mut World, entity: Entity, user: Option<Entity>, a
         Some("AdminLog") => {}
         // Рама пересчитывает прогресс из контейнеров при каждом обращении.
         Some("MachineFrameRegenerateProgress") => {}
+        Some("RaiseEvent") => machine_stock::raise_deconstructed(world, entity, action),
         Some("AddContainer") => {
             if let Some(container) = text(action, "container") {
                 add_container(world, entity, &container);
@@ -825,7 +827,12 @@ fn handle_event(
         }
         return result;
     }
-    let guided_edge = guided::next_edge(&graph, node, construction.target_node.as_deref());
+    // Для рамы подсказка не запрещает обычные действия: монтировка сначала вынимает детали.
+    let guided_edge = if world.get::<machine_frame::MachineFrame>(entity).is_some() {
+        None
+    } else {
+        guided::next_edge(&graph, node, construction.target_node.as_deref())
+    };
     handle_node(world, entity, interaction, node, guided_edge, validation)
 }
 
@@ -861,7 +868,9 @@ pub fn change_node(
     };
     if let Some(mut construction) = world.get_mut::<Construction>(entity) {
         construction.node = node.to_owned();
-        if construction.target_node.as_deref() == Some(node) {
+        if construction.target_node.as_deref() == Some(node)
+            || (graph_id == "CEMachine" && node == "destroyed")
+        {
             construction.target_node = None;
         }
     }
@@ -871,7 +880,10 @@ pub fn change_node(
         current: node.to_owned(),
     };
     if let Some(prototype) = board_prototype.as_ref().or(target.entity.as_ref()) {
-        if let Some(new) = change_entity(world, entity, user, prototype) {
+        if let Some(new) = change_entity(world, entity, prototype, board_prototype.is_some()) {
+            if perform && changed.graph == "CEMachine" && node == "destroyed" {
+                perform_actions(world, new, user, &target.actions);
+            }
             world.raise(new, &mut changed);
             return true;
         }
@@ -904,8 +916,8 @@ pub struct ConstructionNodeChanged {
 fn change_entity(
     world: &mut World,
     entity: Entity,
-    user: Option<Entity>,
     prototype: &str,
+    from_board: bool,
 ) -> Option<Entity> {
     let current = world
         .get::<astrocore_ecs::MetaData>(entity)
@@ -924,7 +936,11 @@ fn change_entity(
     let anchored = world
         .get::<Transform>(entity)
         .is_some_and(Transform::anchored);
-    let new = world.spawn_attached(prototype, coordinates).ok()?;
+    let new = if from_board {
+        machine_stock::spawn_from_frame(world, prototype, coordinates)?
+    } else {
+        world.spawn_attached(prototype, coordinates).ok()?
+    };
     if let Some(rotation) = rotation {
         let _ = world.set_coordinates(new, coordinates, Some(rotation));
     }
@@ -960,7 +976,6 @@ fn change_entity(
     world.raise(entity, &mut event);
     world.raise_and_broadcast(new, &mut event);
     world.queue_delete(entity);
-    let _ = user;
     Some(new)
 }
 
@@ -1588,6 +1603,7 @@ pub fn audit(world: &mut World) -> Audit {
     fn walk_actions(actions: &[DataNode], out: &mut Vec<String>) {
         for action in actions {
             match action.type_tag() {
+                Some("RaiseEvent") if machine_stock::is_deconstructed(action) => {}
                 Some(tag) if KNOWN_ACTIONS.contains(&tag) => {}
                 Some(tag) => out.push(format!("действие {tag}")),
                 None => {}
@@ -1654,6 +1670,7 @@ pub fn install(world: &mut World, side: Side) {
     world.register_data_component::<Construction>();
     machine_board::install(world);
     machine_frame::install(world, side);
+    machine_stock::install(world, side);
     if !side.is_server() {
         world.register_net_event::<StartStructureConstruction>();
         return;

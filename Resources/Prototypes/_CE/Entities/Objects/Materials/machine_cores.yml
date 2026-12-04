@@ -1,0 +1,37 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Materials/machine_cores.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEBaseMachineCore
+  parent: BaseItem
+  name: machine core
+  description: A modular control core containing the circuitry and logic needed to assemble and operate advanced machines.
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: MachineBoard
+    stackRequirements:
+      CEBrassSheet: 1
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _CE/Structures/Industrial/machine_cores.rsi
+    state: generic
+  - type: Item
+    size: Normal
+  - type: Circuitboard
+
+- type: entity
+  id: CEMachineCoreFunnel
+  parent: CEBaseMachineCore
+  name: funnel machine core
+  components:
+  - type: MachineBoard
+    prototype: CEFunnel
+  - type: StaticPrice
+    price: 4
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Order: 3
+  # KD edit end

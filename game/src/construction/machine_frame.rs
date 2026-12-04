@@ -152,6 +152,12 @@ pub(super) fn install(world: &mut World, side: Side) {
             event.handled = true;
         }
     });
+    world.subscribe::<MachineFrame, super::ConstructionBeforeDelete>(|world, frame, event| {
+        if !event.cancelled {
+            let _ = world.empty_container(frame, BOARD);
+            let _ = world.empty_container(frame, PARTS);
+        }
+    });
     world.subscribe::<MachineFrame, Examined>(|world, frame, event| {
         if event.is_in_details_range && let Some(board) = installed_board(world, frame) {
             let name = world.entity_arg(board);
