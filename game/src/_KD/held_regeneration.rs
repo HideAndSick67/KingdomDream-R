@@ -55,6 +55,10 @@ fn update(world: &mut World) {
         total.health_per_second += effect.health_per_second;
     }
 
+    for (wearer, mana) in super::enchantments::equipped_mana(world) {
+        totals.entry(wearer).or_default().mana_per_second += mana;
+    }
+
     let due = world.resource_scope(|world, mut next: bevy_ecs::world::Mut<NextRegen>| {
         next.0.retain(|user, _| totals.contains_key(user));
         let mut due = Vec::new();

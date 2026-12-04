@@ -7,6 +7,7 @@ mod ground_despawn;
 pub(crate) mod player_placed_tiles;
 mod skill_tome;
 mod held_regeneration;
+mod enchantments;
 mod magic_essence;
 
 mod aperture_ambience;
@@ -20,6 +21,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     crate::ce::skill_points::install(world);
     skill_tome::install(world, side);
     held_regeneration::install(world, side);
+    enchantments::install(world, side);
     magic_essence::install(world, side);
     aperture_audio::install(world, side);
     aperture_ambience::install(world, side);
