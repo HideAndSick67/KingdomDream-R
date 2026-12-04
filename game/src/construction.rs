@@ -39,6 +39,7 @@ use crate::tools::{ToolWorldExt, register_tool_event};
 mod guided;
 mod guided_interaction;
 mod machine_board;
+mod machine_frame;
 
 /// Сущность в графе строительства (`ConstructionComponent`).
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -297,6 +298,7 @@ fn flag(node: &DataNode, key: &str, default: bool) -> bool {
 /// Условие ребра (`IGraphCondition`).
 pub fn check_condition(world: &World, entity: Entity, condition: &DataNode) -> bool {
     match condition.type_tag() {
+        Some("MachineFrameComplete") => machine_frame::complete(world, entity),
         Some("EntityAnchored") => {
             let anchored = world
                 .get::<Transform>(entity)
@@ -521,6 +523,8 @@ pub fn perform_action(world: &mut World, entity: Entity, user: Option<Entity>, a
         }
         // Журнал администратора ещё не перенесён (фаза 8).
         Some("AdminLog") => {}
+        // Рама пересчитывает прогресс из контейнеров при каждом обращении.
+        Some("MachineFrameRegenerateProgress") => {}
         Some("AddContainer") => {
             if let Some(container) = text(action, "container") {
                 add_container(world, entity, &container);
@@ -1514,6 +1518,7 @@ fn finish_build(world: &mut World, user: Entity, ack: u32, cancelled: bool) {
 // Сверка с данными.
 
 const KNOWN_CONDITIONS: &[&str] = &[
+    "MachineFrameComplete",
     "EntityAnchored",
     "WirePanel",
     "ContainerNotEmpty",
@@ -1528,6 +1533,7 @@ const KNOWN_CONDITIONS: &[&str] = &[
     "StorageWelded",
 ];
 const KNOWN_ACTIONS: &[&str] = &[
+    "MachineFrameRegenerateProgress",
     "SpawnPrototype",
     "GivePrototype",
     "DeleteEntity",
@@ -1647,6 +1653,7 @@ pub fn audit(world: &mut World) -> Audit {
 pub fn install(world: &mut World, side: Side) {
     world.register_data_component::<Construction>();
     machine_board::install(world);
+    machine_frame::install(world, side);
     if !side.is_server() {
         world.register_net_event::<StartStructureConstruction>();
         return;
