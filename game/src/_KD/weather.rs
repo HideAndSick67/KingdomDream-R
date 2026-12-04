@@ -10,6 +10,7 @@ mod commands;
 mod cover;
 mod flood;
 mod rain;
+mod snow;
 mod temperature;
 #[cfg(feature = "client")]
 mod view;

@@ -1,0 +1,109 @@
+# CESnow*: CrystallEdge @ ea62c034c064343dd5b432e48cfa0ffef8c35202 (спрайты),
+# Resources/Prototypes/_CE/weather.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4 (параметры).
+# snowstorm.ogg и grasssnow*: оригинальные ресурсы SS14 @ 2f4a2aad, без новых копий.
+- type: weather
+  id: CESnowLight
+  temperatureDelta: -6
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: snowfall_light
+  effects:
+  - type: Decal
+    chance: 0.5
+    intervalSeconds: 25
+    amount: 5
+    tilesPerEffect: 1200
+    maxAmount: 100
+    decals:
+    - grasssnow
+    - grasssnow01
+    - grasssnow02
+    - grasssnow03
+    zIndex: 1
+
+
+- type: weather
+  id: CESnowMedium
+  temperatureDelta: -11
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: snowfall_med
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -10
+  effects:
+  - type: Decal
+    chance: 0.6
+    intervalSeconds: 20
+    amount: 8
+    tilesPerEffect: 900
+    maxAmount: 100
+    decals:
+    - grasssnow
+    - grasssnow01
+    - grasssnow02
+    - grasssnow03
+    - grasssnow04
+    - grasssnow05
+    zIndex: 1
+
+
+- type: weather
+  id: CESnowHeavy
+  temperatureDelta: -16
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: snowfall_heavy
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6
+  effects:
+  - type: Decal
+    chance: 0.7
+    intervalSeconds: 18
+    amount: 11
+    tilesPerEffect: 700
+    maxAmount: 100
+    decals:
+    - grasssnow
+    - grasssnow01
+    - grasssnow02
+    - grasssnow03
+    - grasssnow04
+    - grasssnow05
+    - grasssnow06
+    zIndex: 1
+
+
+- type: weather
+  id: CESnowSolid
+  temperatureDelta: -20
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: snowfall_solid
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6
+  effects:
+  - type: Decal
+    chance: 0.8
+    intervalSeconds: 15
+    amount: 14
+    tilesPerEffect: 500
+    maxAmount: 120
+    decals:
+    - grasssnow
+    - grasssnow01
+    - grasssnow02
+    - grasssnow03
+    - grasssnow04
+    - grasssnow05
+    - grasssnow06
+    - grasssnow07
+    zIndex: 1

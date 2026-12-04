@@ -1,6 +1,6 @@
-//! Дождевые лужи около игроков по Content.Server/Weather/WeatherSystem.cs,
+//! Поверхностные эффекты осадков около игроков по Content.Server/Weather/WeatherSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: следов снега.
+//! Нет пока: нескольких одновременно действующих видов осадков.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -29,14 +29,18 @@ struct FallTimers {
 #[derive(Deserialize)]
 struct WeatherDefinition {
     #[serde(default)]
-    effects: Vec<PuddleEffect>,
+    effects: Vec<SurfaceEffect>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct PuddleEffect {
+struct SurfaceEffect {
     #[serde(rename = "type")]
     kind: String,
+    #[serde(default)]
+    decals: Vec<String>,
+    z_index: Option<i32>,
+    cleanable: Option<bool>,
     chance: Option<f32>,
     interval_seconds: Option<f64>,
     amount: Option<usize>,
@@ -100,22 +104,23 @@ pub(super) fn update(world: &mut World, now: f64) {
                 let cap = effect.max_puddle_volume.filter(|v| v.is_finite()).unwrap_or(0.0);
                 flood::fill(world, map, effect.reagent.as_deref().unwrap_or("Water"), min, max, cap);
             }
-            if due && effect.kind == "Puddle" && effect.amount.unwrap_or(1) > 0 {
-                spill(world, map, effect);
+            let supported = effect.kind == "Puddle"
+                || (effect.kind == "Decal" && !effect.decals.is_empty());
+            if due && supported && effect.amount.unwrap_or(1) > 0 {
+                sample_surface(world, map, effect);
             }
         }
     }
 }
 
-impl PuddleEffect {
+impl SurfaceEffect {
     fn quantity_bounds(&self) -> (f64, f64) {
         let default = positive(self.quantity, 10.0);
         (positive(self.min_quantity, default), positive(self.max_quantity, default))
     }
 }
 
-fn spill(world: &mut World, map: Entity, effect: &PuddleEffect) {
-    let (min, max) = effect.quantity_bounds();
+fn sample_surface(world: &mut World, map: Entity, effect: &SurfaceEffect) {
     let chance = effect.chance.filter(|n| n.is_finite()).unwrap_or(1.0).clamp(0.0, 1.0);
     let levels: Vec<_> = world.get::<LevelApertures>(map)
         .map(|data| data.levels.iter().copied().collect())
@@ -174,16 +179,26 @@ fn spill(world: &mut World, map: Entity, effect: &PuddleEffect) {
             }
         }
     }
-    let reagent = effect.reagent.as_deref().unwrap_or("Water");
     for (total, tiles) in candidates.values_mut() {
         let count = scaled.map_or(limit, |per| (*total / per).clamp(1, limit));
         rng.shuffle(tiles);
-        for &tile in tiles.iter().take(count) {
-            let quantity = super::sample(world, min, max) as f32;
-            let solution = Solution::of(reagent, FixedPoint2::from_f32(quantity));
-            if let Some(puddle) = crate::puddle::try_spill_at_tile(world, tile, &solution, false, true) {
-                flood::mark_rain(world, puddle);
+        if effect.kind == "Decal" {
+            super::snow::apply(world, &tiles[..count.min(tiles.len())], &effect.decals,
+                effect.z_index.unwrap_or(0), effect.cleanable.unwrap_or(true), &mut rng);
+        } else {
+            for &tile in tiles.iter().take(count) {
+                spill(world, tile, effect);
             }
         }
+    }
+}
+
+fn spill(world: &mut World, tile: TileRef, effect: &SurfaceEffect) {
+    let (min, max) = effect.quantity_bounds();
+    let reagent = effect.reagent.as_deref().unwrap_or("Water");
+    let quantity = super::sample(world, min, max) as f32;
+    let solution = Solution::of(reagent, FixedPoint2::from_f32(quantity));
+    if let Some(puddle) = crate::puddle::try_spill_at_tile(world, tile, &solution, false, true) {
+        flood::mark_rain(world, puddle);
     }
 }
