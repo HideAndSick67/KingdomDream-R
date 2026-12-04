@@ -24,3 +24,4 @@ pub(crate) fn install_farming(world: &mut bevy_ecs::world::World, side: crate::S
     roof::install(world);
     farming::install(world, side);
 }
+pub(crate) mod recycler;

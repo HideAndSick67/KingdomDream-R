@@ -55,3 +55,19 @@
       Chaos: 6
       Earth: 3
   # KD edit end
+
+- type: entity
+  id: CEMachineCoreRecycler
+  parent: CEBaseMachineCore
+  name: recycler machine core
+  components:
+  - type: MachineBoard
+    prototype: CERecycler
+  - type: StaticPrice
+    price: 100
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 6
+  # KD edit end
