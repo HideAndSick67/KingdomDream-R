@@ -3,8 +3,7 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального слоя внутри нижнего проёма, выбора конкретной погоды
-//! командой.
+//! Нет пока: визуального слоя внутри нижнего проёма и перекрывающихся осадков.
 
 mod audio;
 mod commands;
@@ -41,12 +40,16 @@ struct Schedule {
 pub(crate) struct NetworkWeather {
     pub prototype: String,
     pub starts_at: f64,
-    pub ends_at: f64,
+    pub ends_at: Option<f64>,
 }
 
 impl NetworkWeather {
+    pub fn active_at(&self, now: f64) -> bool {
+        self.ends_at.is_none_or(|end| now < end)
+    }
+
     pub fn strength(&self, now: f64) -> f32 {
-        let left = self.ends_at - now;
+        let left = self.ends_at.map_or(f64::INFINITY, |end| end - now);
         if left < FADE {
             (left / FADE).clamp(0.0, 1.0) as f32
         } else {
@@ -134,9 +137,9 @@ fn config(world: &World, id: &str) -> Option<RandomWeather> {
 /// Не обрывает клиентские эффекты: сокращает срок только до конца обычного затухания.
 fn fade_out(world: &mut World, map: Entity, now: f64) {
     if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
-        let ends_at = weather.ends_at.min(now + FADE);
-        if ends_at < weather.ends_at {
-            weather.ends_at = ends_at;
+        let deadline = now + FADE;
+        if weather.ends_at.is_none_or(|end| end > deadline) {
+            weather.ends_at = Some(deadline);
         }
     }
 }
@@ -151,15 +154,7 @@ fn start_random(world: &mut World, map: Entity, id: &str, now: f64, roll: bool) 
     let mut next = now + next_interval(world, config.as_ref());
     let started = chosen.is_some();
     if let Some((prototype, duration)) = chosen {
-        let ends_at = now + duration;
-        if let Some(mut active) = world.get_mut::<NetworkWeather>(map)
-            && active.prototype == prototype && active.ends_at > now
-        {
-            active.ends_at = ends_at;
-        } else {
-            rain::forget(world, map);
-            world.entity_mut(map).insert(NetworkWeather { prototype, starts_at: now, ends_at });
-        }
+        set_weather(world, map, prototype, now, Some(now + duration));
         next += duration;
     }
     if let Some(mut timer) = world.get_mut::<Schedule>(map) {
@@ -168,10 +163,21 @@ fn start_random(world: &mut World, map: Entity, id: &str, now: f64, roll: bool) 
     started
 }
 
+fn set_weather(world: &mut World, map: Entity, prototype: String, now: f64, ends_at: Option<f64>) {
+    if let Some(mut active) = world.get_mut::<NetworkWeather>(map)
+        && active.prototype == prototype && active.active_at(now)
+    {
+        active.ends_at = ends_at;
+    } else {
+        rain::forget(world, map);
+        world.entity_mut(map).insert(NetworkWeather { prototype, starts_at: now, ends_at });
+    }
+}
+
 fn update(world: &mut World) {
     let now = world.resource::<GameTime>().cur_time().as_secs_f64();
     let expired: Vec<_> = world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>()
-        .iter(world).filter_map(|(map, weather)| (now > weather.ends_at).then_some(map)).collect();
+        .iter(world).filter_map(|(map, weather)| (!weather.active_at(now)).then_some(map)).collect();
     for map in expired {
         world.entity_mut(map).remove::<NetworkWeather>();
         rain::forget(world, map);
@@ -198,9 +204,12 @@ pub(super) fn install(world: &mut World, side: Side) {
             if let Some(mut timer) = world.get_mut::<Schedule>(map) {
                 timer.next = timer.next.map(|time| time + seconds);
             }
+        });
+        world.subscribe::<NetworkWeather, EntityUnpaused>(|world, map, event| {
             if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
+                let seconds = event.paused_for.as_secs_f64();
                 weather.starts_at += seconds;
-                weather.ends_at += seconds;
+                weather.ends_at = weather.ends_at.map(|end| end + seconds);
             }
         });
         world.add_game_systems(Update, update);

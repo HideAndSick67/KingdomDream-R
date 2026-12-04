@@ -262,7 +262,8 @@ pub fn command_flags(command: &str) -> Option<&'static [u32]> {
         | "nukearm"
         | "nukecodes"
         | "lockeyes"
-        | "random-weather" => &[FUN],
+        | "random-weather"
+        | "weather" => &[FUN],
         "addgas" | "echo" | "appraisegrid" => &[DEBUG],
         "ban" | "pardon" | "banlist" => &[BAN],
         "adminlogs" => &[LOGS],

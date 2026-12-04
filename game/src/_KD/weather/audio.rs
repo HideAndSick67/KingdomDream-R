@@ -120,7 +120,7 @@ fn stop(world: &mut World, playing: &mut Playing) {
 
 pub(super) fn update(world: &mut World) {
     let now = world.resource::<GameTime>().cur_time().as_secs_f64();
-    let state = active(world).filter(|(_, _, _, weather)| now <= weather.ends_at);
+    let state = active(world).filter(|(_, _, _, weather)| weather.active_at(now));
     let Some((listener, map, at, weather)) = state else {
         if let Some(mut playing) = world.remove_resource::<Playing>() {
             stop(world, &mut playing);

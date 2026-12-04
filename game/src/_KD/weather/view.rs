@@ -127,7 +127,7 @@ fn update(
 ) {
     let world = &game.0;
     let clock = world.resource::<GameTime>().cur_time().as_secs_f64();
-    let active = source(world, &eye).filter(|(_, _, weather)| clock < weather.ends_at);
+    let active = source(world, &eye).filter(|(_, _, weather)| weather.active_at(clock));
     let (Some((map, level, weather)), Some(window)) = (active, window) else {
         if let Some(layer) = state.layer.take() {
             commands.entity(layer.entity).despawn();

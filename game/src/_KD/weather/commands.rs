@@ -3,6 +3,8 @@
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: одновременного затухания предыдущего и запуска нового эффекта при смене вида осадков.
 
+mod manual;
+
 use astrocore_console::{ConsoleCommand, ConsoleShell, ConsoleWorldExt};
 use astrocore_ecs::{GameTime, Paused};
 use astrocore_map::{MapId, Maps, MapWorldExt};
@@ -14,6 +16,7 @@ const NAME: &str = "random-weather";
 const HELP: &str = "random-weather <номер карты> <on|off|stop|now|status>";
 
 pub(super) fn install(world: &mut World) {
+    manual::install(world);
     world.register_command(ConsoleCommand {
         name: NAME,
         description: "Управляет случайной погодой на всех этажах карты.",
