@@ -3,7 +3,7 @@
 //! Поиск ближайшей открытой клетки на физическом этаже; кадр обзора этаж не меняет.
 //! Нет пока: низкочастотного фильтра OpenAL; используется его режим без EFX.
 
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 use astrocore_audio::{AudioWorldExt, SoundSource, SoundSpecifier, SoundStream};
 use astrocore_data::from_node;
@@ -27,8 +27,7 @@ const REFRESH: f64 = 0.25;
 #[derive(Resource, Default)]
 struct Playing {
     map: Option<Entity>,
-    prototype: Option<String>,
-    stream: Option<SoundStream>,
+    streams: BTreeMap<String, Option<SoundStream>>,
     tile: Option<(Entity, TileCoord)>,
     refresh_at: f64,
     occlusion: f32,
@@ -109,18 +108,25 @@ fn active(world: &World) -> Option<(Entity, Entity, MapCoordinates, NetworkWeath
 }
 
 fn stop(world: &mut World, playing: &mut Playing) {
-    if let Some(stream) = playing.stream.take() {
+    for stream in std::mem::take(&mut playing.streams).into_values().flatten() {
         world.stop_stream(stream);
     }
     playing.map = None;
-    playing.prototype = None;
     playing.tile = None;
     playing.refresh_at = 0.0;
 }
 
+fn start_stream(world: &mut World, prototype: &str) -> Option<SoundStream> {
+    let sound = world.get_resource::<Prototypes>()?
+        .resolved_node("weather", prototype)?.get("sound")
+        .and_then(|node| from_node::<SoundSpecifier>(node).ok())?;
+    let params = astrocore_audio::AudioParams { looped: true, ..sound.params() };
+    world.play_local_stream(&sound.with_params(params), SoundSource::Global)
+}
+
 pub(super) fn update(world: &mut World) {
     let now = world.resource::<GameTime>().cur_time().as_secs_f64();
-    let state = active(world).filter(|(_, _, _, weather)| weather.active_at(now));
+    let state = active(world).filter(|(_, _, _, weather)| weather.active(now).next().is_some());
     let Some((listener, map, at, weather)) = state else {
         if let Some(mut playing) = world.remove_resource::<Playing>() {
             stop(world, &mut playing);
@@ -130,21 +136,25 @@ pub(super) fn update(world: &mut World) {
     };
 
     let mut playing = world.remove_resource::<Playing>().unwrap_or_default();
-    if playing.map != Some(map) || playing.prototype.as_deref() != Some(weather.prototype.as_str()) {
+    if playing.map != Some(map) {
         stop(world, &mut playing);
         playing.map = Some(map);
-        playing.prototype = Some(weather.prototype.clone());
-        let sound = world.get_resource::<Prototypes>()
-            .and_then(|p| p.resolved_node("weather", &weather.prototype))
-            .and_then(|node| node.get("sound"))
-            .and_then(|node| from_node::<SoundSpecifier>(node).ok());
-        if let Some(sound) = sound {
-            let params = astrocore_audio::AudioParams { looped: true, ..sound.params() };
-            playing.stream = world.play_local_stream(&sound.with_params(params), SoundSource::Global);
-        }
     }
-
-    if let Some(stream) = playing.stream {
+    let keep: BTreeSet<_> = weather.active(now).map(|phase| phase.prototype.as_str()).collect();
+    playing.streams.retain(|prototype, stream| {
+        if keep.contains(prototype.as_str()) {
+            return true;
+        }
+        if let Some(stream) = *stream {
+            world.stop_stream(stream);
+        }
+        false
+    });
+    for phase in weather.active(now) {
+        playing.streams.entry(phase.prototype.clone())
+            .or_insert_with(|| start_stream(world, &phase.prototype));
+    }
+    if playing.streams.values().any(Option::is_some) {
         let start = world.tile_of(listener);
         let key = start.map(|tile| (tile.grid, tile.coord));
         if now >= playing.refresh_at || key != playing.tile {
@@ -160,8 +170,12 @@ pub(super) fn update(world: &mut World) {
             playing.tile = key;
         }
         // Robust BaseAudioSource.Occlusion, применяемый без поддержки EFX.
-        let gain = (-0.3 * playing.occlusion).exp() * weather.strength(now);
-        world.set_local_loop_gain(stream, gain);
+        let audible = (-0.3 * playing.occlusion).exp();
+        for phase in weather.active(now) {
+            if let Some(stream) = playing.streams.get(&phase.prototype).copied().flatten() {
+                world.set_local_loop_gain(stream, audible * phase.strength(now));
+            }
+        }
     }
     world.insert_resource(playing);
 }

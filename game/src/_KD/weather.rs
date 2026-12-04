@@ -3,7 +3,7 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: перекрывающихся осадков и каскада глубже одного видимого проёма.
+//! Нет пока: каскада глубже одного видимого проёма.
 
 mod audio;
 mod commands;
@@ -13,6 +13,7 @@ mod mask_revision;
 mod rain;
 mod snow;
 mod temperature;
+mod timeline;
 #[cfg(feature = "client")]
 mod view;
 #[cfg(feature = "client")]
@@ -23,7 +24,7 @@ use astrocore_ecs::{EntityUnpaused, EventWorldExt, GameTime, GameWorldExt, Pause
 use astrocore_net::NetRegistryWorldExt;
 use astrocore_prototypes::Prototypes;
 use bevy_ecs::{component::Component, entity::Entity, query::Without, world::World};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
 use crate::Side;
 use crate::random::random;
@@ -38,27 +39,7 @@ struct Schedule {
     enabled: bool,
 }
 
-#[derive(Component, Debug, Clone, Deserialize, Serialize)]
-pub(crate) struct NetworkWeather {
-    pub prototype: String,
-    pub starts_at: f64,
-    pub ends_at: Option<f64>,
-}
-
-impl NetworkWeather {
-    pub fn active_at(&self, now: f64) -> bool {
-        self.ends_at.is_none_or(|end| now < end)
-    }
-
-    pub fn strength(&self, now: f64) -> f32 {
-        let left = self.ends_at.map_or(f64::INFINITY, |end| end - now);
-        if left < FADE {
-            (left / FADE).clamp(0.0, 1.0) as f32
-        } else {
-            ((now - self.starts_at) / FADE).clamp(0.0, 1.0) as f32
-        }
-    }
-}
+pub(crate) use timeline::NetworkWeather;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -139,9 +120,8 @@ fn config(world: &World, id: &str) -> Option<RandomWeather> {
 /// Не обрывает клиентские эффекты: сокращает срок только до конца обычного затухания.
 fn fade_out(world: &mut World, map: Entity, now: f64) {
     if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
-        let deadline = now + FADE;
-        if weather.ends_at.is_none_or(|end| end > deadline) {
-            weather.ends_at = Some(deadline);
+        for phase in &mut weather.phases {
+            phase.shorten(now);
         }
     }
 }
@@ -166,23 +146,40 @@ fn start_random(world: &mut World, map: Entity, id: &str, now: f64, roll: bool) 
 }
 
 fn set_weather(world: &mut World, map: Entity, prototype: String, now: f64, ends_at: Option<f64>) {
-    if let Some(mut active) = world.get_mut::<NetworkWeather>(map)
-        && active.prototype == prototype && active.active_at(now)
-    {
-        active.ends_at = ends_at;
-    } else {
-        rain::forget(world, map);
-        world.entity_mut(map).insert(NetworkWeather { prototype, starts_at: now, ends_at });
+    let existed = world.get::<NetworkWeather>(map)
+        .is_some_and(|weather| weather.active(now).any(|phase| phase.prototype == prototype));
+    if !existed {
+        rain::forget(world, map, &prototype);
+    }
+    if world.get::<NetworkWeather>(map).is_none() {
+        world.entity_mut(map).insert(NetworkWeather::default());
+    }
+    if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
+        weather.change(prototype, now, ends_at);
     }
 }
 
 fn update(world: &mut World) {
     let now = world.resource::<GameTime>().cur_time().as_secs_f64();
     let expired: Vec<_> = world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>()
-        .iter(world).filter_map(|(map, weather)| (!weather.active_at(now)).then_some(map)).collect();
-    for map in expired {
-        world.entity_mut(map).remove::<NetworkWeather>();
-        rain::forget(world, map);
+        .iter(world).filter_map(|(map, weather)| {
+            let names: Vec<_> = weather.phases.iter().filter(|phase| !phase.active_at(now))
+                .map(|phase| phase.prototype.clone()).collect();
+            (!names.is_empty()).then_some((map, names))
+        }).collect();
+    for (map, names) in expired {
+        let empty = if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
+            weather.phases.retain(|phase| phase.active_at(now));
+            weather.phases.is_empty()
+        } else {
+            false
+        };
+        for name in &names {
+            rain::forget(world, map, name);
+        }
+        if empty {
+            world.entity_mut(map).remove::<NetworkWeather>();
+        }
     }
     let due: Vec<_> = world.query_filtered::<(Entity, &Schedule), Without<Paused>>()
         .iter(world)
@@ -210,8 +207,10 @@ pub(super) fn install(world: &mut World, side: Side) {
         world.subscribe::<NetworkWeather, EntityUnpaused>(|world, map, event| {
             if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
                 let seconds = event.paused_for.as_secs_f64();
-                weather.starts_at += seconds;
-                weather.ends_at = weather.ends_at.map(|end| end + seconds);
+                for phase in &mut weather.phases {
+                    phase.starts_at += seconds;
+                    phase.ends_at = phase.ends_at.map(|end| end + seconds);
+                }
             }
         });
         world.add_game_systems(Update, update);

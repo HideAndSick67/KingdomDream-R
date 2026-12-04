@@ -1,7 +1,7 @@
 //! Плавный холод осадков для смеси карты, тайлов и сущностей под открытым небом.
 //! Источник: Content.Server/_KD/Weather/KDWeatherTemperatureSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: суммирования одновременно активных осадков.
+//! Нет пока: отдельных температурных зон внутри одного этажа.
 
 mod tiles;
 
@@ -39,7 +39,9 @@ fn smooth(current: f32, target: f32, elapsed: f32) -> f32 {
 }
 
 pub(super) fn update(world: &mut World) {
-    let dt = world.resource::<GameTime>().frame_time();
+    let time = world.resource::<GameTime>();
+    let dt = time.frame_time();
+    let now = time.cur_time().as_secs_f64();
     let elapsed = {
         let mut clock = world.get_resource_or_insert_with(Accumulator::default);
         clock.0 += dt;
@@ -55,15 +57,16 @@ pub(super) fn update(world: &mut World) {
         .collect();
     let mut cold_maps = std::collections::BTreeMap::new();
     for map in maps {
-        let target = world.get::<NetworkWeather>(map)
-            .and_then(|weather| {
-                world.get_resource::<Prototypes>()?.resolved_node("weather", &weather.prototype)
+        let target: f32 = world.get::<NetworkWeather>(map).into_iter()
+            .flat_map(|weather| weather.active(now))
+            .filter_map(|phase| {
+                world.get_resource::<Prototypes>()?.resolved_node("weather", &phase.prototype)
+                    ?.get("temperatureDelta")
+                    .and_then(DataNode::as_str)?.parse::<f32>().ok()
             })
-            .and_then(|node| node.get("temperatureDelta"))
-            .and_then(DataNode::as_str)
-            .and_then(|value| value.parse::<f32>().ok())
             .filter(|value| value.is_finite())
-            .unwrap_or(0.0);
+            .sum();
+        let target = if target.is_finite() { target } else { 0.0 };
         let current = world.get::<Cooling>(map).map_or(0.0, |state| state.0);
         let delta = smooth(current, target, elapsed);
         if delta != current {

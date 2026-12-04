@@ -1,7 +1,7 @@
 //! Управление расписанием погоды с правом FUN, одна команда на все этажи Astrocore-карты.
 //! Источник: Content.Server/Weather/{RandomWeatherCommand,RandomWeatherSystem}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: одновременного затухания предыдущего и запуска нового эффекта при смене вида осадков.
+//! Нет пока: управления осадками отдельного этажа.
 
 mod manual;
 
@@ -60,8 +60,10 @@ fn execute(world: &mut World, shell: &mut ConsoleShell, args: &[String]) {
     let paused = world.get::<Paused>(map).is_some();
     let action = action.to_ascii_lowercase();
     if action == "status" {
-        let active = world.get::<NetworkWeather>(map)
-            .map_or("нет", |w| w.prototype.as_str());
+        let active = world.get::<NetworkWeather>(map).into_iter()
+            .flat_map(|weather| weather.active(now))
+            .map(|phase| phase.prototype.as_str()).collect::<Vec<_>>().join(", ");
+        let active = if active.is_empty() { "нет" } else { active.as_str() };
         let next = if !schedule.enabled {
             "отключено".to_owned()
         } else if paused {

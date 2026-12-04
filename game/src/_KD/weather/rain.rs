@@ -1,6 +1,6 @@
 //! Поверхностные эффекты осадков около игроков по Content.Server/Weather/WeatherSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: нескольких одновременно действующих видов осадков.
+//! Нет пока: декалей на локальных Z-этажах внутри одного грида.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -21,7 +21,11 @@ use super::{NetworkWeather, cover, flood, positive};
 const SAMPLE_RADIUS: i32 = 48;
 
 #[derive(Component, Default)]
-struct FallTimers {
+struct FallTimers(BTreeMap<String, EffectTimers>);
+
+#[derive(Default)]
+struct EffectTimers {
+    no_effects: bool,
     spill: BTreeMap<usize, f64>,
     flood: BTreeMap<usize, f64>,
 }
@@ -60,24 +64,25 @@ struct SurfaceEffect {
     tile_blacklist: Vec<String>,
 }
 
-pub(super) fn forget(world: &mut World, map: Entity) {
-    if let Ok(mut entity) = world.get_entity_mut(map) {
-        entity.remove::<FallTimers>();
+pub(super) fn forget(world: &mut World, map: Entity, prototype: &str) {
+    if let Some(mut timers) = world.get_mut::<FallTimers>(map) {
+        timers.0.remove(prototype);
     }
 }
 
 pub(super) fn update(world: &mut World, now: f64) {
-    let active: Vec<_> = world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>()
-        .iter(world)
-        .filter(|(_, weather)| weather.strength(now) >= 1.0)
-        .filter_map(|(map, weather)| {
-            let elapsed = now - weather.starts_at;
-            let timers = world.get::<FallTimers>(map);
-            let due = timers.is_none_or(|t| t.spill.is_empty()
-                || t.spill.values().chain(t.flood.values()).any(|at| *at <= elapsed));
-            due.then(|| (map, weather.prototype.clone(), elapsed))
-        })
-        .collect();
+    let mut active = Vec::new();
+    for (map, weather) in world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>().iter(world) {
+        for phase in weather.active(now).filter(|phase| phase.strength(now) >= 1.0) {
+            let elapsed = now - phase.starts_at;
+            let timers = world.get::<FallTimers>(map).and_then(|timers| timers.0.get(&phase.prototype));
+            let due = timers.is_none_or(|t| !t.no_effects && (t.spill.is_empty()
+                || t.spill.values().chain(t.flood.values()).any(|at| *at <= elapsed)));
+            if due {
+                active.push((map, phase.prototype.clone(), elapsed));
+            }
+        }
+    }
     for (map, prototype, elapsed) in active {
         let Some(definition) = world.get_resource::<Prototypes>()
             .and_then(|p| p.resolved_node("weather", &prototype))
@@ -88,8 +93,15 @@ pub(super) fn update(world: &mut World, now: f64) {
         if world.get::<FallTimers>(map).is_none() {
             world.entity_mut(map).insert(FallTimers::default());
         }
+        if definition.effects.is_empty()
+            && let Some(mut timers) = world.get_mut::<FallTimers>(map)
+        {
+            timers.0.entry(prototype).or_default().no_effects = true;
+            continue;
+        }
         for (index, effect) in definition.effects.iter().enumerate() {
-            let Some(mut timers) = world.get_mut::<FallTimers>(map) else { break; };
+            let Some(mut per_map) = world.get_mut::<FallTimers>(map) else { break; };
+            let timers = per_map.0.entry(prototype.clone()).or_default();
             let wash = effect.kind == "Puddle" && effect.floods_puddles
                 && timers.flood.get(&index).is_none_or(|at| *at <= elapsed);
             if wash {

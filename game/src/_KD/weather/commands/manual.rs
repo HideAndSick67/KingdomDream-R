@@ -1,7 +1,7 @@
 //! Ручной выбор осадков для всей карты Astrocore, независимо от числа этажей.
 //! Источник: WeatherTwo из Content.Server/Weather/WeatherSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: отдельного адреса бывшей сетевой сущности Z и визуального перекрытия двух погод.
+//! Нет пока: отдельного адреса бывшей сетевой сущности Z.
 
 use astrocore_console::{ConsoleCommand, ConsoleShell, ConsoleWorldExt};
 use astrocore_ecs::{GameTime, Paused};
