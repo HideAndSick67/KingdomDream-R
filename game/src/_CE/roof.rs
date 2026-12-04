@@ -10,6 +10,7 @@ use astrocore_map::{
     ContainerWorldExt, LevelApertures, Map, MapGrid, MapWorldExt, Tile, TileCoord, TileRef, TransformWorldExt,
 };
 use astrocore_math::Color;
+use astrocore_net::NetRegistryWorldExt;
 use bevy_ecs::{component::Component, entity::Entity, world::World};
 use serde::{Deserialize, Serialize};
 
@@ -81,6 +82,7 @@ pub(super) fn under_sunlight(world: &World, entity: Entity) -> bool {
 
 pub(super) fn install(world: &mut World) {
     world.register_data_component::<IsRoof>();
+    world.register_net_serde::<IsRoof>();
 }
 
 #[cfg(test)]

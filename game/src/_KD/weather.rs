@@ -3,8 +3,9 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального и звукового оформления, админ-команд и температурного эффекта.
+//! Нет пока: визуального оформления, админ-команд и температурного эффекта.
 
+mod audio;
 mod cover;
 mod flood;
 mod rain;
@@ -156,6 +157,8 @@ pub(super) fn install(world: &mut World, side: Side) {
             }
         });
         world.add_game_systems(Update, update);
+    } else {
+        world.add_game_systems(Update, audio::update);
     }
 }
 

@@ -7,6 +7,7 @@ use std::collections::BTreeSet;
 
 use astrocore_ecs::RegistryWorldExt;
 use astrocore_map::{LevelApertures, Map, MapGrid, MapWorldExt, TileCoord, TileDefinitions, TileRef, TransformWorldExt};
+use astrocore_net::NetRegistryWorldExt;
 use astrocore_prototypes::Prototypes;
 use bevy_ecs::{component::Component, entity::Entity, query::With, world::World};
 use serde::{Deserialize, Serialize};
@@ -19,6 +20,7 @@ struct WaterBody {}
 
 pub(super) fn install(world: &mut World) {
     world.register_data_component::<BlockWeather>();
+    world.register_net_serde::<BlockWeather>();
     world.register_data_component::<WaterBody>();
 }
 
