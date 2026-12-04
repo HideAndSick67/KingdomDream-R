@@ -1,14 +1,14 @@
 //! Анимированный слой осадков на основном визуальном этаже. Источник:
 //! Content.Client/Overlays/StencilOverlay.Weather.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: отдельного слоя осадков внутри изображения нижнего проёма и
-//! ручных масок Roof на гриде.
+//! Нет пока: ручных масок Roof на гриде и более одного вложенного визуального этажа.
 
+mod lower;
 mod mask;
 
 use std::collections::BTreeSet;
 
-use astrocore_client::{Eye, Game, GameResources, StateTexture, Textures, WorldCamera};
+use astrocore_client::{ApertureComposition, Eye, Game, GameResources, StateTexture, Textures, WorldCamera};
 use astrocore_data::DataNode;
 use astrocore_ecs::GameTime;
 use astrocore_map::{active_lower_view, active_upper_level};
@@ -71,6 +71,14 @@ struct Layer {
     bounds: Bounds,
     rebuild_at: f32,
     revision: u64,
+    lower: Option<lower::Pass>,
+}
+
+impl Layer {
+    fn despawn(mut self, commands: &mut Commands) {
+        commands.entity(self.entity).despawn();
+        lower::clear(&mut self.lower, commands);
+    }
 }
 
 #[derive(Resource, Default)]
@@ -115,6 +123,7 @@ fn update(
     mut commands: Commands,
     game: Res<Game>,
     eye: Res<Eye>,
+    aperture: Option<Res<ApertureComposition>>,
     time: Res<Time<Real>>,
     window: Option<Single<&Window, With<PrimaryWindow>>>,
     camera: Single<&Transform, With<WorldCamera>>,
@@ -131,7 +140,7 @@ fn update(
     let active = source(world, &eye).filter(|(_, _, weather)| weather.active_at(clock));
     let (Some((map, level, weather)), Some(window)) = (active, window) else {
         if let Some(layer) = state.layer.take() {
-            commands.entity(layer.entity).despawn();
+            layer.despawn(&mut commands);
         }
         return;
     };
@@ -145,7 +154,7 @@ fn update(
     let kinds = outdoor.get_or_insert_with(|| cover::outdoor_tile_kinds(world, &[], &[]));
     if !layer.as_ref().is_some_and(|l| l.map == map && l.level == level && l.prototype == weather.prototype) {
         if let Some(previous) = layer.take() {
-            commands.entity(previous.entity).despawn();
+            previous.despawn(&mut commands);
         }
         let Some(texture) = original_texture(world, &weather.prototype, &resources, &mut textures, &mut images, &mut layouts) else {
             return;
@@ -164,7 +173,7 @@ fn update(
         )).id();
         *layer = Some(Layer {
             entity, map, level, prototype: weather.prototype.clone(), texture, mesh, material,
-            bounds, rebuild_at: now + REBUILD_AFTER, revision,
+            bounds, rebuild_at: now + REBUILD_AFTER, revision, lower: None,
         });
     }
     let Some(layer) = layer.as_mut() else { return; };
@@ -175,6 +184,13 @@ fn update(
         layer.rebuild_at = now + REBUILD_AFTER;
         layer.revision = revision;
     }
+    let lower_level = aperture.as_ref()
+        .and_then(|composition| composition.lower_level())
+        .filter(|&lower| lower != level);
+    let selection = lower_level.map(|z| lower::Selection {
+        world, map, z, visible, outdoor: kinds, now, revision,
+    });
+    lower::sync(&mut layer.lower, &mut commands, &mut meshes, &layer.material, selection);
     let t = &layer.texture;
     let index = t.state.sheet_index(0, t.state.frame_at(0, now));
     let Some(layout) = layouts.get(&t.layout) else { return; };

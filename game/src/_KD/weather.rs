@@ -3,7 +3,7 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального слоя внутри нижнего проёма и перекрывающихся осадков.
+//! Нет пока: перекрывающихся осадков и каскада глубже одного видимого проёма.
 
 mod audio;
 mod commands;
