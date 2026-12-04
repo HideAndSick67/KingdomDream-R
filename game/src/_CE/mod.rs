@@ -6,6 +6,7 @@ pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
 pub(crate) mod drill;
 mod farming;
+pub(crate) mod item_speed;
 pub(crate) mod roof;
 pub(crate) mod lock_key;
 pub(crate) mod magic_energy;

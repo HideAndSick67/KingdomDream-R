@@ -575,6 +575,7 @@ pub fn install_content(world: &mut World, side: Side) {
     verbs::install(world);
     examine::install(world, side);
     inventory::install(world, side);
+    ce::item_speed::install(world, side);
     storage::install(world, side);
     entity_storage::install(world, side);
     damage::install(world, side);
