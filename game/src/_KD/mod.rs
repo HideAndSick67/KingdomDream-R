@@ -4,6 +4,7 @@ pub(crate) mod levels;
 mod levels_plan;
 pub(crate) mod resource_paths;
 mod expendable_light;
+mod far_sound;
 mod floor_hatch;
 mod ground_despawn;
 mod heat_sources;
@@ -21,6 +22,7 @@ mod aperture_light;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     expendable_light::install(world, side);
+    far_sound::install(world, side);
     floor_hatch::install(world, side);
     ground_despawn::install(world, side);
     heat_sources::install(world, side);
