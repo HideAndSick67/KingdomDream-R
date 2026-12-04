@@ -21,7 +21,7 @@ use crate::{
 
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-struct CeZFlyer {
+pub(super) struct CeZFlyer {
     active: bool,
     target_map_height: i32,
     flight_speed: f32,
