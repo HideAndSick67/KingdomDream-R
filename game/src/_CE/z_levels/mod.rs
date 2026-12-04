@@ -10,6 +10,7 @@ pub mod landing;
 pub mod movement;
 pub mod network;
 mod pulling;
+mod safe_fall;
 mod view_rules;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
@@ -17,5 +18,6 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);
+    safe_fall::install(world, side);
     pulling::install(world, side);
 }
