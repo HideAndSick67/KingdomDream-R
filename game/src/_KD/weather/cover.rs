@@ -13,7 +13,7 @@ use bevy_ecs::{component::Component, entity::Entity, query::With, world::World};
 use serde::{Deserialize, Serialize};
 
 #[derive(Component, Default, Deserialize, Serialize)]
-struct BlockWeather {}
+pub(super) struct BlockWeather {}
 
 #[derive(Component, Default, Deserialize, Serialize)]
 struct WaterBody {}

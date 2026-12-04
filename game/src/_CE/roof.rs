@@ -19,7 +19,7 @@ struct AutomaticRoofs;
 
 #[derive(Component, Clone, Serialize, Deserialize)]
 #[serde(default)]
-struct IsRoof {
+pub(crate) struct IsRoof {
     enabled: bool,
     #[serde(rename = "color")]
     _color: Option<Color>,

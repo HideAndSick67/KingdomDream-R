@@ -22,7 +22,7 @@ use bevy::render::render_resource::AsBindGroup;
 use bevy::window::PrimaryWindow;
 
 use crate::game_ticker::ClientLobby;
-use super::{NetworkWeather, cover};
+use super::{NetworkWeather, cover, mask_revision};
 use mask::Bounds;
 
 const DEPTH: f32 = 960.0;
@@ -70,6 +70,7 @@ struct Layer {
     material: Handle<RainMaterial>,
     bounds: Bounds,
     rebuild_at: f32,
+    revision: u64,
 }
 
 #[derive(Resource, Default)]
@@ -139,6 +140,7 @@ fn update(
     let center = camera.translation.truncate();
     let visible = Bounds { min: (center - half).floor().as_ivec2(), max: (center + half).ceil().as_ivec2() };
     let now = time.elapsed_secs();
+    let revision = mask_revision::current(world);
     let Overlay { layer, outdoor } = &mut *state;
     let kinds = outdoor.get_or_insert_with(|| cover::outdoor_tile_kinds(world, &[], &[]));
     if !layer.as_ref().is_some_and(|l| l.map == map && l.level == level && l.prototype == weather.prototype) {
@@ -162,15 +164,16 @@ fn update(
         )).id();
         *layer = Some(Layer {
             entity, map, level, prototype: weather.prototype.clone(), texture, mesh, material,
-            bounds, rebuild_at: now + REBUILD_AFTER,
+            bounds, rebuild_at: now + REBUILD_AFTER, revision,
         });
     }
     let Some(layer) = layer.as_mut() else { return; };
-    if now >= layer.rebuild_at || !layer.bounds.contains(visible) {
+    if revision != layer.revision || now >= layer.rebuild_at || !layer.bounds.contains(visible) {
         let bounds = visible.expanded();
         let _ = meshes.insert(&layer.mesh, mask::mesh(world, map, level, bounds, kinds));
         layer.bounds = bounds;
         layer.rebuild_at = now + REBUILD_AFTER;
+        layer.revision = revision;
     }
     let t = &layer.texture;
     let index = t.state.sheet_index(0, t.state.frame_at(0, now));

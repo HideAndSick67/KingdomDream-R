@@ -9,6 +9,7 @@ mod audio;
 mod commands;
 mod cover;
 mod flood;
+mod mask_revision;
 mod rain;
 mod snow;
 mod temperature;
@@ -215,6 +216,7 @@ pub(super) fn install(world: &mut World, side: Side) {
         });
         world.add_game_systems(Update, update);
     } else {
+        mask_revision::install(world);
         world.add_game_systems(Update, audio::update);
     }
 }

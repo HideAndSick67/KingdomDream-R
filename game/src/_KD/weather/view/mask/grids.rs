@@ -1,7 +1,7 @@
 //! Ограничение маски видимыми гридами и однократное разрешение соседнего этажа.
 //! Источник: Content.Client/Weather/WeatherRenderMaskSystem.cs и SharedWeatherSystem.CanWeatherAffect,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: инвалидации маски по событиям и точных многоугольников для повёрнутых клеток.
+//! Нет пока: точных многоугольников для повёрнутых клеток.
 
 use std::collections::BTreeSet;
 
