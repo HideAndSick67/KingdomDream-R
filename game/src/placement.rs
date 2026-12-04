@@ -17,7 +17,8 @@ use bevy_ecs::entity::Entity;
 use bevy_ecs::world::World;
 use serde::{Deserialize, Serialize};
 
-use crate::{Side, ce::z_mapping};
+use crate::Side;
+use crate::ce::{auto_tile_placement, z_mapping};
 
 /// Запрос размещения (`MsgPlacement`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -211,7 +212,10 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
                 return;
             };
             let at = MapCoordinates::on_level(map, *position, level);
-            let spawned = if z_mapping::is_network_mapping(world, map)
+            let auto_tile = auto_tile_placement::prepare(world, prototype, at);
+            let spawned = if let Some((coords, _)) = auto_tile {
+                world.spawn_attached(prototype, coords)
+            } else if z_mapping::is_network_mapping(world, map)
                 && world.find_grid_at(at).is_none()
             {
                 let Some(root) = z_mapping::floor_anchor(world, map, level) else { return; };
@@ -224,6 +228,9 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
             } else {
                 world.spawn_on_map(prototype, at)
             };
+            if spawned.is_err() && let Some((coords, cell)) = auto_tile {
+                world.set_tile(coords.parent, cell, Tile::EMPTY);
+            }
             if let Ok(entity) = spawned && *rotation != 0.0
             {
                 let _ = world.set_local_rotation(entity, Angle(*rotation));
@@ -319,6 +326,7 @@ pub fn handle(world: &mut World, session: Entity, request: &PlacementRequest) {
 
 pub fn install(world: &mut World, side: Side) {
     world.register_net_event::<PlacementRequest>();
+    auto_tile_placement::install(world);
     if side.is_server() {
         world.subscribe_net_event::<PlacementRequest>(
             |world, event: &mut NetEvent<PlacementRequest>| {

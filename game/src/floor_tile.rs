@@ -134,7 +134,7 @@ fn tile_name(world: &World, grid: Entity, cell: TileCoord) -> String {
 }
 
 /// Вариант рисунка с весами (`PickVariant`).
-fn pick_variant(world: &mut World, def: &TileDef) -> u8 {
+pub(crate) fn pick_variant(world: &mut World, def: &TileDef) -> u8 {
     let mut rng = random(world);
     if def.placement_variants.is_empty() {
         return rng.range(0, i32::from(def.variants.max(1))) as u8;
