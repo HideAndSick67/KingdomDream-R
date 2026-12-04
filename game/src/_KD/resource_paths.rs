@@ -7,7 +7,7 @@ use std::{fs, io::ErrorKind, path::Path};
 use astrocore_resources::Resources;
 
 const ROOT: &str = "Resources";
-const PATHS: &str = "Metadata/_KD/Vicho/paths.tsv";
+const PATHS: &str = "Metadata/_KD/ResourceImports/paths.tsv";
 
 pub(crate) fn mount_aliases(resources: &mut Resources) -> Result<(), String> {
     let file = Path::new(ROOT).join(PATHS);

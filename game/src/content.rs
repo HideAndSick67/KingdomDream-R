@@ -46,7 +46,7 @@ pub fn mount_resources() -> Result<(Resources, PathBuf), String> {
     let mut resources = Resources::default();
     if Path::new("Resources").is_dir() {
         resources.mount("Resources");
-        crate::kd::vicho_resources::mount_aliases(&mut resources)?;
+        crate::kd::resource_paths::mount_aliases(&mut resources)?;
     }
     if let Some(overlay) = std::env::var_os("ASTRO_KD_RESOURCES") {
         let overlay = PathBuf::from(overlay);

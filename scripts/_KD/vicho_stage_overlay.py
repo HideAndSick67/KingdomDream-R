@@ -77,7 +77,7 @@ def stage_yaml(output, donor, baseline, build_index, baseline_index, selected):
         source = (changes.get(key, text) for key, text in records(baseline, path))
         write(pack_path(output, path), source, f"SS14 baseline + KingdomDream: {path}")
     for alias, items in sorted(additions.items()):
-        write(output / "Prototypes/_KD/Vicho/Local" / f"{alias}.yml",
+        write(output / "Prototypes/_KD/Imported/Local" / f"{alias}.yml",
               items.values(), "Оригинальные записи KingdomDream")
     return sorted(skipped)
 
