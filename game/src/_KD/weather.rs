@@ -4,7 +4,7 @@
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: визуального слоя внутри нижнего проёма, выбора конкретной погоды
-//! командой и прямого охлаждения воздуха внутри тайлов.
+//! командой.
 
 mod audio;
 mod commands;

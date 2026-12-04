@@ -1,8 +1,9 @@
-//! Плавный холод осадков для смеси карты и сущностей под открытым небом.
+//! Плавный холод осадков для смеси карты, тайлов и сущностей под открытым небом.
 //! Источник: Content.Server/_KD/Weather/KDWeatherTemperatureSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: прямого изменения температуры изменяемой смеси каждого тайла
-//! (в том числе внутри укрытий) и суммирования одновременно активных осадков.
+//! Нет пока: суммирования одновременно активных осадков.
+
+mod tiles;
 
 use astrocore_data::DataNode;
 use astrocore_ecs::{GameTime, Paused};
@@ -72,6 +73,10 @@ pub(super) fn update(world: &mut World) {
                 world.entity_mut(map).insert(Cooling(delta));
             }
             map_air::set_weather_offset(world, map, delta * SHELTERED);
+        }
+        // Последний проход при delta=0 возвращает тайлы к исходной температуре карты.
+        if delta != 0.0 || current != 0.0 {
+            tiles::apply(world, map, delta);
         }
         if delta < 0.0 {
             cold_maps.insert(map, delta);
