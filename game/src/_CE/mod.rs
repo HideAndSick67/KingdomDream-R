@@ -5,6 +5,7 @@ pub(crate) mod auto_tile_placement;
 pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
 pub(crate) mod drill;
+pub(crate) mod funnel;
 mod farming;
 pub(crate) mod item_speed;
 pub(crate) mod roof;

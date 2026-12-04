@@ -658,6 +658,7 @@ pub fn install_content(world: &mut World, side: Side) {
     radiation::install(world, side);
     singularity::install(world, side);
     ce::drill::install(world, side);
+    ce::funnel::install(world, side);
     ce::ore_vein::install(world, side);
     destructible::install(world, side);
     explosion::install(world, side);
