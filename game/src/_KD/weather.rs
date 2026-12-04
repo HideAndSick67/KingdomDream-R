@@ -3,9 +3,10 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального слоя внутри нижнего проёма, админ-команд и температурного эффекта.
+//! Нет пока: визуального слоя внутри нижнего проёма, выбора конкретной погоды командой и температурного эффекта.
 
 mod audio;
+mod commands;
 mod cover;
 mod flood;
 mod rain;
@@ -31,6 +32,7 @@ const FALLBACK_INTERVAL: f64 = 180.0;
 struct Schedule {
     prototype: String,
     next: Option<f64>,
+    enabled: bool,
 }
 
 #[derive(Component, Debug, Clone, Deserialize, Serialize)]
@@ -70,14 +72,21 @@ struct Entry {
 }
 
 pub(super) fn attach(world: &mut World, map: Entity, options: &[DataNode]) {
-    let Some(prototype) = options.iter()
+    let Some((prototype, enabled)) = options.iter()
         .find(|node| node.get("type").and_then(DataNode::as_str) == Some("RandomWeather"))
-        .filter(|node| node.get("enabled").and_then(DataNode::as_str) != Some("false"))
-        .and_then(|node| node.get("prototype").and_then(DataNode::as_str))
+        .and_then(|node| {
+            let id = node.get("prototype").and_then(DataNode::as_str)?;
+            let enabled = node.get("enabled").and_then(DataNode::as_str) != Some("false");
+            Some((id, enabled))
+        })
     else {
         return;
     };
-    world.entity_mut(map).insert(Schedule { prototype: prototype.to_owned(), next: None });
+    world.entity_mut(map).insert(Schedule {
+        prototype: prototype.to_owned(),
+        next: None,
+        enabled,
+    });
 }
 
 fn positive(value: Option<f64>, default: f64) -> f64 {
@@ -115,6 +124,48 @@ fn select(world: &mut World, config: &RandomWeather) -> Option<(String, f64)> {
     Some((entry.weather.clone(), duration))
 }
 
+fn config(world: &World, id: &str) -> Option<RandomWeather> {
+    let node = world.get_resource::<Prototypes>()?.resolved_node("randomWeather", id)?;
+    from_node(node).ok()
+}
+
+/// Не обрывает клиентские эффекты: сокращает срок только до конца обычного затухания.
+fn fade_out(world: &mut World, map: Entity, now: f64) {
+    if let Some(mut weather) = world.get_mut::<NetworkWeather>(map) {
+        let ends_at = weather.ends_at.min(now + FADE);
+        if ends_at < weather.ends_at {
+            weather.ends_at = ends_at;
+        }
+    }
+}
+
+fn start_random(world: &mut World, map: Entity, id: &str, now: f64, roll: bool) -> bool {
+    let config = config(world, id);
+    let chosen = if roll {
+        config.as_ref().and_then(|c| select(world, c))
+    } else {
+        None
+    };
+    let mut next = now + next_interval(world, config.as_ref());
+    let started = chosen.is_some();
+    if let Some((prototype, duration)) = chosen {
+        let ends_at = now + duration;
+        if let Some(mut active) = world.get_mut::<NetworkWeather>(map)
+            && active.prototype == prototype && active.ends_at > now
+        {
+            active.ends_at = ends_at;
+        } else {
+            rain::forget(world, map);
+            world.entity_mut(map).insert(NetworkWeather { prototype, starts_at: now, ends_at });
+        }
+        next += duration;
+    }
+    if let Some(mut timer) = world.get_mut::<Schedule>(map) {
+        timer.next = Some(next);
+    }
+    started
+}
+
 fn update(world: &mut World) {
     let now = world.resource::<GameTime>().cur_time().as_secs_f64();
     let expired: Vec<_> = world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>()
@@ -125,23 +176,11 @@ fn update(world: &mut World) {
     }
     let due: Vec<_> = world.query_filtered::<(Entity, &Schedule), Without<Paused>>()
         .iter(world)
-        .filter(|(_, timer)| timer.next.is_none_or(|at| at <= now))
+        .filter(|(_, timer)| timer.enabled && timer.next.is_none_or(|at| at <= now))
         .map(|(map, timer)| (map, timer.prototype.clone(), timer.next.is_none()))
         .collect();
     for (map, prototype, first) in due {
-        let config: Option<RandomWeather> = world.get_resource::<Prototypes>()
-            .and_then(|p| p.resolved_node("randomWeather", &prototype))
-            .and_then(|node| from_node(node).ok());
-        let interval = next_interval(world, config.as_ref());
-        let mut next = now + interval;
-        if !first && let Some((prototype, duration)) = config.as_ref().and_then(|c| select(world, c)) {
-            let ends_at = now + duration;
-            world.entity_mut(map).insert(NetworkWeather { prototype, starts_at: now, ends_at });
-            next = ends_at + interval;
-        }
-        if let Some(mut timer) = world.get_mut::<Schedule>(map) {
-            timer.next = Some(next);
-        }
+        start_random(world, map, &prototype, now, !first);
     }
     rain::update(world, now);
 }
@@ -150,6 +189,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     world.register_net_serde::<NetworkWeather>();
     cover::install(world);
     if side.is_server() {
+        commands::install(world);
         world.subscribe::<Schedule, EntityUnpaused>(|world, map, event| {
             let seconds = event.paused_for.as_secs_f64();
             if let Some(mut timer) = world.get_mut::<Schedule>(map) {
@@ -173,3 +213,6 @@ pub(crate) fn rain_evaporation_factor(
 ) -> crate::fixed_point::FixedPoint2 {
     flood::evaporation_factor(world, puddle, volume)
 }
+
+#[cfg(test)]
+mod tests;
