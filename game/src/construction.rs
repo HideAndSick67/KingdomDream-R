@@ -40,6 +40,8 @@ mod guided;
 mod guided_interaction;
 mod machine_board;
 mod machine_frame;
+mod machine_frame_examine;
+mod machine_frame_visuals;
 mod machine_stock;
 
 /// Сущность в графе строительства (`ConstructionComponent`).
@@ -1670,6 +1672,7 @@ pub fn install(world: &mut World, side: Side) {
     world.register_data_component::<Construction>();
     machine_board::install(world);
     machine_frame::install(world, side);
+    machine_frame_visuals::install(world, side);
     machine_stock::install(world, side);
     if !side.is_server() {
         world.register_net_event::<StartStructureConstruction>();

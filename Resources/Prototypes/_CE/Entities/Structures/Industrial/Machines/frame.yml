@@ -42,7 +42,11 @@
   parent: CEMachineFrameBase
   components:
   - type: Sprite
-    state: box
+    layers:
+    - state: box
+    - state: box_core
+      visible: false
+      map: [box_core]
   - type: Destructible
     thresholds:
     - trigger: # Excess damage, don't spawn entities
@@ -71,13 +75,7 @@
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: Appearance
-  - type: ItemMapper
-    mapLayers:
-      box_core:
-        minCount: 1
-        whitelist:
-          components:
-          - MachineBoard
+  # Слой box_core управляется нативным визуализатором машинной рамы.
   - type: Construction
     graph: CEMachine
     node: machineFrame

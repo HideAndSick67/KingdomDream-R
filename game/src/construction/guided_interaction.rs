@@ -1,7 +1,7 @@
 //! Подсказки осмотра и «Начать разборку»: Content.Server/Construction/
 //! ConstructionSystem.Guided.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Показаны шаги инструмента и стопочного материала. Не перенесены подсказки
-//! отдельных условий и других типов шагов, а также окно подробного чертежа.
+//! большинства условий и типов шагов, а также окно подробного чертежа.
 
 use astrocore_ecs::EventWorldExt;
 use astrocore_prototypes::Prototypes;
@@ -13,7 +13,7 @@ use crate::popups::{PopupType, PopupWorldExt};
 use crate::tools::quality_name;
 use crate::verbs::{GetVerbs, Verb, VerbKind};
 
-use super::{Construction, Graph, StepKind, check_conditions, graph, guided};
+use super::{Construction, Graph, StepKind, check_condition, graph, guided, machine_frame_examine};
 
 fn deconstruction_target<'a>(graph: &Graph, construction: &'a Construction) -> Option<&'a str> {
     let target = construction.deconstruction_node.as_deref()?;
@@ -73,7 +73,9 @@ fn add_instructions(world: &mut World, entity: Entity, event: &mut Examined) {
     let Some(node) = graph.nodes.get(&state.node) else {
         return;
     };
-    if let Some(target) = state.target_node.as_deref() {
+    let target = state.target_node.as_deref()
+        .or_else(|| machine_frame_examine::default_target(world, entity, &state));
+    if let Some(target) = target {
         let header = if Some(target) == state.deconstruction_node.as_deref() {
             loc(world, "deconstruction-header-text", &[])
         } else {
@@ -82,12 +84,19 @@ fn add_instructions(world: &mut World, entity: Entity, event: &mut Examined) {
         event.push_markup(header, 0);
     }
     let Some((edge, index)) = state.edge_index.map(|i| (i, state.step_index))
-        .or_else(|| guided::next_edge(&graph, node, state.target_node.as_deref()).map(|i| (i, 0)))
+        .or_else(|| guided::next_edge(&graph, node, target).map(|i| (i, 0)))
         .and_then(|(i, step)| node.edges.get(i).map(|edge| (edge, step)))
     else {
         return;
     };
-    if !check_conditions(world, entity, &edge.conditions) {
+    let mut blocked = false;
+    for condition in &edge.conditions {
+        if !check_condition(world, entity, condition) {
+            machine_frame_examine::show_condition(world, entity, condition, event);
+            blocked = true;
+        }
+    }
+    if blocked {
         return;
     }
     let Some(step) = edge.steps.get(index) else {

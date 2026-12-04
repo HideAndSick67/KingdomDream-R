@@ -2,7 +2,7 @@
 //! Components/MachineFrameComponent.cs и Conditions/MachineFrameComplete.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! В Astrocore прогресс читается из контейнеров, а не хранится дублирующим счётчиком.
-//! Нет пока: графики заполненной рамы и подробного списка недостающих деталей в осмотре.
+//! Подсказки осмотра и изображение вставленной платы вынесены в соседние модули.
 
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
 use astrocore_loc::EntityNameWorldExt;
@@ -20,21 +20,21 @@ use crate::whitelist::has_component_named;
 
 use super::{Construction, machine_board::MachineBoard};
 
-const BOARD: &str = "machine_board";
-const PARTS: &str = "machine_parts";
+pub(super) const BOARD: &str = "machine_board";
+pub(super) const PARTS: &str = "machine_parts";
 
 #[derive(Component, Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub(super) struct MachineFrame {}
 
-fn contained<'a>(world: &'a World, frame: Entity, name: &str) -> &'a [Entity] {
+pub(super) fn contained<'a>(world: &'a World, frame: Entity, name: &str) -> &'a [Entity] {
     world.container(frame, name).map(|container| container.entities()).unwrap_or_default()
 }
 
-fn installed_board(world: &World, frame: Entity) -> Option<Entity> {
+pub(super) fn installed_board(world: &World, frame: Entity) -> Option<Entity> {
     contained(world, frame, BOARD).first().copied()
 }
 
-fn stack_missing(world: &World, parts: &[Entity], kind: &str, amount: i32) -> i32 {
+pub(super) fn stack_missing(world: &World, parts: &[Entity], kind: &str, amount: i32) -> i32 {
     parts.iter().fold(amount, |left, &part| {
         let count = world.get::<Stack>(part)
             .filter(|stack| stack.stack_type == kind)
@@ -43,16 +43,18 @@ fn stack_missing(world: &World, parts: &[Entity], kind: &str, amount: i32) -> i3
     }).max(0)
 }
 
-fn enough_parts(
+pub(super) fn part_missing(
     world: &World,
     parts: &[Entity],
     required: i32,
     matches: impl Fn(Entity) -> bool,
-) -> bool {
-    parts.iter().copied()
+) -> i32 {
+    let required = required.max(0);
+    let count = parts.iter().copied()
         .filter(|&part| world.get::<Stack>(part).is_none() && matches(part))
-        .take(required.max(0) as usize)
-        .count() == required.max(0) as usize
+        .take(required as usize)
+        .count() as i32;
+    required - count
 }
 
 pub(super) fn complete(world: &World, frame: Entity) -> bool {
@@ -66,10 +68,10 @@ pub(super) fn complete(world: &World, frame: Entity) -> bool {
     board.stack_requirements.iter()
         .all(|(kind, &amount)| stack_missing(world, parts, kind, amount) == 0)
         && board.component_requirements.iter().all(|(name, r)| {
-            enough_parts(world, parts, r.amount, |part| has_component_named(world, part, name))
+            part_missing(world, parts, r.amount, |part| has_component_named(world, part, name)) == 0
         })
         && board.tag_requirements.iter().all(|(tag, r)| {
-            enough_parts(world, parts, r.amount, |part| world.has_tag(part, tag))
+            part_missing(world, parts, r.amount, |part| world.has_tag(part, tag)) == 0
         })
 }
 
@@ -121,11 +123,11 @@ fn insert_item(world: &mut World, frame: Entity, item: Entity, user: Entity) -> 
     } else {
         let component_match = board.component_requirements.iter().any(|(name, r)| {
             let matches = |part| has_component_named(world, part, name);
-            matches(item) && !enough_parts(world, parts, r.amount, matches)
+            matches(item) && part_missing(world, parts, r.amount, matches) > 0
         });
         let tag_match = board.tag_requirements.iter().any(|(tag, r)| {
             let matches = |part| world.has_tag(part, tag);
-            matches(item) && !enough_parts(world, parts, r.amount, matches)
+            matches(item) && part_missing(world, parts, r.amount, matches) > 0
         });
         if !component_match && !tag_match {
             return false;
