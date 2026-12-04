@@ -70,6 +70,10 @@ fn can_plant(
     Ok(())
 }
 
+pub(super) fn valid_location(world: &World, plant_id: &str, at: EntityCoordinates) -> bool {
+    prototype(world, plant_id).is_some_and(|plant| can_plant(world, plant, at).is_ok())
+}
+
 fn valid_or_popup(world: &mut World, plant_id: &str, at: EntityCoordinates, user: Entity) -> bool {
     let Some(plant) = prototype(world, plant_id) else { return false; };
     let problem = match can_plant(world, plant, at) {

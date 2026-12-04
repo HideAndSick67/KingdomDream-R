@@ -21,6 +21,7 @@ mod additional;
 mod fruit_visuals;
 mod gather;
 mod growth;
+mod kudzu;
 mod metabolism;
 mod network;
 mod plant_solution;
@@ -111,6 +112,7 @@ fn tick(world: &mut World) {
             timer.0 = now + interval;
         }
         update_plant(world, entity);
+        kudzu::after_update(world, entity);
     }
 }
 
@@ -125,6 +127,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     gather::install(world, side);
     additional::install(world, side);
     seeds::install(world, side);
+    kudzu::install(world, side);
     #[cfg(feature = "client")]
     if !side.is_server() {
         visuals::install(world);
