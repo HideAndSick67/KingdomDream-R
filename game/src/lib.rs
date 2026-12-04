@@ -434,6 +434,7 @@ pub mod lathe_view;
 #[cfg(feature = "client")]
 pub mod library_view;
 #[cfg(feature = "client")]
+pub mod light_fade;
 pub mod light_visuals;
 #[cfg(feature = "client")]
 pub mod lobby_ui;
@@ -768,6 +769,7 @@ pub fn install_content(world: &mut World, side: Side) {
     status_effects::install(world, side);
     jittering::install(world, side);
     status_effect_kinds::install(world, side);
+    light_fade::install(world, side);
     ce::speed_modify_status_effect::install(world, side);
     movement_mod::install(world, side);
     stun::install(world, side);

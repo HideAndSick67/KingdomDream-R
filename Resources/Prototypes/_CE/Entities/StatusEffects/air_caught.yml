@@ -9,7 +9,7 @@
     sprite: _CE/Effects/wind.rsi
     layers:
     - state: wind
-      unshaded: true
+      shader: unshaded
       color: "#00ddff"
     state: wind
     drawdepth: Mobs

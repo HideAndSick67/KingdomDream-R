@@ -982,6 +982,7 @@ fn run() -> Result<(), String> {
     .add_plugins(astrocore_game::cryo_pod_ui::CryoPodUiPlugin)
     .add_plugins(astrocore_game::drag_drop_view::DragDropViewPlugin)
     .add_plugins(astrocore_game::jitter_view::JitterViewPlugin)
+    .add_plugins(astrocore_game::light_fade::LightFadeViewPlugin)
     .add_plugins(astrocore_game::shuttle_console_ui::ShuttleConsoleUiPlugin)
     .add_plugins(astrocore_game::iff_console_ui::IffConsoleUiPlugin)
     .add_plugins(astrocore_game::stealth_view::StealthViewPlugin)
