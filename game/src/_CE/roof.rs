@@ -7,7 +7,7 @@
 use astrocore_data::DataNode;
 use astrocore_ecs::RegistryWorldExt;
 use astrocore_map::{
-    ContainerWorldExt, LevelApertures, Map, MapGrid, MapWorldExt, Tile, TileCoord, TransformWorldExt,
+    ContainerWorldExt, LevelApertures, Map, MapGrid, MapWorldExt, Tile, TileCoord, TileRef, TransformWorldExt,
 };
 use astrocore_math::Color;
 use bevy_ecs::{component::Component, entity::Entity, world::World};
@@ -42,6 +42,14 @@ fn blocks_sun(tile: Tile, levels: &LevelApertures) -> bool {
     !tile.is_empty() && !levels.transparent_tiles.contains(&tile.type_id)
 }
 
+pub(crate) fn has_local_roof(world: &World, tile: TileRef) -> bool {
+    world.get::<MapGrid>(tile.grid).is_some_and(|grid| {
+        grid.anchored_at(tile.coord).iter().any(|owner| {
+            world.get::<IsRoof>(*owner).is_some_and(|roof| roof.enabled)
+        })
+    })
+}
+
 pub(super) fn under_sunlight(world: &World, entity: Entity) -> bool {
     if world.is_in_container_or_nested(entity) {
         return false;
@@ -52,11 +60,7 @@ pub(super) fn under_sunlight(world: &World, entity: Entity) -> bool {
         return false;
     }
     let Some(tile) = world.tile_of(entity) else { return false; };
-    if world.get::<MapGrid>(tile.grid).is_some_and(|grid| {
-        grid.anchored_at(tile.coord).iter().any(|owner| {
-            world.get::<IsRoof>(*owner).is_some_and(|roof| roof.enabled)
-        })
-    }) {
+    if has_local_roof(world, tile) {
         return false;
     }
     if world.get::<AutomaticRoofs>(map).is_none() {

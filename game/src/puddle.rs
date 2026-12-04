@@ -554,7 +554,7 @@ pub fn try_spill_at_tile(
         }
         return Some(entity);
     }
-    let at = EntityCoordinates::new(tile.grid, tile.coord.center());
+    let at = EntityCoordinates::on_level(tile.grid, tile.coord.center(), tile.coord.z);
     let puddle = world.spawn_attached(PUDDLE_PROTOTYPE, at).ok()?;
     world.ensure_comp::<Puddle>(puddle);
     if try_add_solution(world, puddle, &solution, sound, true) {

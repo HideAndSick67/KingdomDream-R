@@ -3,7 +3,10 @@
 //! Content.Shared/Weather/{SharedWeatherSystem,WeatherComponent}.cs и
 //! Content.Shared/_KD/ZLevels/Weather/KDZLevelWeatherSystem.cs, KingdomDream
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: визуального и звукового оформления, последствий осадков и админ-команд.
+//! Нет пока: визуального и звукового оформления, долива луж и админ-команд.
+
+mod cover;
+mod rain;
 
 use astrocore_data::{DataNode, from_node};
 use astrocore_ecs::{EntityUnpaused, EventWorldExt, GameTime, GameWorldExt, Paused, Update};
@@ -112,6 +115,7 @@ fn update(world: &mut World) {
         .iter(world).filter_map(|(map, weather)| (now > weather.ends_at).then_some(map)).collect();
     for map in expired {
         world.entity_mut(map).remove::<NetworkWeather>();
+        rain::forget(world, map);
     }
     let due: Vec<_> = world.query_filtered::<(Entity, &Schedule), Without<Paused>>()
         .iter(world)
@@ -133,10 +137,12 @@ fn update(world: &mut World) {
             timer.next = Some(next);
         }
     }
+    rain::update(world, now);
 }
 
 pub(super) fn install(world: &mut World, side: Side) {
     world.register_net_serde::<NetworkWeather>();
+    cover::install(world);
     if side.is_server() {
         world.subscribe::<Schedule, EntityUnpaused>(|world, map, event| {
             let seconds = event.paused_for.as_secs_f64();

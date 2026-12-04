@@ -1,0 +1,165 @@
+//! Дождевые лужи около игроков по Content.Server/Weather/WeatherSystem.cs,
+//! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+//! Нет пока: промывки существующих луж, ускоренного испарения и следов снега.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use astrocore_data::from_node;
+use astrocore_ecs::Paused;
+use astrocore_map::{LevelApertures, MapGrid, MapWorldExt, TileCoord, TileRef, Transform, TransformWorldExt};
+use astrocore_net::Session;
+use astrocore_prototypes::Prototypes;
+use bevy_ecs::{component::Component, entity::Entity, query::Without, world::World};
+use serde::Deserialize;
+
+use crate::fixed_point::FixedPoint2;
+use crate::random::{GameRandom, random};
+use crate::solution::Solution;
+
+use super::{NetworkWeather, cover, positive};
+
+const SAMPLE_RADIUS: i32 = 48;
+
+#[derive(Component, Default)]
+struct FallTimers(BTreeMap<usize, f64>);
+
+#[derive(Deserialize)]
+struct WeatherDefinition {
+    #[serde(default)]
+    effects: Vec<PuddleEffect>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PuddleEffect {
+    #[serde(rename = "type")]
+    kind: String,
+    chance: Option<f32>,
+    interval_seconds: Option<f64>,
+    amount: Option<usize>,
+    tiles_per_effect: Option<usize>,
+    max_amount: Option<usize>,
+    reagent: Option<String>,
+    quantity: Option<f64>,
+    min_quantity: Option<f64>,
+    max_quantity: Option<f64>,
+    #[serde(default)]
+    tile_whitelist: Vec<String>,
+    #[serde(default)]
+    tile_blacklist: Vec<String>,
+}
+
+pub(super) fn forget(world: &mut World, map: Entity) {
+    if let Ok(mut entity) = world.get_entity_mut(map) {
+        entity.remove::<FallTimers>();
+    }
+}
+
+pub(super) fn update(world: &mut World, now: f64) {
+    let active: Vec<_> = world.query_filtered::<(Entity, &NetworkWeather), Without<Paused>>()
+        .iter(world)
+        .filter(|(_, weather)| weather.strength(now) >= 1.0)
+        .filter_map(|(map, weather)| {
+            let elapsed = now - weather.starts_at;
+            let timers = world.get::<FallTimers>(map);
+            let due = timers.is_none_or(|t| t.0.is_empty() || t.0.values().any(|at| *at <= elapsed));
+            due.then(|| (map, weather.prototype.clone(), elapsed))
+        })
+        .collect();
+    for (map, prototype, elapsed) in active {
+        let Some(definition) = world.get_resource::<Prototypes>()
+            .and_then(|p| p.resolved_node("weather", &prototype))
+            .and_then(|node| from_node::<WeatherDefinition>(node).ok())
+        else {
+            continue;
+        };
+        for (index, effect) in definition.effects.iter().enumerate() {
+            if world.get::<FallTimers>(map).and_then(|t| t.0.get(&index)).is_some_and(|at| *at > elapsed) {
+                continue;
+            }
+            let next = elapsed + positive(effect.interval_seconds, 30.0);
+            if let Some(mut timers) = world.get_mut::<FallTimers>(map) {
+                timers.0.insert(index, next);
+            } else {
+                world.entity_mut(map).insert(FallTimers(BTreeMap::from([(index, next)])));
+            }
+            if effect.kind == "Puddle" && effect.amount.unwrap_or(1) > 0 {
+                spill(world, map, effect);
+            }
+        }
+    }
+}
+
+fn spill(world: &mut World, map: Entity, effect: &PuddleEffect) {
+    let default_volume = positive(effect.quantity, 10.0);
+    let min = positive(effect.min_quantity, default_volume);
+    let max = positive(effect.max_quantity, default_volume);
+    let chance = effect.chance.filter(|n| n.is_finite()).unwrap_or(1.0).clamp(0.0, 1.0);
+    let levels: Vec<_> = world.get::<LevelApertures>(map)
+        .map(|data| data.levels.iter().copied().collect())
+        .unwrap_or_else(|| vec![0]);
+    let selected: BTreeSet<_> = levels.into_iter().filter(|_| random(world).prob(chance)).collect();
+    if selected.is_empty() {
+        return;
+    }
+    let voters: Vec<_> = world.query::<&Session>().iter(world).filter_map(|s| s.attached).collect();
+    if voters.is_empty() {
+        return;
+    }
+    let water = cover::water_cells(world);
+    let allowed = cover::outdoor_tile_kinds(world, &effect.tile_whitelist, &effect.tile_blacklist);
+    let mut rng = GameRandom::seeded(random(world).next_u64());
+    let scaled = effect.tiles_per_effect.filter(|num| *num > 0);
+    let limit = if scaled.is_some() {
+        effect.max_amount.unwrap_or(150).max(1)
+    } else {
+        effect.amount.unwrap_or(1).clamp(1, 100)
+    }.min(i32::MAX as usize);
+    let mut candidates: BTreeMap<i16, (usize, Vec<TileRef>)> = BTreeMap::new();
+    let mut seen = BTreeSet::new();
+    for actor in voters {
+        let Some(at) = world.map_coordinates(actor) else { continue; };
+        if !selected.contains(&at.z) || world.map_entity(at.map) != Some(map) {
+            continue;
+        }
+        let Some(grid) = world.get::<Transform>(actor).and_then(Transform::grid) else { continue; };
+        let (Some(tiles), Some(pose)) = (world.get::<MapGrid>(grid), world.world_transform(grid))
+        else {
+            continue;
+        };
+        let Some(z) = at.z.checked_sub(pose.level) else { continue; };
+        let near = TileCoord::containing(pose.to_local(at.position), z);
+        for x in near.x.saturating_sub(SAMPLE_RADIUS)..=near.x.saturating_add(SAMPLE_RADIUS) {
+            for y in near.y.saturating_sub(SAMPLE_RADIUS)..=near.y.saturating_add(SAMPLE_RADIUS) {
+                let coord = TileCoord::new(x, y, z);
+                let tile = tiles.tile(coord);
+                if !allowed.contains(&tile.type_id) || !seen.insert((grid, coord)) || water.contains(&(grid, coord)) {
+                    continue;
+                }
+                let tile = TileRef { grid, coord, tile };
+                if !cover::covered(world, map, at.z, tile) {
+                    let (total, sample) = candidates.entry(at.z).or_default();
+                    *total += 1;
+                    if sample.len() < limit {
+                        sample.push(tile);
+                    } else {
+                        let index = rng.range(0, (*total).min(i32::MAX as usize) as i32) as usize;
+                        if index < limit {
+                            sample[index] = tile;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let reagent = effect.reagent.as_deref().unwrap_or("Water");
+    for (total, tiles) in candidates.values_mut() {
+        let count = scaled.map_or(limit, |per| (*total / per).clamp(1, limit));
+        rng.shuffle(tiles);
+        for &tile in tiles.iter().take(count) {
+            let quantity = super::sample(world, min, max) as f32;
+            let solution = Solution::of(reagent, FixedPoint2::from_f32(quantity));
+            crate::puddle::try_spill_at_tile(world, tile, &solution, false, true);
+        }
+    }
+}
