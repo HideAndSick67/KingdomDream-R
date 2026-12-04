@@ -2,6 +2,7 @@
 //! @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: представления соседних этажей и взаимодействия через них.
 
+pub(crate) mod air_caught;
 pub mod chasm;
 mod components;
 mod ground;
@@ -12,6 +13,7 @@ mod pulling;
 mod view_rules;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
+    air_caught::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);

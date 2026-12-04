@@ -11,7 +11,7 @@ use bevy_ecs::{
     world::World,
 };
 
-use super::{chasm, components::{CeZLevelHighGround, CeZPhysics}, ground, network};
+use super::{air_caught, chasm, components::{CeZLevelHighGround, CeZPhysics}, ground, network};
 use crate::Side;
 
 const GRAVITY: f32 = 9.8;
@@ -83,7 +83,9 @@ fn step(world: &mut World, entity: Entity, dt: f32) {
     state.current_ground_height = ground.map_or(-1.0, |floor| floor.height);
     state.current_sticky_ground = ground.is_some_and(|floor| floor.sticky);
     state.current_z_level = i32::from(position.z);
-    if status == BodyStatus::OnGround {
+    if air_caught::is_active(world, entity) {
+        state.velocity = air_caught::correction(state.local_position);
+    } else if status == BodyStatus::OnGround {
         state.velocity -= GRAVITY * state.gravity_multiplier * dt;
     }
     state.local_position += state.velocity * dt;
@@ -112,6 +114,10 @@ fn step(world: &mut World, entity: Entity, dt: f32) {
                 && ground.is_none()
                 && chasm::begin_below_network(world, entity)
             {
+                return;
+            }
+            // Статус, наложенный обработчиком провала, уже записал собственную высоту.
+            if air_caught::is_active(world, entity) {
                 return;
             }
             // При отмене попытки или при неудаче перехода остаёмся на этом этаже.
