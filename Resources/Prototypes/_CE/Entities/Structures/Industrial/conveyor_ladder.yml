@@ -1,0 +1,44 @@
+# Лестничные ленты: Resources/Prototypes/_CE/Entities/Structures/Industrial/conveyor.yml,
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+# Текстуры совпадают с публичным CrystallEdge @ ea62c034c064343dd5b432e48cfa0ffef8c35202.
+# Нет пока: рецепта сборки лестничного конвейера.
+- type: entity
+  id: CEConveyorLadder
+  name: conveyor ladder
+  parent: CEConveyorBelt
+  description: TODO
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: PlacementReplacement
+    key: walls
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _CE/Structures/Industrial/Conveyor/ladder.rsi
+  - type: CEZLevelHighGround
+    stick: true
+    heightCurve:
+    - 1.05
+    - 1.05
+    - 0.1
+    - 0.1
+  - type: Conveyor
+    speed: 3 # needed for stairs so that objects don't get stuck at the top, on the map above
+
+- type: entity
+  id: CEConveyorLadderReverse
+  parent: CEConveyorLadder
+  suffix: Reverse
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Conveyor/ladder_inversed.rsi
+  - type: CEZLevelHighGround
+    stick: true
+    heightCurve:
+    - 0.1
+    - 0.1
+    - 1.05
+    - 1.05
