@@ -2,14 +2,13 @@
 //! Источники: `Content.Server/_KD/Temperature/KDHeatSourceSystem.cs`,
 //! `Content.Shared/_KD/Temperature/KDHeatSourceComponent.cs` и
 //! `Content.Shared/_CE/Temperature/CETemperatureComponent.cs` @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: жизненный цикл расходуемого факела, поэтому его тепло не включается.
+//! Расходуемые факелы греют только во время горения и затухания.
 
 use std::collections::BTreeMap;
 
 use astrocore_ecs::{GameTime, GameWorldExt, MetaData, Paused, RegistryWorldExt, Update};
 use astrocore_map::{ContainerWorldExt, TransformWorldExt};
 use astrocore_math::Vec2;
-use astrocore_prototypes::Prototypes;
 use bevy_ecs::{
     component::Component, entity::Entity, query::{Or, With}, world::World,
 };
@@ -58,14 +57,6 @@ fn can_heat(world: &World, entity: Entity) -> bool {
         && !world.get::<MetaData>(entity).is_some_and(MetaData::terminating)
 }
 
-fn is_expendable(world: &World, entity: Entity) -> bool {
-    let Some(prototype) = world.get::<MetaData>(entity)
-        .and_then(|meta| meta.prototype.as_deref()) else { return false; };
-    world.get_resource::<Prototypes>()
-        .and_then(|prototypes| prototypes.entity_or_abstract(prototype))
-        .is_some_and(|prototype| prototype.component("ExpendableLight").is_some())
-}
-
 fn apply(world: &mut World, target: Entity, heat: f32) {
     if !heat.is_finite() || heat == 0.0 || !can_heat(world, target) {
         return;
@@ -82,7 +73,7 @@ fn update(world: &mut World) {
     let mut query = world.query::<(Entity, &HeatSource)>();
     let sources: Vec<_> = query.iter(world).filter_map(|(entity, source)| {
         (source.is_active && can_heat(world, entity) && is_powered(world, entity)
-            && !is_expendable(world, entity) && source.heat_power.is_finite())
+            && super::expendable_light::permits_heat(world, entity) && source.heat_power.is_finite())
             .then_some((entity, *source))
     }).collect();
     if sources.is_empty() {
