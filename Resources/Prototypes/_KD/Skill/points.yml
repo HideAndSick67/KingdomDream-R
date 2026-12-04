@@ -1,0 +1,54 @@
+# Источник: KingdomDream, Resources/Prototypes/_KD/Skill/points.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4
+- type: skillPoint
+  id: PeacefulMagic
+  name: kd-skill-point-peaceful-magic
+  getPointPopup: kd-skill-peaceful-magic-added
+  losePointPopup: kd-skill-peaceful-magic-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp
+
+- type: skillPoint
+  id: HarmfulMagic
+  name: kd-skill-point-harmful-magic
+  getPointPopup: kd-skill-popup-harmful-magic-added
+  losePointPopup: kd-skill-popup-harmful-magic-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp
+
+- type: skillPoint
+  id: Athletic
+  name: kd-skill-point-athletic
+  getPointPopup: kd-skill-popup-athletic-added
+  losePointPopup: kd-skill-popup-athletic-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp
+
+- type: skillPoint
+  id: Craftsmanship
+  name: kd-skill-point-craftsmanship
+  getPointPopup: kd-skill-popup-craftsmanship-added
+  losePointPopup: kd-skill-popup-craftsmanship-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp
+
+- type: skillPoint
+  id: Sorcerer
+  name: kd-skill-point-sorcerer
+  getPointPopup: kd-skill-popup-sorcerer-added
+  losePointPopup: kd-skill-popup-sorcerer-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp
+
+- type: skillPoint
+  id: Education
+  name: kd-skill-point-education
+  getPointPopup: kd-skill-popup-education-added
+  losePointPopup: kd-skill-popup-education-losed
+  icon:
+    sprite: _CE/Interface/Misc/skill_point.rsi
+    state: exp

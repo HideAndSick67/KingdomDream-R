@@ -1,0 +1,24 @@
+# Источник: KingdomDream, Resources/Prototypes/_KD/Skill/experience_points.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4
+- type: kdExperiencePoint
+  id: PeacefulMagic
+  skillPointType: PeacefulMagic
+
+- type: kdExperiencePoint
+  id: HarmfulMagic
+  skillPointType: HarmfulMagic
+
+- type: kdExperiencePoint
+  id: Athletic
+  skillPointType: Athletic
+
+- type: kdExperiencePoint
+  id: Craftsmanship
+  skillPointType: Craftsmanship
+
+- type: kdExperiencePoint
+  id: Sorcerer
+  skillPointType: Sorcerer
+
+- type: kdExperiencePoint
+  id: Education
+  skillPointType: Education
