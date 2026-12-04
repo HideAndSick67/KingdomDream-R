@@ -36,6 +36,8 @@ use crate::stack::{Stack, StackWorldExt};
 use crate::tag::TagWorldExt;
 use crate::tools::{ToolWorldExt, register_tool_event};
 
+mod guided;
+
 /// Сущность в графе строительства (`ConstructionComponent`).
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -756,12 +758,16 @@ fn handle_node(
     entity: Entity,
     interaction: Interaction,
     node: &GraphNode,
+    guided_edge: Option<usize>,
     validation: bool,
 ) -> HandleResult {
-    if let Some(mut construction) = world.get_mut::<Construction>(entity) {
+    if !validation && let Some(mut construction) = world.get_mut::<Construction>(entity) {
         construction.step_index = 0;
     }
     for (index, edge) in node.edges.iter().enumerate() {
+        if guided_edge.is_some_and(|guided| guided != index) {
+            continue;
+        }
         let result = handle_edge(world, entity, interaction, edge, validation);
         if result == HandleResult::False {
             continue;
@@ -812,7 +818,8 @@ fn handle_event(
         }
         return result;
     }
-    handle_node(world, entity, interaction, node, validation)
+    let guided_edge = guided::next_edge(&graph, node, construction.target_node.as_deref());
+    handle_node(world, entity, interaction, node, guided_edge, validation)
 }
 
 /// Перейти в узел (`ChangeNode`): при другой сущности узла — заменить сущность.
@@ -838,6 +845,9 @@ pub fn change_node(
         .unwrap_or_default();
     if let Some(mut construction) = world.get_mut::<Construction>(entity) {
         construction.node = node.to_owned();
+        if construction.target_node.as_deref() == Some(node) {
+            construction.target_node = None;
+        }
     }
     let mut changed = ConstructionNodeChanged {
         graph: graph_id,
@@ -1458,7 +1468,9 @@ fn finish_build(world: &mut World, user: Entity, ack: u32, cancelled: bool) {
         world.queue_delete(entity);
         return;
     }
-    if let Some(mut construction) = world.get_mut::<Construction>(entity) {
+    if let Some(mut construction) = world.get_mut::<Construction>(entity)
+        && construction.node != build.recipe.target_node
+    {
         construction.target_node = Some(build.recipe.target_node.clone());
     }
     for (item, store) in &build.items {
