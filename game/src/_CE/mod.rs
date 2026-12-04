@@ -11,6 +11,7 @@ pub(crate) mod lock_key;
 pub(crate) mod magic_energy;
 pub(crate) mod ore_vein;
 pub(crate) mod skill_points;
+pub(crate) mod speed_modify_status_effect;
 pub(crate) mod thief;
 pub mod z_levels;
 pub(crate) mod z_mapping;
