@@ -10,6 +10,7 @@ pub(crate) mod item_speed;
 pub(crate) mod roof;
 pub(crate) mod lock_key;
 pub(crate) mod magic_energy;
+pub(crate) mod multi_handed_item;
 pub(crate) mod ore_vein;
 pub(crate) mod skill_points;
 pub(crate) mod speed_modify_status_effect;

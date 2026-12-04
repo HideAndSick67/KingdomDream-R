@@ -613,6 +613,7 @@ pub fn install_content(world: &mut World, side: Side) {
     stack::install(world, side);
     tools::install(world, side);
     virtual_item::install(world, side);
+    ce::multi_handed_item::install(world, side);
     pulling::install(world, side);
     actions::install(world, side);
     combat::install(world, side);
