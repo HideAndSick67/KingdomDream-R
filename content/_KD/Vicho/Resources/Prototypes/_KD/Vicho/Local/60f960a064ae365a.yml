@@ -1,0 +1,9 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEWallCoalCore
+  id: CEWallCoalCoreDark
+  suffix: dark
+  components:
+  - type: Sprite
+    color: "#8c8c8c"

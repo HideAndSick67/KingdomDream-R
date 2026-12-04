@@ -1,0 +1,51 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDLumberjack
+  setPreference: true
+  name: kd-job-name-lumberjack
+  description: kd-job-desc-lumberjack
+  playTimeTracker: KDJobLumberjack
+  startingGear: KDLumberjackGear
+  icon: CEJobIconTownfolk
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: true
+  lateJoinAllowed: true
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        HarmfulMagic:
+          max: 0
+        PeacefulMagic:
+          max: 0
+        Athletic:
+          max: 0.5
+        Craftsmanship:
+          max: 0
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+
+- type: startingGear
+  id: KDLumberjackGear
+  equipment:
+    pocket1: KDWalletFilledLumberjack
+
+- type: entity
+  id: KDWalletFilledLumberjack
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #30cp total
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

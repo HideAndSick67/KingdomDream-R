@@ -1,0 +1,91 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBowCombat
+  parent: KDBaseBow
+  name: combat bow
+  description: A standard ranged weapon, and even without magic.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Ranged/Bow/combat.rsi
+    layers:
+    - state: unwielded
+      map: [ base ]
+    - state: unwielded-arrow
+      map: [ arrow ]
+      visible: false
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 40
+      CECloth: 5
+
+- type: entity
+  id: KDBaseBow
+  parent: BaseItem
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,1,3
+  - type: Clothing
+    equipDelay: 0.45
+    unequipDelay: 0.45
+    quickEquip: false
+    equipWhileMoving: true
+    slots:
+    - neck
+  - type: UseDelay
+    delay: 1
+  - type: Gun
+    minAngle: 0
+    maxAngle: 5
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      collection: BulletMiss
+    soundEmpty: null
+  - type: GunRequiresWield
+  - type: Wieldable
+    wieldSound:
+      path: /Audio/Items/bow_pull.ogg
+  - type: ContainerAmmoProvider
+    container: projectiles
+  - type: ContainerContainer
+    containers:
+      projectiles: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      projectiles:
+        name: Projectiles
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/Misc/arrow_nock.ogg
+        whitelist:
+          tags:
+          - KDArrow
+  - type: ItemMapper
+    spriteLayers:
+    - arrow
+    mapLayers:
+      arrow:
+        whitelist:
+          tags:
+          - KDArrow
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WieldableVisuals.Wielded:
+        arrow:
+          True: { state: wielded-arrow }
+          False: { state: unwielded-arrow }
+        base:
+          True: { state: wielded }
+          False: { state: unwielded }
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 3
+      Air: 2
+      Energia: 2

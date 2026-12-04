@@ -1,0 +1,13 @@
+# Оригинальные записи KingdomDream
+
+- type: reagent
+  id: CP14SideEffectEmpty
+  name: cp14-reagent-name-basic-empty
+  desc: cp14-reagent-desc-basic-empty
+  group: CP14SideEffect
+  flavor: CP14Bitterly
+  color: "#858585"
+  physicalDesc: cp14-reagent-physical-desc-colorless
+  pricePerUnit: 0  # Basic empty solution, should cost nothing
+
+# Side effects (gimmick)

@@ -1,0 +1,24 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponSharpShovel
+  parent: CEBaseWeaponShovel
+  name: sharp shovel
+  description: A sharpened shovel that cuts as well as it digs.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Tools/Weapons/Melee/Shovel/iron.rsi
+    state: icon
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 20
+        Blunt: 10
+    clickDamage:
+      types:
+        Piercing: 10
+  # KD edit start
+  - type: MeleeSwingSet
+    set: KDMeleeHammer # wide sweeping swing on RMB, like the pickaxe
+  - type: KDSharpened
+  # KD edit end

@@ -1,0 +1,19 @@
+﻿kd-vampire-clans-battle = Battle of the Vampire Clans
+kd-vampire-clans-description = Several vampire clans are laying claim to the city. Only one of them will become the true ruler of the land...
+
+kd-vampire-clans-battle-clan-win = Victory for the "{$name}" clan!
+kd-vampire-clans-battle-clan-win-desc = The vampire clan, having proven its power, becomes the secret ruler of these lands.
+
+kd-vampire-clans-battle-clan-tie-2 = A draw between the clans "{$name1}" and "{$name2}"
+kd-vampire-clans-battle-clan-tie-2-desc = Two clans, unable to defeat each other, are forced to divide these lands between themselves.
+
+kd-vampire-clans-battle-clan-tie-3 = A draw between all clans
+kd-vampire-clans-battle-clan-tie-3-desc = Vampire clans that have failed to defeat each other are forced to divide these lands among themselves.
+
+kd-vampire-clans-battle-clan-city-win = Victory of the settlement
+kd-vampire-clans-battle-clan-city-win-desc = All vampire clans have been exterminated, and residents can sleep safely.
+
+kd-vampire-clans-battle-clan-lose = Total defeat
+kd-vampire-clans-battle-clan-lose-desc = Most of the settlement was destroyed in the fighting between the clans. Even the surviving clans can no longer feed themselves on these lands.
+
+kd-vampire-clans-battle-alive-people = Percentage of surviving population: [color=red]{$percent}%[/color]

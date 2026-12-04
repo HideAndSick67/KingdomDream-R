@@ -1,0 +1,7 @@
+# Оригинальные записи KingdomDream
+
+- type: localizedDataset
+  id: KDWeaponMessages
+  values:
+    prefix: kd-damageable-weapon-
+    count: 4

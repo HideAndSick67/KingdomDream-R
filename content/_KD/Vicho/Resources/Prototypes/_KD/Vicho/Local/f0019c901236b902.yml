@@ -1,0 +1,50 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: MarkerBase
+  id: KDWormSpawner
+  name: Worm and dirt spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _KD/Objects/Specific/Fishing/worm.rsi
+      state: icon
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: CEDirtBlock1
+        weight: 0.5
+      - !type:AllSelector
+        weight: 0.5
+        children:
+        - id: KDMobWorm
+        - id: CEDirtBlock1
+
+- type: entity
+  id: KDMobWorm
+  parent: [SimpleMobBase, BaseItem]
+  name: worm
+  description: An actual earthworm. The length of its body is around 20 centimetres, it is red around the head and pale on the back. As one of the annelid worms, it is divided to many segments. Every its movement holds some fussiness. It is full of determination and energy of living nature. It seems that this worm will be an ideal bait for fishing.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1: Critical
+      5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.1
+    baseSprintSpeed: 0.1
+  - type: Bloodstream
+    bloodMaxVolume: 2
+    bloodReagent: Blood
+  - type: ZombieImmune
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/worm.rsi
+    state: icon
+  - type: MobCollision
+    strength: 0
+  - type: Tag
+    tags:
+    - KDFishingBait

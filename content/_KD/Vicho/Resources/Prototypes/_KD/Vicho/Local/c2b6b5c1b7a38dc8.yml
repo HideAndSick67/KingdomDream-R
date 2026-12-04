@@ -1,0 +1,101 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: SpawnPointGhostWhiteBoblinShaman
+  name: ghost role spawn point
+  description: A ghost role
+  suffix: KD Boblin Shaman
+  categories: [ ForkFiltered ]
+  parent: MarkerBase
+  components:
+  - type: GhostRole
+    name: kd-ghost-role-information-name-boblin-shaman
+    allowMovement: true
+    description: kd-ghost-role-information-description-boblin-shaman
+    rules: kd-ghost-role-information-rules-boblins
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: KDBoblinShaman
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: _KD/Clothing/Head/Helmets/bascinet.rsi
+        state: icon
+
+- type: entity
+  id: SpawnPointGhostWhiteWildBoblin
+  name: ghost role spawn point
+  description: A ghost role
+  suffix: KD Wild Boblin
+  categories: [ ForkFiltered ]
+  parent: MarkerBase
+  components:
+  - type: GhostRole
+    name: kd-ghost-role-information-name-wild-boblin
+    allowMovement: true
+    description: kd-ghost-role-information-description-wild-boblin
+    rules: kd-ghost-role-information-rules-boblins
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: KDWildBoblin
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: _KD/Clothing/Head/Helmets/bascinet.rsi
+        state: icon
+
+- type: entity
+  id: KDBoblinShaman
+  parent: KDBaseBoblin
+  name: Шаман Боблинов
+  categories: [ ForkFiltered ]
+  suffix: shaman
+  components:
+  - type: Loadout
+    prototypes:
+    - KDBoblinShamanLoadout
+  - type: CESkillStorage
+    skillPoints:
+      HarmfulMagic:
+        max: 2.5
+      PeacefulMagic:
+        max: 3
+
+- type: entity
+  id: KDWildBoblin
+  parent: KDBaseBoblin
+  name: Дикий Боблин
+  categories: [ ForkFiltered ]
+  suffix: wild
+  components:
+  - type: Loadout
+    prototypes:
+    - KDWildBoblinLoadout
+  - type: CESkillStorage
+    skillPoints:
+      Athletic:
+        max: 2
+
+# Спавнеры
+
+- type: entity # База
+  id: KDBaseBoblin
+  parent: CEBaseMobGoblin
+  abstract: true
+  components:
+    - type: CESkillStorage
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+
+# Роли

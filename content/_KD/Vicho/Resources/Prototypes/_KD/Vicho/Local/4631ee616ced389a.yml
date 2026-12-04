@@ -1,0 +1,11 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEStandardImperialFloatingIsland
+  categories: [ HideSpawnMenu ]
+  parent:
+    - BaseStation
+    - BaseStationJobsSpawning
+    - BaseStationRecords
+    - CEBaseStationArrivals
+    - CEBaseStationEconomy

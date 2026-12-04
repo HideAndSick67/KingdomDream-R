@@ -1,0 +1,85 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDIronGate2
+  parent: CEBaseDoor
+  name: iron gate
+  description: Heavy iron gate. Can be controlled by a lever.
+  components:
+  - type: CEIronGateRepair
+  - type: Sprite
+    sprite: _KD/Structures/Architecture/Walls/Gate/iron_gate2.rsi
+    drawdepth: BlastDoors
+    offset: 0.5, 0
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: AnimationPlayer
+  - type: Occluder
+    enabled: false
+  - type: Door
+    occludes: false
+    openDrawDepth: BlastDoors
+    closedDrawDepth: BlastDoors
+    closeTimeOne: 0.7
+    closeTimeTwo: 0.8
+    openTimeOne: 0.7
+    openTimeTwo: 0.7
+    openingAnimationTime: 1.0
+    closingAnimationTime: 1.0
+    canPry: false
+    bumpOpen: false
+    clickOpen: false
+    crushDamage:
+      types:
+        Blunt: 115
+    doorStunTime: 4.5
+    openSound:
+      path: /Audio/_KD/Structures/gates/gates_open.ogg
+    closeSound:
+      path: /Audio/_KD/Structures/gates/gates_close.ogg
+  - type: DoorSignalControl
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetworkConnection
+    range: 200000
+  - type: DeviceLinkSink
+    ports:
+      - Open
+      - Close
+      - Toggle
+  - type: DeviceLinkSource
+    ports:
+    - DoorStatus
+    lastSignals:
+      DoorStatus: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.29,-0.29,1.3,0.29"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Appearance
+  - type: NavMapDoor
+  - type: BlockWeather
+  - type: RadiationBlocker
+    resistance: 8
+  - type: ExplosionResistance
+    damageCoefficient: 3

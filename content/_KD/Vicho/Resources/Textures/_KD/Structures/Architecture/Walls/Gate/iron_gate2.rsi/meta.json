@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "size": {
+    "x": 64,
+    "y": 48
+  },
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created by trushnikov.daniel (Discord)",
+  "states": [
+    {
+      "name": "closing",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "opening",
+      "delays": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "name": "open",
+      "delays": [
+        [0.1]
+      ]
+    },
+    {
+      "name": "closed",
+      "delays": [
+        [0.1]
+      ]
+    }
+  ]
+}

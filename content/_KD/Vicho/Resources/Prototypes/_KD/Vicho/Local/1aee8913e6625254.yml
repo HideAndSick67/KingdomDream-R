@@ -1,0 +1,204 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CP14FloorWaterOptimized
+  id: CP14FloorWater
+  suffix: Normal
+  components:
+  - type: DrawableSolution
+    solution: pool
+  - type: PlacementReplacement
+    key: walls
+  - type: SolutionContainerManager
+    solutions:
+      pool:
+        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
+        reagents:
+        - ReagentId: DirtyWater
+          Quantity: 9999999
+  - type: SolutionRegeneration
+    solution: pool
+    generated:
+      reagents:
+      - ReagentId: DirtyWater
+        Quantity: 100
+  - type: Edible
+    solution: pool
+    edible: Drink
+  - type: Thirst
+    thirst: 30
+
+- type: entity
+  parent: CP14FloorWater
+  id: CP14FloorWaterClean
+  name: clean water
+  suffix: Normal. Clean
+  description: Crystal clear and refreshing. Safe to drink as is.
+  components:
+  - type: DrawableSolution
+    solution: pool
+  - type: PlacementReplacement
+    key: walls
+  - type: SolutionContainerManager
+    solutions:
+      pool:
+        maxVol: 9999999
+        reagents:
+        - ReagentId: Water
+          Quantity: 9999999
+  - type: SolutionRegeneration
+    solution: pool
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 100
+  - type: Edible
+    solution: pool
+    edible: Drink
+  - type: Thirst
+    thirst: 30
+  - type: Sprite
+    color: "#d4f1ff"
+
+- type: entity
+  parent: CP14FloorWaterOptimizedDeep
+  id: CP14FloorWaterDeepStream
+  name: deep dirty water
+  suffix: Deep, Air damage
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: WaterStream
+    streamSpeed: 1.5
+    range: 0.3
+    standingCharacterMultiplier: 1.0
+    lyingCharacterMultiplier: 1.5
+  - type: Sprite
+    sprite: _KD/Tiles/water.rsi
+    drawdepth: Puddles
+    color: "#fffffffd"
+    rate: 1.5
+  - type: DirectionalArrowIndicator
+    invertRotation: true
+    arrows:
+    - offset: 0, -1.35
+    - offset: 0, 0
+
+- type: entity
+  parent: BaseStructure
+  id: CP14FloorWaterOptimized
+  name: dirty water
+  suffix: Normal
+  description: Murky and unappealing. Better boil it before drinking.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: PlacementReplacement
+    key: floorTile
+  - type: Sprite
+    sprite: _CP14/Tiles/Water/water.rsi
+    drawdepth: Puddles
+    color: "#ffffffee"
+  - type: IconSmooth
+    key: CP14Water
+    additionalKeys:
+    - CP14wall
+    base: water
+  - type: Icon
+    sprite: _CP14/Tiles/Water/water.rsi
+    state: full
+  - type: FloorOccluder
+  - type: WaterBody
+  - type: Transform
+    anchored: true
+  - type: SyncSprite
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.5
+    sprintSpeedModifier: 0.5
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        layer:
+          - SlipLayer
+        mask:
+          - ItemMask
+        density: 1000
+        hard: false
+      fix2: # For block AI movement
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 30
+        mask:
+        - ItemMask
+      fishing:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        layer:
+        - ItemMask
+        mask:
+        - HighImpassable
+        density: 1000
+        hard: false
+  - type: SolutionContainerManager
+    solutions:
+      pool:
+        maxVol: 9999999
+        reagents:
+        - ReagentId: DirtyWater
+          Quantity: 9999999
+  - type: SolutionRegeneration
+    solution: tank
+    generated:
+      reagents:
+      - ReagentId: DirtyWater
+        Quantity: 100
+  - type: DrainableSolution
+    solution: pool
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepWater
+      params:
+        volume: 8
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    blacklist:
+      tags:
+        - Catwalk
+  - type: TileEntityEffect
+    effects:
+    - !type:Extinguish
+  - type: FishingSpot
+    fishList: !type:NestedSelector
+      tableId: WaterFishTable
+    fishDefaultTimer: 25.0
+    fishTimerVariety: 15.0
+
+- type: entity
+  parent: CP14FloorWaterOptimized
+  id: CP14FloorWaterOptimizedDeep
+  name: deep dirty water
+  suffix: Deep, Air damage
+  components:
+  - type: Sprite
+    color: "#fffffffd"
+    drawdepth: Puddles
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.2
+    sprintSpeedModifier: 0.2
+  - type: DamageContacts
+    damage:
+      types:
+        Asphyxiation: 2.5

@@ -1,0 +1,67 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDChurchFlagellant
+  setPreference: true
+  name: kd-job-name-church-flagellant
+  description: kd-job-desc-church-flagellant
+  playTimeTracker: KDJobChurchFlagellant
+  startingGear: KDChurchFlagellantGear
+  icon: KDJobIconFlagellant
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 1
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Athletic:
+          max: 2
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+    - type: CESalaryCounter
+      salary: 50
+    # Церковь охотится на вампиров, поэтому её роли видят землю клана.
+    - type: KDVampireTerritorySight
+  requirements:
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDChurchFlagellantGear
+  equipment:
+    belt: KDKeyRingChurchFlagellant
+    pocket1: KDWalletFilledChurchFlagellant
+  storage:
+    back:
+    - KDBookLibrary
+
+- type: entity
+  id: KDKeyRingChurchFlagellant
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyChurch
+
+- type: entity
+  id: KDWalletFilledChurchFlagellant
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinCopper10

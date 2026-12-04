@@ -1,0 +1,60 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingBackBackpackBase
+  id: CEClothingBackBackpack
+  name: backpack
+  description: A standard backpack with decent storage space. Perfect for everyday use. It covers your back from blows!
+  components:
+  - type: Clothing
+    slots:
+    - back
+    equipDelay: 1.5
+    unequipDelay: 2
+  - type: Sprite
+    sprite: _CE/Clothing/Back/Backpacks/backpack.rsi
+  - type: Storage
+    grid: # 24
+    - 0,0,5,3 # 6*4=24
+  - type: PhysicalComposition
+    materialComposition:
+      CELeather: 18 # 20u CELeather (4x5u) ~~~ and -2u for cost balance
+      CEIron: 2 # 2u CEIron (2u)
+      # Cost: (20×1.2) + (2×2) = 24 + 4 = 28 copper coins
+
+- type: entity
+  abstract: true
+  parent: CEClothingBackContainerBase
+  id: CEClothingBackBackpackBase
+  categories: [ ForkFiltered ]
+  # KD edit start
+  components:
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 5
+      Motion: 2
+  # KD edit end
+
+- type: entity
+  abstract: true
+  parent: CEClothingBackContainerBase
+  id: CEClothingBackSatchelBase
+  categories: [ ForkFiltered ]
+  components:
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-flip-verb
+    foldVerbText: fold-flip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: flipped
+    foldedHeldPrefix: flipped
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 5
+      Motion: 2
+  # KD edit end
+
+# ========================
+# Bags
+# ========================

@@ -1,0 +1,65 @@
+# Оригинальные записи KingdomDream
+
+- type: reagent
+  id: CEBloodGoblin
+  parent: CEBlood
+  desc: ce-reagent-desc-blood-goblin
+  name: ce-reagent-name-blood-goblin
+  color: "#576e35"
+
+- type: reagent
+  id: CEBloodSilva
+  parent: CEBlood
+  desc: ce-reagent-desc-blood-silva
+  name: ce-reagent-name-blood-silva
+  color: "#2f8f5b"
+
+- type: reagent
+  id: CEBloodAnimal
+  parent: CEBlood
+  name: ce-reagent-name-blood-animal
+  desc: ce-reagent-desc-blood-animal
+  color: "#802020"
+
+- type: reagent
+  id: CEBlood
+  name: ce-reagent-name-blood
+  desc: ce-reagent-desc-blood
+  flavor: metallic
+  color: "#800000"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-ferrous
+  evaporationSpeed: 0.2
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ CEVampire ]
+      - !type:SatiateThirst
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ CEVampire ]
+      - !type:AdjustReagent
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ CEVampire ]
+          inverted: true
+        reagent: UncookedAnimalProteins
+        amount: 0.1
+    Medicine:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ CEVampire ]
+        damage:
+          groups:
+            Brute: -5
+            Burn: -2
+  pricePerUnit: 0.2

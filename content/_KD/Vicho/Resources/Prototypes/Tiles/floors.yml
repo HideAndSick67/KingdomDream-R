@@ -1,0 +1,436 @@
+# SS14 baseline + KingdomDream: Prototypes/Tiles/floors.yml
+
+- type: tile
+  abstract: true
+  id: BaseStationTile
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  weather: false
+  baseTurf: Plating
+  baseWhitelist:
+  - FloorAsteroidIronsand
+  - FloorAsteroidSand
+  - FloorAsteroidSandBorderless
+  - FloorAsteroidIronsandBorderless
+  - PlatingAsteroid
+  - PlatingSnow
+  - FloorPlanetDirt
+  - FloorDesert
+  - FloorPlanetGrass
+  - FloorSnow
+  - FloorDirt
+  - PlatingRCD
+  - FloorHullReinforced
+  materialComposition:
+    Steel: 100 # 0.5 for lattice, 0.25 for plating, 0.25 for tile
+
+- type: tile
+  id: FloorSteelCheckerLight
+  parent: BaseStationTile
+  name: tiles-steel-floor-checker-light
+  sprite: /Textures/Tiles/Checker/checker-light.png
+  itemDrop: FloorTileItemSteelCheckerLight
+
+- type: tile
+  id: FloorSteelCheckerDark
+  parent: BaseStationTile
+  name: tiles-steel-floor-checker-dark
+  sprite: /Textures/Tiles/Checker/checker-dark.png
+  itemDrop: FloorTileItemSteelCheckerDark
+
+- type: tile
+  id: FloorWood
+  name: tiles-wood
+  sprite: /Textures/Tiles/wood.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWood
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorReinforced
+  name: tiles-reinforced-floor
+  sprite: /Textures/Tiles/reinforced.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: PartRodMetal1
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorLino
+  name: tiles-linoleum-floor
+  sprite: /Textures/Tiles/lino.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemLino
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMetalDiamond
+  parent: BaseStationTile
+  name: tiles-diamond-plate-floor
+  sprite: /Textures/Tiles/metaldiamond.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemMetalDiamond
+
+- type: tile
+  id: FloorBlue
+  parent: BaseStationTile
+  name: tiles-blue-tile
+  sprite: /Textures/Tiles/blue.png
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemBlue
+
+- type: tile
+  id: FloorSteelLime
+  parent: BaseStationTile
+  name: tiles-lime-floor
+  sprite: /Textures/Tiles/lime.png
+  itemDrop: FloorTileItemLime
+
+# Departmental
+
+- type: tile
+  id: FloorFreezer
+  parent: BaseStationTile
+  name: tiles-freezer
+  sprite: /Textures/Tiles/freezer.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemFreezer
+
+- type: tile
+  id: FloorBar
+  parent: BaseStationTile
+  name: tiles-bar-floor
+  sprite: /Textures/Tiles/Checker/checker-bar.png
+  itemDrop: FloorTileItemBar
+
+- type: tile
+  id: FloorClown
+  parent: BaseStationTile
+  name: tiles-clown-floor
+  sprite: /Textures/Tiles/Checker/checker-clown.png
+  itemDrop: FloorTileItemClown
+
+- type: tile
+  id: FloorMime
+  parent: BaseStationTile
+  name: tiles-mime-floor
+  sprite: /Textures/Tiles/Checker/checker-mime.png
+  itemDrop: FloorTileItemMime
+
+- type: tile
+  id: FloorKitchen
+  parent: BaseStationTile
+  name: tiles-kitchen-floor
+  sprite: /Textures/Tiles/Checker/checker-kitchen.png
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemKitchen
+
+- type: tile
+  id: FloorLaundry
+  parent: BaseStationTile
+  name: tiles-laundry-floor
+  sprite: /Textures/Tiles/Checker/checker-laundry.png
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemLaundry
+
+# Carpets (non smoothing)
+
+- type: tile
+  id: FloorArcadeBlue
+  name: tiles-blue-arcade-floor
+  sprite: /Textures/Tiles/arcadeblue.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  friction: 1.25
+  itemDrop: FloorTileItemArcadeBlue
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorArcadeRed
+  name: tiles-red-arcade-floor
+  sprite: /Textures/Tiles/arcadered.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  friction: 1.25
+  itemDrop: FloorTileItemArcadeRed
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorCarpetClown
+  name: tiles-clown-carpet-floor
+  sprite: /Textures/Tiles/carpetclown.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  friction: 1.25
+  itemDrop: FloorTileItemCarpetClown
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorCarpetOffice
+  name: tiles-office-carpet-floor
+  sprite: /Textures/Tiles/carpetoffice.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  friction: 1.25
+  itemDrop: FloorTileItemCarpetOffice
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorBoxing
+  name: tiles-boxing-ring-floor
+  sprite: /Textures/Tiles/boxing.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 1.25
+  itemDrop: FloorTileItemBoxing
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorGym
+  name: tiles-gym-floor
+  sprite: /Textures/Tiles/gym.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 1.25
+  itemDrop: FloorTileItemGym
+  heatCapacity: 10000
+
+# Shuttle
+
+- type: tile
+  id: FloorGold
+  parent: BaseStationTile
+  name: tiles-gold-tile
+  sprite: /Textures/Tiles/gold.png
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemGold
+
+- type: tile
+  id: FloorSilver
+  parent: BaseStationTile
+  name: tiles-silver-tile
+  sprite: /Textures/Tiles/silver.png
+  footstepSounds:
+    collection: FootstepTile
+  itemDrop: FloorTileItemSilver
+
+- type: tile
+  id: FloorMetalFoam
+  parent: BaseStationTile
+  name: tiles-metal-foam
+  sprite: /Textures/Tiles/foammetal.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: SheetSteel1
+
+# Caves
+
+- type: tile
+  id: FloorCave
+  name: tiles-cave
+  sprite: /Textures/Tiles/cave.png
+  variants: 7
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorFlesh
+  name: tiles-flesh-floor
+  sprite: /Textures/Tiles/meat.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepBlood
+  itemDrop: FloorTileItemFlesh
+  friction: 0.25 #slippy
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorTechMaint3
+  parent: BaseStationTile
+  name: tiles-techmaint3-floor
+  sprite: /Textures/Tiles/grating-maint.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemGratingMaint
+
+- type: tile
+  id: FloorWoodTile
+  parent: BaseStationTile
+  name: tiles-wood2
+  sprite: /Textures/Tiles/Wood/wood-tile.png
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodPattern
+
+- type: tile
+  id: FloorBrokenWood
+  parent: BaseStationTile
+  name: tiles-wood3
+  sprite: /Textures/Tiles/Wood/wood-broken.png
+  variants: 7
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: MaterialWoodPlank1
+
+- type: tile
+  id: FloorWoodLarge
+  name: tiles-wood-large
+  sprite: /Textures/Tiles/wood_large.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodLarge
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWebTile
+  name: tiles-web
+  sprite: /Textures/Tiles/Misc/Web/web_tile.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepCarpet
+  barestepSounds:
+    collection: BarestepCarpet
+  itemDrop: FloorTileItemWeb
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorChromite
+  name: tiles-chromite
+  sprite: /Textures/Tiles/Chromite/chromite.png
+  edgeSpritePriority: 5
+  edgeSprites:
+    SouthEast: /Textures/Tiles/Chromite/single_edge_SE.png
+    NorthEast: /Textures/Tiles/Chromite/single_edge_NE.png
+    NorthWest: /Textures/Tiles/Chromite/single_edge_NW.png
+    SouthWest: /Textures/Tiles/Chromite/single_edge_SW.png
+    South: /Textures/Tiles/Chromite/double_edge_S.png
+    East: /Textures/Tiles/Chromite/double_edge_E.png
+    North: /Textures/Tiles/Chromite/double_edge_N.png
+    West: /Textures/Tiles/Chromite/double_edge_W.png
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+
+#Hull tiles
+
+- type: tile
+  id: FloorHull
+  parent: BaseStationTile
+  name: tiles-hull
+  sprite: /Textures/Tiles/hull.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: FloorTileItemSteel #probably should not be normally obtainable, but the game shits itself and dies when you try to put null here
+
+- type: tile
+  id: FloorReinforcedHardened
+  parent: BaseStationTile
+  name: tiles-super-reinforced-floor
+  sprite: /Textures/Tiles/super_reinforced.png
+  footstepSounds:
+    collection: FootstepHull
+  itemDrop: PartRodMetal1 #same case as FloorHull

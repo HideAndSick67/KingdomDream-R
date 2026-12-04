@@ -1,0 +1,12 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesWizard
+  name: wizard shoes
+  description: A pair of magic shoes.
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Specific/wizard.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Specific/wizard.rsi

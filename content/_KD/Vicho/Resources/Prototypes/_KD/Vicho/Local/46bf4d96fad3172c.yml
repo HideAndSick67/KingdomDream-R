@@ -1,0 +1,55 @@
+# Оригинальные записи KingdomDream
+
+- type: kdMagicWordSchool
+  id: KDMagicSchoolVitalis
+  name: kd-magic-school-vitalis-name
+  color: "#6fbf73"
+  words:
+  - vita
+  - sana
+  - corpus
+  - herba
+  - radix
+  - anima
+  - cura
+  - salus
+  - floris
+  - sanguis
+  - medela
+  - viridis
+
+- type: kdMagicWordSchool
+  id: KDMagicSchoolLumen
+  name: kd-magic-school-lumen-name
+  color: "#f2d16b"
+  words:
+  - lux
+  - lumen
+  - ignis
+  - solis
+  - orbis
+  - clarus
+  - radius
+  - fulgor
+  - aurum
+  - scint
+  - candor
+  - aether
+
+- type: kdMagicWordSchool
+  id: KDMagicSchoolAqua
+  name: kd-magic-school-aqua-name
+  color: "#5ea9d6"
+  words:
+  - aqua
+  - unda
+  - mare
+  - rivus
+  - stilla
+  - gelu
+  - vapor
+  - fontis
+  - caerul
+  - fluctus
+  - imber
+  - lacus

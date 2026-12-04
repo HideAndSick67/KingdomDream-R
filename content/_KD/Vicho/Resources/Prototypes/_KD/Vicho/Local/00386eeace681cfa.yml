@@ -1,0 +1,9 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyTailorHome
+  suffix: Tailor Home
+  components:
+  - type: CEKey
+    autoGenerateShape: TailorHome

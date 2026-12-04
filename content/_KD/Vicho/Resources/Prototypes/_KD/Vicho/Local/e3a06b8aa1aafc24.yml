@@ -1,0 +1,19 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - CEClothingCloakBase
+  id: CEClothingCloakBlacksmithApron
+  name: blacksmith apron
+  description: A heavy apron used by blacksmiths to protect against sparks and heat.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Misc/blacksmith_apron.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Misc/blacksmith_apron.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 2
+      Fire: 2
+  # KD edit end

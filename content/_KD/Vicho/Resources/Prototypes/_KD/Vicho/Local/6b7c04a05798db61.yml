@@ -1,0 +1,77 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: KDSpawnMagicFireTrap
+  id: KDSpawnMagicFireTrapPermanent
+  suffix: Permanent
+  components:
+  - type: PowerCellDraw
+    useCharge: 0
+    drawRate: 0
+
+- type: entity
+  id: KDSpawnMagicFireTrap
+  parent: KDBaseMagicTrap
+  name: fire trap
+  description: A rune of fire drawn on the ground using magic — it's best not to step on it.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: small_circle
+      color: "#fdda5d"
+      shader: unshaded
+    - state: rune_fire
+      color: "#eea911"
+      shader: unshaded
+  - type: Fixtures
+    fixtures:
+      trap:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+          - MobMask
+        layer:
+          - SlipLayer
+  - type: ExaminableBattery
+  - type: Battery
+    maxEnergy: 42
+    energy: 42
+    unsafeSupport: true
+  - type: PowerCellDraw
+    useCharge: 0.5
+    drawRate: 5
+#  - type: KDMagicUnsafeDamage
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 1
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+  - type: TriggerOnCollide
+    fixtureID: trap
+  - type: IgnitionSource
+    temperature: 400
+    ignited: true
+  - type: IgniteOnCollide
+    fireStacks: 3
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: FireBomb
+    totalIntensity: 8.0
+    intensitySlope: 3
+    maxIntensity: 2
+  - type: DeleteOnTrigger
+
+#- type: entity
+#  parent: KDBaseSpellScrollFire
+#  id: KDSpellScrollFireTrap
+#  name: fire trap spell scroll
+#  components:
+#  - type: KDSpellStorage
+#    spells:
+#    - KDActionSpellFireTrap

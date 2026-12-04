@@ -1,0 +1,103 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDChurchLady
+  setPreference: true
+  name: kd-job-name-church-lady
+  description: kd-job-desc-church-lady
+  playTimeTracker: KDJobChurchLady
+  startingGear: KDChurchLadyGear
+  icon: KDJobIconLadyGraal
+  whitelisted: true
+  serverWhitelisted: true
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 3
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 3
+        HarmfulMagic:
+          max: 10
+        PeacefulMagic:
+          max: 10
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+      - KDTeaching
+    - type: CESalaryCounter
+      salary: 200
+    # Церковь охотится на вампиров, поэтому её роли видят землю клана.
+    - type: KDVampireTerritorySight
+    # Lady of the Grail sees restless ghosts and their gestures/emotions, never hears them.
+    - type: KDGhostSeer
+    - type: KDSocialClass
+      socialClass: KDSocialClassHighClergy
+      secondarySocialClass: KDSocialClassHighAristocracy
+  - !type:CELearnSkillsSpecial
+    skills:
+    - AlchemyVision
+    - HealingFusion
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 21600
+  - !type:DepartmentTimeRequirement
+    department: KDChurch
+    time: 4h
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Female
+
+- type: startingGear
+  id: KDChurchLadyGear
+  equipment:
+    belt: KDKeyRingChurchLady
+    pocket1: KDWalletFilledChurchLady
+    pocket2: KDSurgicalThread
+    shirt: KDClothingShirtAdelDress
+  storage:
+    back:
+    - KDBookLibrary
+
+- type: entity
+  id: KDKeyRingChurchLady
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyChurch
+    - id: CEKeyChurchLady
+    - id: CEKeyChurchInc
+
+- type: entity
+  id: KDWalletFilledChurchLady
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #200cp total
+    - id: CECoinGold1
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

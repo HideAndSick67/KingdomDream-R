@@ -1,0 +1,73 @@
+# Оригинальные записи KingdomDream
+
+- type: lockType
+  id: Storage
+  complexity: 7
+  name: Хранилище
+
+- type: lockType
+  id: GuardArsenal
+  complexity: 7
+  name: Арсенал
+
+- type: lockType
+  id: NobleKnightHouse
+  complexity: 5
+  name: Рыцарь Феодал
+
+- type: lockType
+  id: CastleGate
+  complexity: 7
+  name: Ворота
+
+- type: lockType
+  id: Church
+  complexity: 3
+  name: Церковь
+
+- type: lockType
+  id: ChurchInc
+  complexity: 6
+  name: Церковь Инквизитор
+
+- type: lockType
+  id: ChurchLady
+  complexity: 6
+  name: Церковь Леди
+
+- type: lockType
+  id: Jester
+  complexity: 2
+  name: Шут
+
+- type: lockType
+  id: Smelter
+  complexity: 6
+  name: Кузнец
+
+- type: lockType
+  id: Aristocrat
+  complexity: 8
+  name: Аристократ
+
+# Servants
+
+- type: lockType
+  id: CourtMage
+  complexity: 7
+  name: Маг-Аристократ
+
+- type: lockType
+  id: Taverner
+  complexity: 3
+  name: Тавернщик
+
+- type: lockType
+  id: beholder
+  complexity: 5
+  name: Комната Смотрящего
+
+- type: lockType
+  id: NobleKnightRoom
+  complexity: 5
+  name: Рыцарь-Феодал

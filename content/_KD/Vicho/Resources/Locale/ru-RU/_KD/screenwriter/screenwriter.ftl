@@ -1,0 +1,61 @@
+kd-screenwriter-window-title = Сценарист сцены
+kd-screenwriter-window-no-writer = Сценарист для этой сцены не выбран.
+kd-screenwriter-window-writer = Сценарист: {$name}
+kd-screenwriter-window-assistants = Ассистенты: {$names}
+kd-screenwriter-window-mode = Режим выбора: {$mode}
+kd-screenwriter-window-ready-header = Готовы стать сценаристом
+kd-screenwriter-window-ready-empty = Никто не поднял руку.
+kd-screenwriter-window-lower-hand = Опустить руку
+
+kd-screenwriter-mode-disabled = Выключено
+kd-screenwriter-mode-vote = Голосование
+kd-screenwriter-mode-handraise = Поднятие руки
+kd-screenwriter-mode-hostpick = Выбор хоста
+
+kd-screenwriter-window-script-header = Сценарий
+kd-screenwriter-window-script-empty = Сценарий пока не написан.
+kd-screenwriter-window-picture-header = Картинка сцены
+kd-screenwriter-window-picture-empty = Картинка не загружена.
+
+kd-screenwriter-window-admin-header = Управление сценой
+kd-screenwriter-round-host-only = Во время раунда сценариста может сменить только хост.
+kd-screenwriter-window-start-vote = Начать голосование
+kd-screenwriter-window-raise-hand = Поднять руку
+kd-screenwriter-window-candidates = Кандидаты (adminwho):
+kd-screenwriter-window-candidates-round = Игроки (смена сценариста):
+kd-screenwriter-window-pick = Выбрать
+kd-screenwriter-window-change-writer = Сменить сценариста
+kd-screenwriter-window-add-assistant = + Ассистент
+kd-screenwriter-window-remove-assistant = − Ассистент
+kd-screenwriter-window-add-exception = + Исключение
+kd-screenwriter-window-remove-exception = − Исключение
+kd-screenwriter-window-edit-script = Редактор сценария
+kd-screenwriter-window-save-script = Сохранить сценарий
+kd-screenwriter-window-upload-image = Загрузить картинку с компьютера
+kd-screenwriter-window-image-invalid-hint = PNG, GIF или WebP, до {$max} КБ
+kd-screenwriter-window-clear = Сбросить сценариста
+kd-screenwriter-window-change-vote = Переголосовать сценариста
+kd-screenwriter-window-resign = Уйти с поста сценариста
+kd-screenwriter-round-change-hint = Во время раунда сценариста можно сменить голосованием, хост — вручную, а сценарист может уйти сам.
+
+kd-screenwriter-mode-host-only = Только хост может менять режим выбора сценариста.
+kd-screenwriter-vote-title = Выбор сценариста
+kd-screenwriter-announce-mode = Режим выбора сценариста: {$mode}
+kd-screenwriter-announce-vote = Сценарист по результатам голосования: {$name}
+kd-screenwriter-announce-tie = Голосование закончилось ничьей, сценарист не выбран.
+kd-screenwriter-announce-host-change = Хост сменил сценариста во время раунда: {$name}
+kd-screenwriter-announce-resign = Сценарист {$name} ушёл с поста.
+kd-screenwriter-no-candidates = Нет кандидатов из списка adminwho.
+kd-screenwriter-image-invalid = Не удалось загрузить картинку. Нужны PNG, GIF или WebP размером до {$max} КБ.
+kd-screenwriter-admin-title = Сценарист
+kd-screenwriter-assistant-admin-title = Ассистент сценариста
+
+kd-players-window-title = Игроки и роли
+kd-players-window-map = Карта: {$map}
+kd-players-window-roles-header = Роли на карте
+kd-players-window-no-roles = Для выбранной карты роли не настроены.
+kd-players-window-role = {$role}
+kd-players-window-nobody = Никто не выбрал
+kd-players-window-player = • {$player}
+kd-players-window-character = Персонаж: {$character}
+kd-players-unknown-map = Карта не выбрана

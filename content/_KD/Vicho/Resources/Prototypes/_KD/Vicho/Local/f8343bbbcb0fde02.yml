@@ -1,0 +1,79 @@
+# Оригинальные записи KingdomDream
+
+- type: meleeSwing
+  id: KDSwingThrustDown
+  duration: 0.32
+  limbAnimation: KDLimbArmThrust
+  trail: 0.15
+  trailLength: 0.05
+  offsetAnimation:
+  - time: 0
+    offset: -0.1, -0.3
+  - time: 0.06
+    offset: 0, -0.75
+    easing: CubicOut
+  - time: 0.14
+    offset: 0, -0.7
+  - time: 0.3
+    offset: -0.05, -0.45
+    easing: QuadInOut
+  scaleAnimation:
+  - time: 0
+    scale: 1.35, 1.35
+  - time: 0.06
+    scale: 1, 1
+    easing: CubicOut
+  colorAnimation:
+  - time: 0.18
+    color: "#ffffff"
+  - time: 0.3
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0
+  - time: 0.06
+    offset: 0, -0.16
+    easing: CubicOut
+  - time: 0.26
+    offset: 0, 0
+    easing: QuadInOut
+
+- type: meleeSwing
+  id: KDSwingBashJab
+  duration: 0.28
+  limbAnimation: KDLimbArmThrust
+  trail: 0.15
+  trailLength: 0.05
+  offsetAnimation:
+  - time: 0
+    offset: -0.15, -0.25
+  - time: 0.05
+    offset: -0.05, -0.95
+    easing: CubicOut
+  - time: 0.1
+    offset: -0.05, -0.85
+    easing: QuadOut
+  - time: 0.26
+    offset: -0.12, -0.45
+    easing: QuadInOut
+  rotationAnimation:
+  - time: 0
+    rotation: -15
+  - time: 0.05
+    rotation: 0
+  colorAnimation:
+  - time: 0.16
+    color: "#ffffff"
+  - time: 0.27
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0
+  - time: 0.05
+    offset: 0, -0.13
+    easing: QuadOut
+  - time: 0.22
+    offset: 0, 0
+    easing: QuadInOut

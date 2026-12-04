@@ -1,0 +1,54 @@
+# Оригинальные записи KingdomDream
+
+- type: skill
+  id: KDReading
+  skillUiPosition: 0, 0
+  tree: Education
+  name: kd-skill-reading-name
+  desc: kd-skill-reading-desc
+  learnCost: 1
+  icon:
+    sprite: Objects/Misc/books.rsi
+    state: book_icon
+  effects:
+  - !type:AddComponents
+    components:
+    - type: KDCanRead
+
+- type: skill
+  id: KDWriting
+  skillUiPosition: 2, 0
+  tree: Education
+  name: kd-skill-writing-name
+  desc: kd-skill-writing-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Objects/Bureaucracy/pens.rsi
+    state: feather
+  effects:
+  - !type:AddComponents
+    components:
+    - type: KDCanWrite
+  restrictions:
+  - !type:NeedPrerequisite
+    prerequisite: KDReading
+
+- type: skill
+  id: KDTeaching
+  skillUiPosition: 1, 2
+  tree: Education
+  name: kd-skill-teaching-name
+  desc: kd-skill-teaching-desc
+  learnCost: 1
+  icon:
+    sprite: Objects/Misc/books.rsi
+    state: book_icon
+  effects:
+  - !type:AddComponents
+    components:
+    - type: KDEducationTeacher
+  restrictions:
+  - !type:NeedPrerequisite
+    prerequisite: KDReading
+  - !type:NeedPrerequisite
+    prerequisite: KDWriting

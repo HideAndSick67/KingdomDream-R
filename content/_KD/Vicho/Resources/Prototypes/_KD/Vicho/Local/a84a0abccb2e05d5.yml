@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: RubberStampApproved
+  id: KDStampApproved
+  categories: [ ForkFiltered ]
+  name: approved rubber stamp
+  description: A rubber stamp for marking documents as approved.
+  components:
+  - type: Sprite
+    state: stamp
+  - type: Stamp
+    stampedName: kd-stamp-approved-stamped-name
+    stampedColor: "#00be00"
+    # CE paper uses its own approved stamp state instead of paper_stamp-ok.
+    stampState: "approved_on_paper"
+  - type: StaticPrice
+    price: 5

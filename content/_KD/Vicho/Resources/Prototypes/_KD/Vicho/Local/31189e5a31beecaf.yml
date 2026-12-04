@@ -1,0 +1,55 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDVialBloodGoblin
+  parent: KDBaseVialBlood
+  categories: [ ForkFiltered ]
+  name: Склянка с кровью гоблина
+  description: Зелёная кровь. Вкус на любителя.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CEBloodGoblin
+          Quantity: 50
+
+- type: entity
+  id: KDVialBloodHuman
+  parent: KDBaseVialBlood
+  categories: [ ForkFiltered ]
+  name: Склянка с человеческой кровью
+  description: Плотно закупоренная склянка свежей человеческой крови.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CEBlood
+          Quantity: 50
+
+- type: entity
+  id: KDVialBloodSilva
+  parent: KDBaseVialBlood
+  categories: [ ForkFiltered ]
+  name: Склянка с кровью сильвы
+  description: Живица бота, где кровь пропитана хлорофиллом.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CEBloodSilva
+          Quantity: 50
+
+# Spawn-only: the frenzy substance has no recipe, no loot table, no shop entry.
+
+- type: entity
+  id: KDBaseVialBlood
+  parent: CP14VialMedium
+  abstract: true
+  categories: [ ForkFiltered ]
+  suffix: KD
+  components:
+  - type: PhysicalComposition
+    materialComposition: {}

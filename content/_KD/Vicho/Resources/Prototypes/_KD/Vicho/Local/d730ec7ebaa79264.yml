@@ -1,0 +1,113 @@
+# Оригинальные записи KingdomDream
+
+- type: skill
+  id: TraderWit
+  skillUiPosition: 12, 0
+  tree: Craftsmanship
+  name: kd-skill-trader-wit-name
+  desc: kd-skill-trader-wit-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Objects/Materials/Currency/coin_pp.rsi
+    state: coin8
+  effects:
+  - !type:AddComponents
+    components:
+    - type: CEPriceScanner
+
+- type: skill
+  id: CraftsmanI
+  skillUiPosition: 12, 5
+  tree: Craftsmanship
+  name: kd-craftsman-one-name
+  desc: kd-craftsman-one-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Objects/Tools/screwdriver.rsi
+    state: icon
+  effects:
+  - !type:ChangeComponents
+    components:
+    - type: KDCraftingSpeedIncreasement
+      craftingSpeedModifiers:
+        CERecipeWorkbench: 2
+        KDRecipeSpinningWheel: 2
+    - type: KDCraftsmanshipSkill
+      skills:
+        Craftsman: 1
+
+- type: skill
+  id: AlchemyVision
+  skillUiPosition: 2, 0
+  tree: Craftsmanship
+  name: kd-skill-alchemy-vision-name
+  desc: kd-skill-alchemy-vision-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Clothing/Eyes/alchemy_glasses.rsi
+    state: icon
+  effects:
+  - !type:AddComponents
+    components:
+    - type: SolutionScanner
+
+- type: skill
+  id: CraftsmanII
+  skillUiPosition: 12, 7
+  tree: Craftsmanship
+  name: kd-craftsman-two-name
+  desc: kd-craftsman-two-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Objects/Tools/wrench.rsi
+    state: icon
+  effects:
+  - !type:ChangeComponents
+    components:
+    - type: KDLeaveUnusedMaterial
+      chances:
+        CERecipeWorkbench: 0.5
+        KDRecipeSpinningWheel: 0.5
+    - type: KDCraftsmanshipSkill
+      skills:
+        Craftsman: 2
+  restrictions:
+  - !type:NeedPrerequisite
+    prerequisite: CraftsmanI
+
+- type: skill
+  id: SmithI
+  skillUiPosition: 2, 5
+  tree: Craftsmanship
+  name: kd-smith-one-name
+  desc: kd-smith-one-desc
+  learnCost: 1
+  icon:
+    sprite: _CE/Objects/Tools/Weapons/Melee/Hammer/iron.rsi
+    state: icon
+  effects:
+  - !type:ChangeComponents
+    components:
+    - type: KDCraftingSpeedIncreasement
+      craftingSpeedModifiers:
+        KDRecipeAnvil: 2
+
+- type: skill
+  id: SmithII
+  skillUiPosition: 2, 7
+  tree: Craftsmanship
+  name: kd-smith-two-name
+  desc: kd-smith-two-desc
+  learnCost: 1
+  icon:
+    sprite: _KD/Structures/Furniture/Tables/anvil.rsi
+    state: icon
+  effects:
+  - !type:ChangeComponents
+    components:
+    - type: KDLeaveUnusedMaterial
+      chances:
+        KDRecipeAnvil: 0.5
+  restrictions:
+  - !type:NeedPrerequisite
+    prerequisite: SmithI

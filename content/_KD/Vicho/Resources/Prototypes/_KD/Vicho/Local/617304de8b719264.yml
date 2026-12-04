@@ -1,0 +1,98 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDAristocrat
+  setPreference: true
+  name: kd-job-name-aristocrat
+  description: kd-job-desc-aristocrat
+  playTimeTracker: KDJobAristocrat
+  startingGear: KDAristocratGear
+  icon: KDJobIconAristocrat
+  whitelisted: true
+  serverWhitelisted: true
+  canBeAntag: true
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 6
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 3
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - TraderWit
+      - CraftsmanI
+      - KDReading
+      - KDWriting
+      - KDTeaching
+    - type: CESalaryCounter
+      salary: 200
+    - type: KDSocialClass
+      socialClass: KDSocialClassMiddleAristocracy
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 36000
+  - !type:RoleTimeRequirement
+    role: KDJobGuardsman
+    time: 14400
+  - !type:RoleTimeRequirement
+    role: KDJobChurchPilgrim
+    time: 14400
+
+- type: startingGear
+  id: KDAristocratGear
+  equipment:
+    pocket1: KDKeyRingAristocrat
+    pocket2: KDWalletFilledAristocrat
+    shoes: CEClothingShoesAristocraticBlack
+    belt: KDPistol
+  storage:
+    back:
+    - KDRammer
+    - KDBulletItem
+    - KDBulletItem
+    - KDBulletItem
+    - KDBulletItem
+    - KDBulletItem
+    - KDBulletItem
+    - KDGunpowderBag
+    - KDGunpowderBag
+    - KDGunpowderBag
+    - KDGunpowderBag
+    - KDGunpowderBag
+    - KDGunpowderBag
+
+- type: entity
+  id: KDKeyRingAristocrat
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: KDKeyAristocrat
+
+- type: entity
+  id: KDWalletFilledAristocrat
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinGold5
+    - id: CECoinGold1
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinCopper10
+    - id: CECoinCopper10

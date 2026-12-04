@@ -1,0 +1,116 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEFloorTorchAlwaysPowered
+  name: floor torch
+  parent: BaseStructure
+  categories: [ ForkFiltered ]
+  suffix: Debug, Infinite
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _CE/Structures/Furniture/torch_floor.rsi
+    offset: 0, 0.3
+    layers:
+      - state: base
+      - state: fire
+        shader: unshaded
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        density: 1000
+        layer:
+        - LowImpassable
+        - MidImpassable
+  - type: PointLight
+    color: "#e67c34"
+    energy: 1
+    radius: 8
+  - type: AmbientSound
+    enabled: true
+    volume: -15
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: EntityHeater
+    Power: 250
+    Range: 0.5
+    HeatPerSecond: true
+  - type: KDHeatSource
+    range: 0.5
+    heatPower: 100
+    isActive: true
+    heldHeatMultiplier: 0.3
+  #- type: BloomOverlayVisuals
+  #  showCone: false
+
+- type: entity
+  id: CEWallmountTorchAlwaysPowered
+  name: wallmount torch
+  parent: CEBaseWallmount
+  suffix: Debug, Infinite
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Furniture/wallmount_torch.rsi
+    layers:
+      - state: base
+      - state: fire
+        shader: unshaded
+  - type: BloomOverlayVisuals
+  - type: PointLight
+    color: "#e67c34"
+    energy: 1
+    radius: 8
+  - type: AmbientSound
+    enabled: true
+    volume: -15
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: EntityHeater
+    Power: 200
+    Range: 0.5
+    HeatPerSecond: true
+  - type: KDHeatSource
+    range: 0.5
+    heatPower: 80
+    isActive: true
+    heldHeatMultiplier: 0.3
+
+- type: entity
+  id: CEBaseTorch
+  abstract: true
+  description: A good, reliable light source. Too bad it doesn't last.
+  categories: [ ForkFiltered ]
+  components:
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: CEWood
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 30
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+  - type: Flammable
+    fireSpread: false
+    canResistFire: false
+    alwaysCombustible: true
+    canExtinguish: true
+    firestacksOnIgnite: 10.0
+    firestackFade: -0
+    damage:
+      types:
+        Heat: 0
+  - type: Appearance

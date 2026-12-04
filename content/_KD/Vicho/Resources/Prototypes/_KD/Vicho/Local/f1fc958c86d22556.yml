@@ -1,0 +1,28 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingGlovesBase
+  id: KDClothingGlovesChainmailMittens
+  name: chainmail mittens
+  description: a chainmail mittens
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Gloves/chainmail_mittens.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Gloves/chainmail_mittens.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        LeftHand: 0.7
+        RightHand: 0.7
+      Puncture:
+        LeftHand: 0.2
+        RightHand: 0.2
+      Blunt:
+        LeftHand: 0.15
+        RightHand: 0.15
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2

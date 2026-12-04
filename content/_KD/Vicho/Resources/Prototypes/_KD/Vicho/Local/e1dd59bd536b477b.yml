@@ -1,0 +1,22 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: CEClothingHeadBase
+  categories: [ ForkFiltered ]
+  components:
+  - type: Clothing
+    equipDelay: 0.3
+    unequipDelay: 0.3
+    slots:
+    - HEAD
+    breakOnMove: false
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Small
+    storedRotation: -90
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.93

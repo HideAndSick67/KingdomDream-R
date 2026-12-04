@@ -1,0 +1,65 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponGlaive
+  parent: KDBaseWeaponGlaive
+  name: glaive
+  description: A glaive
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/glaive.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEIron: 10
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDBaseWeaponGlaive
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  - CEBaseWeaponThrowable
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: ThrowingAngle
+    angle: -90
+  - type: EmbeddableProjectile
+    offset: -0.15,-0.15
+    removalTime: 1.5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 30
+  - type: MeleeWeapon
+    attackRate: 0.5
+    range: 2.5
+    angle: 80
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Slash: 30
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    animationOffset: 2
+  - type: Wieldable
+  - type: MeleeRequiresWield
+  - type: Clothing
+    slots:
+    - neck
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: KDParryWeapon
+    parryCost: 10
+    parryWindow: 1
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 15

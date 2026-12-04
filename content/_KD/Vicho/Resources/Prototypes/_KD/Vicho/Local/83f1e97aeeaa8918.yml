@@ -1,0 +1,13 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDImpactEffectManaConsume
+  parent: CEBaseMagicImpact
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - state: particles_down
+      color: "#5096d4"
+      shader: unshaded

@@ -1,0 +1,211 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDClothingOuterClothingBoneArmor
+  parent: CEClothingOuterClothingBase
+  name: bone armor
+  description: Bone armour... not the best or most attractive defence.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/OuterClothing/Armor/bone_armor.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/OuterClothing/Armor/bone_armor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.85
+        Piercing: 0.90
+  - type: ClothingSpeedModifier
+    walkModifier: 0.98
+    sprintModifier: 0.98
+  - type: PhysicalComposition
+    materialComposition:
+      CEBone: 120
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDClothingOuterClothingChainmail
+  parent: CEClothingOuterClothingBase
+  name: chainmail
+  description: Ringed armour made of many small metal rings.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/OuterClothing/Armor/chainmail.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/OuterClothing/Armor/chainmail.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Torso: 0.75
+        Groin: 0.75
+        LeftArm: 0.25
+        RightArm: 0.25
+        LeftLeg: 0.75
+        RightLeg: 0.75
+      Puncture:
+        Torso: 0.15
+        Groin: 0.30
+        LeftArm: 0.15
+        RightArm: 0.15
+        LeftLeg: 0.30
+        RightLeg: 0.30
+      Blunt:
+        Torso: 0.20
+        Groin: 0.20
+        LeftArm: 0.05
+        RightArm: 0.05
+        LeftLeg: 0.20
+        RightLeg: 0.20
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: KDMagicManaCostModify
+    globalModifier: 1.1
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 50
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 5
+
+- type: entity
+  id: KDClothingOuterClothingCuirass
+  parent: CEClothingOuterClothingBase
+  name: cuirass
+  description: Light armour plate on the chest, little protection, little heaviness.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/OuterClothing/Armor/cuirass.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/OuterClothing/Armor/cuirass.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Torso: 0.80
+        Groin: 0.30
+      Puncture:
+        Torso: 0.50
+        Groin: 0.10
+      Blunt:
+        Torso: 0.30
+        Groin: 0.10
+  - type: StaminaResistance
+    damageCoefficient: 0.90
+  - type: KDMagicManaCostModify
+    globalModifier: 1.15
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 60
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 5
+
+- type: entity
+  id: KDClothingOuterClothingHeavyLamellar
+  parent: CEClothingOuterClothingBase
+  name: heavy lamellar
+  description: a heavy lamellar
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/OuterClothing/Armor/heavy_lamellar.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/OuterClothing/Armor/heavy_lamellar.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Torso: 0.90
+        Groin: 0.80
+        LeftArm: 0.85
+        RightArm: 0.85
+        LeftLeg: 0.85
+        RightLeg: 0.85
+      Puncture:
+        Torso: 0.60
+        Groin: 0.20
+        LeftArm: 0.50
+        RightArm: 0.50
+        LeftLeg: 0.50
+        RightLeg: 0.50
+      Blunt:
+        Torso: 0.35
+        Groin: 0.20
+        LeftArm: 0.25
+        RightArm: 0.25
+        LeftLeg: 0.25
+        RightLeg: 0.25
+  - type: StaminaResistance
+    damageCoefficient: 0.50
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 150
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 6
+      Beast: 3
+  - type: KDArmorReflect
+    zoneReflectChance:
+      Torso: 0.10
+      Groin: 0.10
+      LeftArm: 0.10
+      RightArm: 0.10
+      LeftLeg: 0.10
+      RightLeg: 0.10
+    meleeReflectRules:
+      Torso:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+      - damageType: Piercing
+        maxDamage: 40
+        chance: 0.10
+      Groin:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+      LeftArm:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+      RightArm:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+      LeftLeg:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+      RightLeg:
+      - damageType: Slash
+        maxDamage: 50
+        chance: 0.10
+  - type: KDArmorBleedPrevent
+    zoneThresholds:
+      Torso:
+        slash: 35.0
+        piercing: 35.0
+      Groin:
+        slash: 35.0
+      Neck:
+        slash: 35.0
+      LeftArm:
+        slash: 35.0
+      RightArm:
+        slash: 35.0
+      LeftLeg:
+        slash: 35.0
+      RightLeg:
+        slash: 35.0

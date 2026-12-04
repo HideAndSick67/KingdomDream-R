@@ -1,0 +1,6 @@
+# SS14 baseline + KingdomDream: Prototypes/SoundCollections/sadtrombone.yml
+
+- type: soundCollection
+  id: SadTrombone
+  files:
+    - /Audio/Effects/sadtrombone.ogg

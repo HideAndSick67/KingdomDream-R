@@ -1,0 +1,82 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: FloorHatch
+  parent: BaseStructure
+  name: floor hatch
+  categories: [ ForkFiltered ]
+  description: A small floor hatch.
+  suffix: KD
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/Floor/floorhatch.rsi
+    drawdepth: FloorTiles
+    layers:
+    - state: open
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        hard: false
+        mask:
+        - FullTileMask
+        layer:
+        - TableLayer
+  - type: Door
+    openDrawDepth: FloorTiles
+    closedDrawDepth: FloorTiles
+    bumpOpen: false
+    clickOpen: false
+    canCrush: false
+    performCollisionCheck: false
+    openSound:
+      path: /Audio/_KD/Structures/gates/cupboard_open.ogg
+    closeSound:
+      path: /Audio/_KD/Structures/gates/cupboard_close.ogg
+    denySound:
+      path: /Audio/Machines/airlock_deny.ogg
+    openingAnimationTime: 0.5
+    closingAnimationTime: 0.5
+    openSpriteState: closed
+    closedSpriteState: open
+  - type: Appearance
+  - type: Airtight
+    fixVacuum: true
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: KDFloorDoor
+    removeTileOnOpen: true
+    restoreTileOnClose: true
+    removeOnOpening: true
+    tileSize: 1,1
+    hideVisuallyOnly: true
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+  - type: StaticPrice
+    price: 250
+  - type: Transform
+    anchored: true
+  - type: SubFloorHide
+    blockInteractions: false
+    blockAmbience: false
+    visibleLayers:
+    - enum.DoorVisualLayers.Base

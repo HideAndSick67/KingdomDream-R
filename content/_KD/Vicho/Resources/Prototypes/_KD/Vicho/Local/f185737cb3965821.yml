@@ -1,0 +1,34 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieArachind
+  name: arachnid plushie
+  description: An adorable stuffed toy that resembles an arachnid. It feels silky..
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/Plushies/arachnid.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieArachnidSound
+      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieArachnidSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieArachnidSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieArachnidSound
+  - type: EmitSoundOnCollide
+    sound: *PlushieArachnidSound
+  - type: Edible
+    useSound: *PlushieArachnidSound
+  - type: MeleeWeapon
+    soundHit: *PlushieArachnidSound
+  - type: Clothing
+    quickEquip: false
+    sprite: Objects/Fun/Plushies/arachnid.rsi
+    slots:
+    - HEAD
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: ArachnidPlushie

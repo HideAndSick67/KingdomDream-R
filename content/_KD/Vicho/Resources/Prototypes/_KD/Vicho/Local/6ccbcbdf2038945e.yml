@@ -1,0 +1,17 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - ClothingSlotBase
+  - CEClothingOuterClothingBase
+  id: CEClothingOuterClothingBrownVest1
+  name: brown vest
+  description: A simple, decent leather vest. It's kind of stylish.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/OuterClothing/Roles/General/brown.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/OuterClothing/Roles/General/brown.rsi
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2

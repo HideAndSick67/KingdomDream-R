@@ -1,0 +1,21 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: CEClothingShoesBase
+  categories: [ ForkFiltered ]
+  components:
+  - type: Clothing
+    equipDelay: 1
+    unequipDelay: 1
+    slots:
+    - FEET
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Normal
+  - type: ProtectedFromStepTriggers
+  - type: TemperatureProtection
+    heatingCoefficient: 1.025
+    coolingCoefficient: 0.97

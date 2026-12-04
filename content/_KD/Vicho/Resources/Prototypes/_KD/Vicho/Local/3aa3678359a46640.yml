@@ -1,0 +1,56 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDMiner
+  setPreference: true
+  name: kd-job-name-miner
+  description: kd-job-desc-miner
+  playTimeTracker: KDJobMiner
+  startingGear: KDMinerGear
+  icon: CEJobIconMiner
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: true
+  lateJoinAllowed: true
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        HarmfulMagic:
+          max: 0
+        PeacefulMagic:
+          max: 0
+        Athletic:
+          max: 1.5
+        Craftsmanship:
+          max: 0
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+  requirements:
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDMinerGear
+  equipment:
+    pocket1: KDWalletFilledMiner
+  storage:
+    back: [CELantern]
+
+- type: entity
+  id: KDWalletFilledMiner
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #30cp total
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

@@ -1,0 +1,17 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDClothingCloakNobleKnight
+  parent: CEClothingCloakBase
+  name: noble knight's cloak
+  description: noble knight's cloak
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Cloak/noble_knight_cloak.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Cloak/noble_knight_cloak.rsi
+  - type: CETheftValue
+    difficulty: 1
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 5

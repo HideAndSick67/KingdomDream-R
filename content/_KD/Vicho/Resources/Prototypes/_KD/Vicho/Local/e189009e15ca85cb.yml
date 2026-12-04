@@ -1,0 +1,103 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14MobMonsterMole
+  parent: KDSimpleMobBase
+  name: predatory mole
+  description: Hunts in the dark and loves the taste of meat and blood in its mouth.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobSize
+    size: Small
+  - type: HTN
+    rootTask:
+      task: CP14MonsterCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        16
+      AggroVisionRadius: !type:Single
+        12
+  - type: NpcFactionMember
+    factions:
+    - CP14Monster
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Monster/mole.rsi
+      state: live
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 300
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ReplacementAccent
+    accent: xeno
+  - type: Appearance
+  - type: Body
+    prototype: Animal
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      40: 0.8
+  - type: Stamina
+    baseCritThreshold: 200
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 20
+        Piercing: 3
+        Structural: 3
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 4
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: live
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatMonster
+      amount: 3
+    - id: CEFoodMeatPig
+      amount: 1
+      prob: 0.3
+    - id: CEFoodMeatMonsterLeg
+      amount: 1
+      prob: 0.6
+    - id: CP14RuggedLeather1
+      amount: 1
+      prob: 0.2
+    - id: CP14Leather1
+      amount: 1
+      maxAmount: 4
+    - id: CP14ScrapLeather
+      amount: 1
+      maxAmount: 2
+      prob: 0.5
+    - id: CEBone1
+      amount: 2
+      maxAmount: 3
+  - type: Grammar
+    attributes:
+      gender: epicene
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 5
+  # KD edit end

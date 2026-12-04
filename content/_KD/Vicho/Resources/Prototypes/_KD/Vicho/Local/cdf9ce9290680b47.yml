@@ -1,0 +1,66 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDMuzzleBlast
+  parent: KDMuzzleFlashFire
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: MuzzleBlast
+    puffCount: 12
+    puffPrototype: KDMuzzleSmoke
+    speedMin: 0.6
+    speedMax: 1.4
+    scatter: 0.15
+    upwardBias: 0.15
+    riseDelay: 0.35
+    riseAcceleration: 1.8
+    shotDrift: 0.3
+    turbulence: 0.8
+    drag: 1.5
+    maxScale: 1.3
+    maxAlpha: 0.5
+    smokeColor: "#CCCCD6"
+    rippleLifetime: 0.55
+    rippleMaxScale: 6
+    rippleAlpha: 1
+    shakeMagnitude: 1.4
+    shakeRange: 8
+
+- type: entity
+  id: KDMuzzleFlashFire
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: _KD/Effects/fire.rsi
+    drawdepth: Effects
+    offset: 0.3, 0
+    layers:
+    - state: full
+      shader: unshaded
+  - type: PointLight
+    radius: 3.5
+    energy: 3
+    color: "#FFB347"
+  - type: TimedDespawn
+    lifetime: 0.4
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: KDMuzzleSmoke
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke_white
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Tag
+    tags:
+    - HideContextMenu

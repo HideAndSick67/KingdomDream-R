@@ -1,0 +1,470 @@
+# Оригинальные записи KingdomDream
+
+- type: soundCollection
+  id: KDVoiceMobCowScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MobCow/idle_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/idle_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/idle_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/idle_4.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/idle_5.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/pain_2.ogg
+
+- type: soundCollection
+  id: KDVoiceMobCowDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobCow/death_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/death_2.ogg
+
+- type: soundCollection
+  id: KDVoiceMobCowGrowl
+  files:
+    - /Audio/_KD/Voice/Emotes/MobCow/aggro_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/aggro_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobCow/aggro_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobRatScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MobRat/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/pain_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobRatDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobRat/death_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/death_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/rat_death.ogg
+
+- type: soundCollection
+  id: KDVoiceMobRatGrowl
+  files:
+    - /Audio/_KD/Voice/Emotes/MobRat/aggro_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/aggro_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/aggro_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobRatSqueak
+  files:
+    - /Audio/_KD/Voice/Emotes/MobRat/rat_life.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/rat_life2.ogg
+    - /Audio/_KD/Voice/Emotes/MobRat/rat_life3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanKDHmm
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/hmm.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/huh_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/huh_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/huh_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/hum_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/hum_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/hum_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanKDShh
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/shh.ogg
+
+- type: soundCollection
+  id: KDVoiceMobZombieScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MobZombie/firescream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/firescream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/firescream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/pain_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobZombieDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobZombie/death_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/death_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombie/death_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanKDHmm
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/hmm.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/huh_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/huh_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/huh_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/hum_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/hum_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/hum_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanKDShh
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/shh_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/shh.ogg
+
+- type: soundCollection
+  id: KDVoiceMobZombieFemaleScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/firescream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/firescream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/firescream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/pain_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobZombieFemaleDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/death_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/death_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobZombieFemale/death_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMobGoblinScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MobGoblin/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/pain_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/pain_4.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/pain_5.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/painscream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/painscream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/painscream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/painscream_4.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/painscream_5.ogg
+
+- type: soundCollection
+  id: KDVoiceMobGoblinLaugh
+  files:
+    - /Audio/_KD/Voice/Emotes/MobGoblin/laugh_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/laugh_2.ogg
+
+- type: soundCollection
+  id: KDVoiceMobGoblinDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobGoblin/death_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/death_2.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonClap
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/clap_1.ogg
+    - /Audio/_KD/Voice/Emotes/Common/clap_2.ogg
+    - /Audio/_KD/Voice/Emotes/Common/clap_3.ogg
+    - /Audio/_KD/Voice/Emotes/Common/clap_4.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonClapSingle
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/claponce.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonKDKiss
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/kiss_1.ogg
+    - /Audio/_KD/Voice/Emotes/Common/kiss_2.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonKDPsst
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/psst.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonKDHungry
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/hungry1.ogg
+    - /Audio/_KD/Voice/Emotes/Common/hungry2.ogg
+    - /Audio/_KD/Voice/Emotes/Common/hungry3.ogg
+    - /Audio/_KD/Voice/Emotes/Common/hungry4.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonKDSmoke
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/smokedrag.ogg
+
+- type: soundCollection
+  id: KDVoiceCommonKDHey
+  files:
+    - /Audio/_KD/Voice/Emotes/Common/attn.ogg
+
+- type: soundCollection
+  id: KDVoiceMobGoblinGrowl
+  files:
+    - /Audio/_KD/Voice/Emotes/MobGoblin/aggro_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/aggro_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/aggro_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/aggro_4.ogg
+
+- type: soundCollection
+  id: KDVoiceMobGoblinChirp
+  files:
+    - /Audio/_KD/Voice/Emotes/MobGoblin/idle_1.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/idle_2.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/idle_3.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/idle_4.ogg
+    - /Audio/_KD/Voice/Emotes/MobGoblin/idle_5.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanScream
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_10.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_11.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_12.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_13.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_4.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_5.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_6.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_7.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_8.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/agony_9.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/embed_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/embed_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/embed_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/firescream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/firescream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/firescream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/firescream_4.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/groin_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/groin_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/haltyell_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/haltyell_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/pain_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/paincrit_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/paincrit_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/painscream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/painscream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/painscream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/rage_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/rage_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/scream_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/scream_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/scream_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/wilhelm_scream.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanLaugh
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/chuckle.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_4.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_5.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/laugh_6.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanCrying
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cry_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cry_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cry_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cry_4.ogg
+    # The old whimper emote's sounds now play as part of crying.
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whimper_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whimper_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whimper_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanSigh
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/sigh.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanWhistle
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whistle_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whistle_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/whistle_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanCough
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/choke.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cough_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/cough_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/gag_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/gag_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/gag_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanGasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/breathgasp_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/breathgasp_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/breathgasp_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/fatigue.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/gasp.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanYawn
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/yawn_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/yawn_2.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanSnore
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/snore_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/snore_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/snore_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/snore_4.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/deathgurgle_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/deathgurgle_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/deathgurgle_3.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/drown_1.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/drown_2.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/drown_3.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanKDJump
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/jump.ogg
+    - /Audio/_KD/Voice/Emotes/MaleHuman/leap.ogg
+
+- type: soundCollection
+  id: KDVoiceMaleHumanKDHey
+  files:
+    - /Audio/_KD/Voice/Emotes/MaleHuman/hey.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanScream
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/agony_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/agony_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/agony_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/embed_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/embed_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/embed_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/embed_4.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/firescream_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/firescream_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/haltyell_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/haltyell_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/pain_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/pain_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/pain_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/paincrit_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/paincrit_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/paincrit_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_4.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_5.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_6.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_7.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/painscream_8.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/rage_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/rage_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/rage_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_4.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_5.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_6.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/scream_7.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanLaugh
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/chuckle_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/chuckle_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/chuckle_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/giggle_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/giggle_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/laugh_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/laugh_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/laugh_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanCrying
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_4.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_5.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_6.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cry_7.ogg
+    # The old whimper emote's sounds now play as part of crying.
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whimper_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whimper_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whimper_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanSigh
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/sigh_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/sigh_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/sigh_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanWhistle
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whistle_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whistle_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whistle_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whistle_4.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/whistle_5.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanCough
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/choke_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/choke_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/choke_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cough_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/cough_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gag_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gag_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gag_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanGasp
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/breathgasp.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/fatigue_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/fatigue_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/fatigue_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gasp_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gasp_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/gasp_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanYawn
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/yawn_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/yawn_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/yawn_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanSnore
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/snore_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/snore_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/snore_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanDefaultDeathgasp
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/deathgurgle_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/deathgurgle_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/deathgurgle_3.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/drown_1.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/drown_2.ogg
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/drown_3.ogg
+
+- type: soundCollection
+  id: KDVoiceFemaleHumanKDJump
+  files:
+    - /Audio/_KD/Voice/Emotes/FemaleHuman/jump.ogg

@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingMaskBase
+  id: CEClothingMaskSinner
+  name: sinner's mask
+  description: A mask intented to be worn by not the brightest individuals. Executioners put them on themselves and the victim before execution.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Masks/sinner.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Masks/sinner.rsi
+  - type: IdentityBlocker
+  - type: IngestionBlocker
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 2
+      Void: 4

@@ -1,0 +1,58 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDRecruit
+  setPreference: true
+  name: kd-job-name-recruit
+  description: kd-job-desc-recruit
+  playTimeTracker: KDJobRecruit
+  startingGear: KDRecruitGear
+  icon: KDJobIconRecruit
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: false
+  lateJoinAllowed: true
+  guides:
+  - KDRecruitRU
+  special:
+    - !type:AddComponentSpecial
+      components:
+      - type: CESkillStorage
+        skillPoints:
+          Athletic:
+            max: 0.5
+        availableSkillTrees:
+        - Athletic
+        - Craftsmanship
+        - Electromancy
+        - Healing
+        - Hydrosophistry
+        - Illusion
+        - Metamagic
+        - Pyrokinetic
+      - type: CESalaryCounter
+        salary: 30
+  requirements:
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDRecruitGear
+  equipment:
+    belt: KDKeyRingGuardsman
+    pocket1: KDWalletFilledRecruit
+  storage:
+    back:
+    - CEGuidebookImperialLaws
+
+- type: entity
+  id: KDWalletFilledRecruit
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper5

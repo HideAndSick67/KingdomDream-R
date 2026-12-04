@@ -1,0 +1,13 @@
+ce-book-ui-title = Книга
+ce-book-ui-prev = ‹
+ce-book-ui-next = ›
+ce-book-ui-page = Страница { $current } / { $total }
+ce-book-ui-spread = { $from }–{ $to } / { $total }
+ce-book-ui-empty-page = Пустая страница
+ce-book-ui-blank-page = Чистый лист
+ce-book-ui-insert-hint = Нажмите, чтобы вставить лист
+ce-book-ui-eject-hint = ПКМ — вынуть лист
+ce-book-ui-eject-tooltip = Вынуть этот лист из книги
+ce-book-ui-page-empty-tooltip = Страница { $page}: ЛКМ — вставить бумагу из руки
+ce-book-ui-page-filled-tooltip = Страница { $page}: ПКМ — вынуть бумагу
+ce-book-cant-insert = Это нельзя положить в книгу.

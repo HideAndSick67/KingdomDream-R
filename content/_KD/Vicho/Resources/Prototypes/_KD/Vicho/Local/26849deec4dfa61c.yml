@@ -1,0 +1,79 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDChurchPilgrim
+  setPreference: true
+  name: kd-job-name-church-pilgrim
+  description: kd-job-desc-church-pilgrim
+  playTimeTracker: KDJobChurchPilgrim
+  startingGear: KDChurchPilgrimGear
+  icon: KDJobIconPilgrim
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 1
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 2
+        PeacefulMagic:
+          max: 5
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+    - type: CESalaryCounter
+      salary: 50
+    # Церковь охотится на вампиров, поэтому её роли видят землю клана.
+    - type: KDVampireTerritorySight
+    - type: KDSocialClass
+      socialClass: KDSocialClassClergy
+  - !type:CELearnSkillsSpecial
+    skills:
+    - AlchemyVision
+    - HealingFusion
+
+- type: startingGear
+  id: KDChurchPilgrimGear
+  equipment:
+    belt: KDKeyRingChurchPilgrim
+    pocket1: KDWalletFilledChurchPilgrim
+    pocket2: KDSurgicalThread
+    shirt: CEClothingShirtMercenary
+    pants: CEClothingPantsMercenary
+  storage:
+    back:
+    - KDBookLibrary
+
+- type: entity
+  id: KDKeyRingChurchPilgrim
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyChurch
+
+- type: entity
+  id: KDWalletFilledChurchPilgrim
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinCopper10

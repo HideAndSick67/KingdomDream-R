@@ -1,0 +1,86 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDFishingRod
+  parent: FishingRod
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/kd_rod.rsi
+    state: icon
+    scale: 0.5,0.5
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/kd_rod.rsi
+    size: Normal
+  - type: FishingRod
+    floatPrototype: FishingLureMakeshift
+  - type: Construction
+    graph: FishingRod
+    node: start
+
+# Normal fishing lure
+
+- type: entity
+  id: FishingRod
+  parent: BaseItem
+  name: fishing rod
+  description: It's time to go fishing!
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fishing_rod.rsi
+    state: icon
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fishing_rod.rsi
+    size: Normal
+  - type: UseDelay # Just for visuals and to prevent autoclickers
+    delay: 0.08 # 12,5 CPS at max
+  - type: MeleeWeapon
+    wideAnimationRotation: 45
+    attackRate: 1.0
+    damage:
+      types:
+        Piercing: 4
+  - type: FishingRod
+  - type: ItemSlots
+    slots:
+      bait:
+        name: fishing-bait-slot-name
+        whitelist:
+          tags:
+          - KDFishingBait
+  - type: ContainerContainer
+    containers:
+     bait: !type:ContainerSlot { }
+
+# Variation of a normal rod
+
+- type: entity
+  id: FishingLureMakeshift
+  parent: FishingLure
+  name: fishing lure
+  description: fish come here
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _KD/Objects/Specific/Fishing/makeshift_lure.rsi
+    state: icon
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/makeshift_lure.rsi
+    size: Normal
+
+- type: entity
+  id: FishingLure
+  parent: BaseItem
+  name: fishing lure
+  description: fish come here
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _KD/Objects/Specific/Fishing/fishing_lure.rsi
+    state: icon
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fishing_lure.rsi
+    size: Normal
+  - type: FishingLure

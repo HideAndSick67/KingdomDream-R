@@ -1,0 +1,72 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseBonfire
+  id: KDBonfire
+  categories: [ ForkFiltered ]
+  name: bonfire
+  description: What can be better than a late evening under the sky with guitar and friends?
+  components:
+  - type: Sprite
+    layers:
+    - state: burning
+  - type: Construction
+    graph: KDBonfire
+    node: KDBonfire
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.1,0.45,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.0,0.3,0.35"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: false
+      trigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.1,0.45,0.45" # Область срабатывания (как у fix1)
+        layer:
+          - SlipLayer
+        mask:
+          - ItemMask
+        density: 1000
+        hard: false
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Climbable
+  - type: Clickable
+  - type: PlaceableSurface
+  - type: ItemPlacer
+    maxEntities: 0
+  - type: KDBonfireSolutionHeater
+    degreesPerSecond: 20
+  - type: KDHeatSource
+    range: 1
+    heatPower: 1350
+    isActive: true
+    heldHeatMultiplier: 0.1
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    blacklist:
+      tags:
+        - Catwalk
+  - type: TileEntityEffect
+    effects:
+    - !type:Ignite
+  - type: KDPeriodicIgnite

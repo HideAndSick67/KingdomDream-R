@@ -1,0 +1,192 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14MobDinoSmallHydra
+  parent: CP14MobDino
+  name: small hydra
+  description: The small two-headed lizard, despite its size, can be quite dangerous.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobSize
+    size: Medium
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        10
+      AggroVisionRadius: !type:Single
+        10
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Animals/hydra.rsi
+      state: live
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      35: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      25: 0.6
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 4
+        Piercing: 4
+        Structural: 2
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 5
+    acceleration: 16.0
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatHydra
+      amount: 2
+    - id: CP14Leather1
+      amount: 1
+      prob: 0.5
+    - id: CP14ScrapLeather
+      amount: 1
+      maxAmount: 3
+      prob: 0.75
+  - type: Bloodstream
+  - type: SoundWhileAlive
+
+- type: entity
+  id: CP14MobDinoYumkaraptor
+  parent: CP14MobDino
+  name: yumkaraptor
+  description: A large scaly lizard, an obvious predator that liked to snack on meat.
+  categories: [ ForkFiltered ]
+  components:
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        10
+      AggroVisionRadius: !type:Single
+        10
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Animals/dino.rsi
+      state: live
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 500
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      140: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      55: 0.6
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 8
+        Piercing: 2
+        Structural: 3
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 5
+    baseSprintSpeed: 6
+    acceleration: 16.0
+  - type: Climbing
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatDino
+      amount: 4
+    - id: CP14RuggedLeather1
+      amount: 1
+      maxAmount: 2
+      prob: 0.2
+    - id: CP14Leather1
+      amount: 2
+      maxAmount: 4
+    - id: CEBone1
+      amount: 2
+      maxAmount: 3
+  - type: Bloodstream
+  - type: SpamEmitSound
+    minInterval: 20
+    maxInterval: 40
+    sound:
+      collection: CP14Dinosaurs
+      params:
+        volume: -8
+        variation: 0.125
+  - type: SoundWhileAlive
+  - type: FloorOcclusion
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 5
+  # KD edit end
+
+- type: entity
+  id: CP14MobDino
+  parent: KDSimpleMobBase
+  name: dino
+  abstract: true
+  components:
+  - type: MobSize
+    size: Large
+  - type: NpcFactionMember
+    factions:
+    - CP14Monster
+  - type: Sprite
+    drawdepth: Mobs
+  - type: ReplacementAccent
+    accent: xeno
+  - type: Damageable
+    damageContainer: CEBiological
+    damageModifierSet: CP14Dinosaur
+  - type: Appearance
+  - type: Body
+    prototype: Animal
+  - type: CombatMode
+  - type: Stamina
+    baseCritThreshold: 200
+  - type: Grammar
+    attributes:
+      gender: epicene
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: live
+      Dead:
+        Base: dead
+  - type: Tag
+    tags:
+      - FootstepSound

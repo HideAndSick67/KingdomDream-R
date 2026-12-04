@@ -1,0 +1,22 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingEyesGogglesFoldableBase
+  id: CEClothingEyesAlchemyGlasses
+  name: alchemy glasses
+  description: Special magic infused glasses that allow you to clearly see the composition of any mixtures.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Eyes/alchemy_glasses.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Eyes/alchemy_glasses.rsi
+  - type: SolutionScanner
+  - type: StaticPrice
+    price: 30
+  - type: VisionCorrection
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Cycle: 2
+  # KD edit end

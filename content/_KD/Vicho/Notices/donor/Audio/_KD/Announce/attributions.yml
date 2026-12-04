@@ -1,0 +1,29 @@
+- files: ["bell.ogg", bell_toll.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'Created by qubodup on Freesound.org'
+  source: "https://github.com/mcschwa/Farweb/tree/master/sound"
+
+- files: ["welcome.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'i dont know'
+  source: "https://github.com/PvrG"
+
+- files: ["announce.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'i dont know'
+  source: "https://github.com/PvrG"
+
+- files: ["queenbell.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'i dont know'
+  source: "https://github.com/PvrG"
+
+- files: ["end_Kittergrad.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'i dont know'
+  source: "https://www.youtube.com/watch?v=ZvYrSCs96AE"
+
+- files: ["Secunda.ogg"]
+  license: "CC-BY-4.0"
+  copyright: 'Music by Kevin MacLeod (incompetech.com)'
+  source: "https://incompetech.com/music/royalty-free/music.html"

@@ -1,0 +1,117 @@
+# SS14 baseline + KingdomDream: Prototypes/Tiles/grass.yml
+
+- type: tile
+  id: FloorPlanetGrass
+  parent: BaseFloorPlanet
+  name: tiles-grass-planet-floor
+  sprite: /Textures/Tiles/Grass/grass.png
+  variants: 6
+  edgeSpritePriority: 5
+  edgeSprites:
+    SouthEast: /Textures/Tiles/Grass/single_edge_SE.png
+    NorthEast: /Textures/Tiles/Grass/single_edge_NE.png
+    NorthWest: /Textures/Tiles/Grass/single_edge_NW.png
+    SouthWest: /Textures/Tiles/Grass/single_edge_SW.png
+    South: /Textures/Tiles/Grass/double_edge_S.png
+    East: /Textures/Tiles/Grass/double_edge_E.png
+    North: /Textures/Tiles/Grass/double_edge_N.png
+    West: /Textures/Tiles/Grass/double_edge_W.png
+  baseTurf: FloorPlanetDirt
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+
+- type: tile
+  id: FloorGrass
+  name: tiles-planet-grass-floor
+  sprite: /Textures/Tiles/grass.png
+  baseTurf: FloorDirt
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemGrass
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorGrassJungle
+  name: tiles-jungle-grass-floor
+  sprite: /Textures/Tiles/grassjungle.png
+  baseTurf: FloorDirt
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemGrassJungle
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorGrassDark
+  name: tiles-dark-grass-floor
+  sprite: /Textures/Tiles/grassdark.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: FloorDirt
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorAstroGrass
+  name: tiles-astro-grass
+  sprite: /Textures/Tiles/Planet/Grass/grass.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/Tiles/Planet/Grass/single_edge.png
+    NorthEast: /Textures/Tiles/Planet/Grass/single_edge.png
+    NorthWest: /Textures/Tiles/Planet/Grass/single_edge.png
+    SouthWest: /Textures/Tiles/Planet/Grass/single_edge.png
+    South: /Textures/Tiles/Planet/Grass/double_edge.png
+    East: /Textures/Tiles/Planet/Grass/double_edge.png
+    North: /Textures/Tiles/Planet/Grass/double_edge.png
+    West: /Textures/Tiles/Planet/Grass/double_edge.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Cutting ]
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemAstroGrass
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorMowedAstroGrass
+  name: tiles-mowed-astro-grass
+  parent: FloorGrass
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Cutting ]
+  itemDrop: FloorTileItemMowedAstroGrass
+
+- type: tile
+  id: FloorJungleAstroGrass
+  name: tiles-jungle-astro-grass
+  parent: FloorGrassJungle
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Cutting ]
+  itemDrop: FloorTileItemJungleAstroGrass
+
+- type: tile
+  parent: [ BaseStationTile, FloorGrassDark ]
+  id: FloorDarkAstroGrass
+  name: tiles-dark-astro-grass
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemDarkAstroGrass

@@ -1,0 +1,77 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDCoalGenerator
+  parent: PortableGeneratorSwitchableBase
+  name: coal generator
+  description: A robust generator that burns coal to produce magical energy. Designed for prolonged operation in mining outposts.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Generator/capacitor.rsi
+    layers:
+      - state: base
+        map: [ "enum.GeneratorVisualLayers.Body" ]
+      - sprite: _CE/Structures/Industrial/Power/Generator/capacitor.rsi
+        state: base
+        shader: unshaded
+        visible: false
+        map: [ "enum.GeneratorVisualLayers.Unlit" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.GeneratorVisuals.Running:
+        enum.GeneratorVisualLayers.Body:
+          True: { state: base }
+          False: { state: base }
+        enum.GeneratorVisualLayers.Unlit:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Machine
+    board: KDCoalGeneratorMachineCore
+  - type: FuelGenerator
+    minTargetPower: 5000
+    maxTargetPower: 15000
+    targetPower: 15000
+    optimalPower: 15000
+    optimalBurnRate: 0.05
+    fuelEfficiencyConstant: 0.75
+  - type: SolidFuelGeneratorAdapter
+    fuelMaterial: CECoal
+    multiplier: 0.03
+  - type: MaterialStorage
+    storageLimit: 3000
+    materialWhiteList: [CECoal]
+  - type: GeneratorExhaustGas
+    gasType: CarbonDioxide
+    moleRatio: 1
+  - type: PowerMonitoringDevice
+    group: Generator
+    loadNodes:
+      - output_hv
+    sprite: _CE/Structures/Industrial/Power/Generator/capacitor.rsi
+    state: base
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEMachineCoreDrill:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

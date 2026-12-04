@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "fixed0"
+    },
+    {
+      "name": "fixed1",
+      "delays": [[0.06, 0.06, 0.06, 0.06, 0.06, 0.06]]
+    }
+  ]
+}

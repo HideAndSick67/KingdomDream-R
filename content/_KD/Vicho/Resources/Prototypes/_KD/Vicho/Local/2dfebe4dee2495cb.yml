@@ -1,0 +1,39 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: MarkerBase
+  id: CP14SpawnerDemiplaneLootT1
+  name: Demiplane T1 Loot
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _KD/Objects/Materials/Metals/copper_bar.rsi
+      state: bar_3
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      prob: 0.7
+      tableId: CP14TableDemiplaneLootT1
+
+- type: entityTable
+  id: CP14TableDemiplaneLootT1
+  table: !type:GroupSelector
+    children:
+    # Common
+    - !type:GroupSelector
+      weight: 75
+      children:
+      - !type:GroupSelector
+        children:
+        - id: KDCopperScrap10
+        - id: CEScrapIron1
+    # Rare
+    - !type:GroupSelector
+      weight: 25
+      children:
+      - id: CEBaseLockpick
+      - id: CEEnergyCrystalShard
+      # Rare standard village crates loot
+
+# TIER 2

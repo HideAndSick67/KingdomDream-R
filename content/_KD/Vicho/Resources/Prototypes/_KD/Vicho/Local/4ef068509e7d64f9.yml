@@ -1,0 +1,22 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDBrewerManual
+  name: brewer's manual
+  description: A dusty book that smells faintly of wine, containing numerous recipes for various alcoholic beverages.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: black
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#e28f08"
+      map: [ "decor" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: Paper
+    content: kd-book-text-brewermanual

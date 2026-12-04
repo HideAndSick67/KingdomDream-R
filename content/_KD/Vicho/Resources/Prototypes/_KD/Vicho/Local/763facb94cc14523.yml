@@ -1,0 +1,111 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponSwordIron
+  parent: KDBaseWeaponSword
+  name: iron sword
+  description: A finely crafted sword favored by imperial officers. Its blade gleams with authority and tradition.
+  components:
+  - type: MeleeSwingSet
+    set: KDMeleeThrustSlash
+  - type: MeleeWeapon
+    clickDamage:
+      types:
+        Piercing: 20
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Sword/iron.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 10
+      CEIron: 20
+
+- type: entity
+  id: KDWeaponTwoHandedSword
+  parent: KDBaseWeaponTwoHandedSword
+  name: iron two-handed sword
+  description: A large and heavy two-handed sword. Heavy means reliable.
+  components:
+  - type: MeleeSwingSet
+    set: KDMeleeThrustSlash
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Sword/iron_two_handed.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 10
+      CEIron: 30
+
+- type: entity
+  id: KDBaseWeaponSword
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 1.5
+    range: 1.2
+    angle: 60
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Slash: 25
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 5
+  - type: KDComboBonusMeleeDamage
+    bonusDamage:
+      types:
+        Piercing: 5
+  - type: Clothing
+    slots:
+    - neck
+    - belt
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: Tag
+    tags:
+    - Knife
+  - type: KDParryWeapon
+    parryCost: 5
+    parryWindow: 1
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+  - type: GrabBlockingWeapon
+
+- type: entity
+  id: KDBaseWeaponTwoHandedSword
+  parent: KDBaseWeaponSword
+  abstract: true
+  components:
+  - type: MeleeWeapon
+    attackRate: 0.6
+    range: 1.6
+    angle: 170 #Bigger in 2 times
+    damage:
+      types:
+        Slash: 70
+    clickDamage:
+      types:
+        Piercing: 50
+  - type: KDComboBonusMeleeDamage
+    bonusDamage:
+      types:
+        Piercing: 15
+  - type: MeleeRequiresWield
+  - type: Wieldable
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: KDParryWeapon
+    parryCost: 10
+    parryWindow: 2
+  - type: GrabBlockingWeapon

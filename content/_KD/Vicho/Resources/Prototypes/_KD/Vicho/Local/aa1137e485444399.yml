@@ -1,0 +1,29 @@
+# Оригинальные записи KingdomDream
+
+- type: tile
+  parent: CEMyceliumLight
+  id: CEMyceliumLightDark
+  name: ce-tiles-grimdark-cemyceliumlight
+  sprite: /Textures/_KD/Tiles/Grimdark/MyceliumLight/tile.png
+  edgeSprites:
+    South: /Textures/_KD/Tiles/Grimdark/MyceliumLight/double_edge_S.png
+    East: /Textures/_KD/Tiles/Grimdark/MyceliumLight/double_edge_E.png
+    North: /Textures/_KD/Tiles/Grimdark/MyceliumLight/double_edge_N.png
+    West: /Textures/_KD/Tiles/Grimdark/MyceliumLight/double_edge_W.png
+  editorHidden: false
+
+- type: tile
+  parent: CEStonebricksSquareCarved
+  id: CEStonebricksSquareCarvedDark
+  name: ce-tiles-grimdark-cestonebrickssquarecarved
+  sprite: /Textures/_KD/Tiles/Grimdark/Stonebricks/stonebricks_square_carved.png
+  edgeSprites:
+    SouthEast: /Textures/_KD/Tiles/Grimdark/Stonebricks/single_edge_SE.png
+    NorthEast: /Textures/_KD/Tiles/Grimdark/Stonebricks/single_edge_NE.png
+    NorthWest: /Textures/_KD/Tiles/Grimdark/Stonebricks/single_edge_NW.png
+    SouthWest: /Textures/_KD/Tiles/Grimdark/Stonebricks/single_edge_SW.png
+    South: /Textures/_KD/Tiles/Grimdark/Stonebricks/double_edge_S.png
+    East: /Textures/_KD/Tiles/Grimdark/Stonebricks/double_edge_E.png
+    North: /Textures/_KD/Tiles/Grimdark/Stonebricks/double_edge_N.png
+    West: /Textures/_KD/Tiles/Grimdark/Stonebricks/double_edge_W.png
+  editorHidden: false

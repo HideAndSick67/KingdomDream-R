@@ -1,0 +1,187 @@
+# Оригинальные записи KingdomDream
+
+- type: emoteSounds
+  id: KDVoiceCow
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: KDVoiceMobCowScream
+    DefaultDeathgasp:
+      collection: KDVoiceMobCowDefaultDeathgasp
+    Growl:
+      collection: KDVoiceMobCowGrowl
+
+- type: emoteSounds
+  id: KDVoiceRat
+  parent: Mouse
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: KDVoiceMobRatScream
+    DefaultDeathgasp:
+      collection: KDVoiceMobRatDefaultDeathgasp
+    Growl:
+      collection: KDVoiceMobRatGrowl
+    Squeak:
+      collection: KDVoiceMobRatSqueak
+
+- type: emoteSounds
+  id: KDVoiceZombie
+  parent: Zombie
+  params:
+    variation: 0.125
+  sounds:
+    KDHmm:
+      collection: KDVoiceMaleHumanKDHmm
+    KDShh:
+      collection: KDVoiceMaleHumanKDShh
+    Scream:
+      collection: KDVoiceMobZombieScream
+    DefaultDeathgasp:
+      collection: KDVoiceMobZombieDefaultDeathgasp
+
+- type: emoteSounds
+  id: KDVoiceZombieFemale
+  parent: Zombie
+  params:
+    variation: 0.125
+  sounds:
+    KDHmm:
+      collection: KDVoiceFemaleHumanKDHmm
+    KDShh:
+      collection: KDVoiceFemaleHumanKDShh
+    Scream:
+      collection: KDVoiceMobZombieFemaleScream
+    DefaultDeathgasp:
+      collection: KDVoiceMobZombieFemaleDefaultDeathgasp
+
+- type: emoteSounds
+  id: KDVoiceGoblin
+  parent: CEUnisexGoblin
+  params:
+    variation: 0.125
+  sounds:
+    KDHmm:
+      collection: KDVoiceMaleHumanKDHmm
+    KDShh:
+      collection: KDVoiceMaleHumanKDShh
+    Scream:
+      collection: KDVoiceMobGoblinScream
+    Laugh:
+      collection: KDVoiceMobGoblinLaugh
+    DefaultDeathgasp:
+      collection: KDVoiceMobGoblinDefaultDeathgasp
+    Clap:
+      collection: KDVoiceCommonClap
+    ClapSingle:
+      collection: KDVoiceCommonClapSingle
+    KDKiss:
+      collection: KDVoiceCommonKDKiss
+    KDPsst:
+      collection: KDVoiceCommonKDPsst
+    KDHungry:
+      collection: KDVoiceCommonKDHungry
+    KDSmoke:
+      collection: KDVoiceCommonKDSmoke
+    KDHey:
+      collection: KDVoiceCommonKDHey
+    Growl:
+      collection: KDVoiceMobGoblinGrowl
+    Chirp:
+      collection: KDVoiceMobGoblinChirp
+
+- type: emoteSounds
+  id: KDVoiceMaleHuman
+  parent: MaleHuman
+  params:
+    variation: 0.125
+  sounds:
+    KDHmm:
+      collection: KDVoiceMaleHumanKDHmm
+    KDShh:
+      collection: KDVoiceMaleHumanKDShh
+    Scream:
+      collection: KDVoiceMaleHumanScream
+    Laugh:
+      collection: KDVoiceMaleHumanLaugh
+    Crying:
+      collection: KDVoiceMaleHumanCrying
+    Sigh:
+      collection: KDVoiceMaleHumanSigh
+    Whistle:
+      collection: KDVoiceMaleHumanWhistle
+    Cough:
+      collection: KDVoiceMaleHumanCough
+    Gasp:
+      collection: KDVoiceMaleHumanGasp
+    Yawn:
+      collection: KDVoiceMaleHumanYawn
+    Snore:
+      collection: KDVoiceMaleHumanSnore
+    DefaultDeathgasp:
+      collection: KDVoiceMaleHumanDefaultDeathgasp
+    KDJump:
+      collection: KDVoiceMaleHumanKDJump
+    Clap:
+      collection: KDVoiceCommonClap
+    ClapSingle:
+      collection: KDVoiceCommonClapSingle
+    KDKiss:
+      collection: KDVoiceCommonKDKiss
+    KDPsst:
+      collection: KDVoiceCommonKDPsst
+    KDHungry:
+      collection: KDVoiceCommonKDHungry
+    KDSmoke:
+      collection: KDVoiceCommonKDSmoke
+    KDHey:
+      collection: KDVoiceMaleHumanKDHey
+
+- type: emoteSounds
+  id: KDVoiceFemaleHuman
+  parent: FemaleHuman
+  params:
+    variation: 0.125
+  sounds:
+    KDHmm:
+      collection: KDVoiceFemaleHumanKDHmm
+    KDShh:
+      collection: KDVoiceFemaleHumanKDShh
+    Scream:
+      collection: KDVoiceFemaleHumanScream
+    Laugh:
+      collection: KDVoiceFemaleHumanLaugh
+    Crying:
+      collection: KDVoiceFemaleHumanCrying
+    Sigh:
+      collection: KDVoiceFemaleHumanSigh
+    Whistle:
+      collection: KDVoiceFemaleHumanWhistle
+    Cough:
+      collection: KDVoiceFemaleHumanCough
+    Gasp:
+      collection: KDVoiceFemaleHumanGasp
+    Yawn:
+      collection: KDVoiceFemaleHumanYawn
+    Snore:
+      collection: KDVoiceFemaleHumanSnore
+    DefaultDeathgasp:
+      collection: KDVoiceFemaleHumanDefaultDeathgasp
+    KDJump:
+      collection: KDVoiceFemaleHumanKDJump
+    Clap:
+      collection: KDVoiceCommonClap
+    ClapSingle:
+      collection: KDVoiceCommonClapSingle
+    KDKiss:
+      collection: KDVoiceCommonKDKiss
+    KDPsst:
+      collection: KDVoiceCommonKDPsst
+    KDHungry:
+      collection: KDVoiceCommonKDHungry
+    KDSmoke:
+      collection: KDVoiceCommonKDSmoke
+    KDHey:
+      collection: KDVoiceCommonKDHey

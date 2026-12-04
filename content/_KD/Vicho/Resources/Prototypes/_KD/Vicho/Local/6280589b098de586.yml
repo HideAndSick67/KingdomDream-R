@@ -1,0 +1,28 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: CEClothingCloakBase
+  categories: [ ForkFiltered ]
+  components:
+  - type: Clothing
+    equipDelay: 1
+    unequipDelay: 1
+    slots:
+    - cloak
+  - type: Sprite
+    state: icon
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: CECloth1
+      amount: 3
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.6
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 10
+  # KD edit end

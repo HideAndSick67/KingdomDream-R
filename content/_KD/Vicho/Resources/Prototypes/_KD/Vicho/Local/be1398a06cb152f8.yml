@@ -1,0 +1,29 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: BaseTorso
+  name: "torso"
+  parent: BasePart
+  abstract: true
+  components:
+  - type: BodyPart
+    partType: Torso
+
+- type: entity
+  id: BasePart
+  parent: BaseItem
+  name: "body part"
+  abstract: true
+  components:
+  - type: Damageable
+    damageContainer: Biological
+  - type: BodyPart
+  - type: ContainerContainer
+    containers:
+      bodypart: !type:Container
+        ents: []
+  - type: StaticPrice
+    price: 100
+  - type: Tag
+    tags:
+      - Trash

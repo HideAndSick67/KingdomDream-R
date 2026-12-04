@@ -1,0 +1,38 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDFoodMeatFish
+  parent: CEFoodMeatBase
+  name: raw fish
+  description: Fish meat
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/meat.rsi
+    state: fish_meat1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 24
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 6
+        - ReagentId: Fat
+          Quantity: 8
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+  - type: CETemperatureTransformation
+    entries:
+    - temperatureRange: 400, 500
+      transformTo: CEFoodMeatFlemLegCooked
+  - type: CEFoodTag
+    tags:
+    - CEMeat
+  - type: CP14MagicEssenceContainer
+    essences:
+      Beast: 2
+      Chaos: 2
+      Water: 1

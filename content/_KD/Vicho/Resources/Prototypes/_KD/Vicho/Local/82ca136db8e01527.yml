@@ -1,0 +1,39 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDActionSpellFusion
+  parent: CEActionSpellBase
+  name: Сращение
+  description: Магическая сила, заставляющая мышечные волокна расти и тянуться друг к другу.
+  components:
+  - type: CEActionDoAfterSlowdown
+    speedMultiplier: 0.5
+  - type: CEActionManaCost
+    manaCost: 30
+  - type: CEActionSpeaking
+    startSpeech: "Crescant et iungantur..."
+    endSpeech: "caro et sanguis"
+  - type: CEActionTargetMobStatusRequired
+    allowedStates:
+    - Alive
+    - Critical
+    - Dead
+  - type: Action
+    useDelay: 15
+    icon:
+      sprite: _KD/Objects/Tools/surgical_thread.rsi
+      state: icon
+  - type: TargetAction
+    range: 2
+    interactOnMiss: false
+  - type: DoAfterArgs
+    delay: 5
+    breakOnDamage: true
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+      - KDWounds
+    event: !type:CEEntityTargetModularEffectEvent
+      effects:
+      - !type:KDCESpellFuseLimb

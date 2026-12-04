@@ -1,0 +1,29 @@
+# Оригинальные записи KingdomDream
+
+- type: kdSocialClass
+  id: KDSocialClassMiddleAristocracy
+  name: kd-social-class-middle-aristocracy
+  color: "#C9A7FF"
+  priority: 4
+  noble: true
+
+- type: kdSocialClass
+  id: KDSocialClassHighAristocracy
+  name: kd-social-class-high-aristocracy
+  color: "#7A3FB5"
+  priority: 2
+  noble: true
+
+- type: kdSocialClass
+  id: KDSocialClassHighClergy
+  name: kd-social-class-high-clergy
+  color: "#FF7A00"
+  priority: 3
+  protected: true
+
+- type: kdSocialClass
+  id: KDSocialClassClergy
+  name: kd-social-class-clergy
+  color: "#F5D76E"
+  priority: 5
+  protected: true

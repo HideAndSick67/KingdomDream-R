@@ -1,0 +1,9 @@
+kd-afterlife-reposed = You are at rest. The unrest fades.
+kd-afterlife-flower-limit = The flowers have no more power over you.
+kd-afterlife-flower-collected = The ghost flower burns away, leaving one message.
+kd-afterlife-flower-message = [Ghost { $ghost }] { $message }
+kd-afterlife-ghost-emote = [Ghost { $ghost }] { $emote }
+kd-afterlife-restless-no-warp = A restless ghost cannot teleport or follow anyone.
+kd-afterlife-ghost-gui-surrender = Surrender
+kd-afterlife-no-soul = This doll seems to have no soul.
+kd-afterlife-body-revived = Your body has been revived. You can return to it now.

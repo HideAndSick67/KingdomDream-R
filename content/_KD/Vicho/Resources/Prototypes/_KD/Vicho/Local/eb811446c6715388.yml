@@ -1,0 +1,82 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDSergeant
+  setPreference: true
+  name: kd-job-name-sergeant
+  description: kd-job-desc-sergeant
+  playTimeTracker: KDJobSergeant
+  startingGear: KDSergeantGear
+  icon: KDJobIconSergeant
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: false
+  lateJoinAllowed: true
+  weight: 2
+  guides:
+  - KDSergeantRU
+  special:
+    - !type:AddComponentSpecial
+      components:
+      - type: CESkillStorage
+        skillPoints:
+          Education:
+            max: 2
+          Athletic:
+            max: 3
+        availableSkillTrees:
+        - Athletic
+        - Craftsmanship
+        - Education
+        - Electromancy
+        - Healing
+        - Hydrosophistry
+        - Illusion
+        - Metamagic
+        - Pyrokinetic
+        freeLearnedSkills:
+        - KDReading
+        - KDWriting
+      - type: CESalaryCounter
+        salary: 30
+  requirements:
+  - !type:RoleTimeRequirement
+    role: KDJobGuardsman
+    time: 14400
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDSergeantGear
+  equipment:
+    belt: KDWeaponLightBattleAxe
+    pocket2: KDKeyRingSergeant
+    pocket1: KDWalletFilledSergeant
+    gloves: KDClothingGlovesChainmailMittens
+    shirt: KDClothingShirtGambeson
+  storage:
+    back:
+    - CEGuidebookImperialLaws
+
+- type: entity
+  id: KDKeyRingSergeant
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyCastleGate
+    - id: CEKeyGuardHall
+    - id: CEKeyGuardStaff
+
+- type: entity
+  id: KDWalletFilledSergeant
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinCopper10

@@ -1,0 +1,33 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtDressBlueOpen
+  name: open blue dress
+  description: A stylish blue dress with an open design for a more relaxed look.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Dress/blue_open.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Dress/blue_open.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+  # KD edit end
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtDressRed
+  name: red dress
+  description: A stunning red dress that makes a bold fashion statement.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Dress/red.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Dress/red.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end

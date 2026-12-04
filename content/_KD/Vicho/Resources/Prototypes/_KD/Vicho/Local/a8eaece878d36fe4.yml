@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: lockType
+  id: TavernHeadRoom
+  complexity: 5
+  name: ce-lock-shape-tavern-head-room
+
+# Tavern Dorm
+
+- type: lockType
+  id: TavernStaff
+  complexity: 3
+  name: ce-lock-shape-tavern-staff
+
+- type: lockType
+  id: TavernHall
+  complexity: 3
+  name: ce-lock-shape-tavern-hall

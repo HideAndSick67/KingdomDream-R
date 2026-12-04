@@ -2,6 +2,7 @@
 //! Нет пока: подключение остальных механик КД.
 pub(crate) mod levels;
 mod levels_plan;
+pub(crate) mod vicho_resources;
 mod floor_hatch;
 mod ground_despawn;
 pub(crate) mod player_placed_tiles;

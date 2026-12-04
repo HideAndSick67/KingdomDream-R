@@ -1,0 +1,120 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorGuardArsenal
+  suffix: Арсенал
+  components:
+  - type: CELock
+    autoGenerateShape: GuardArsenal
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorNobleKnightHouse
+  suffix: Дом Рыцаря-Феодала
+  components:
+  - type: CELock
+    autoGenerateShape: NobleKnightHouse
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEWoodenDoorChurch
+  suffix: Церковь
+  components:
+  - type: CELock
+    autoGenerateShape: Church
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEWoodenDoorChurchInc
+  suffix: Церковь Инквизитор
+  components:
+  - type: CELock
+    autoGenerateShape: ChurchInc
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEWoodenDoorChurchLady
+  suffix: Церковь Леди
+  components:
+  - type: CELock
+    autoGenerateShape: ChurchLady
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent:
+  - CEIronDoorCastleGate
+  - CEIronDoorMirrored
+  id: CEWoodenDoorHomeGoodsShopMirroredGate
+  suffix: Ворота Замка
+
+- type: entity
+  parent: CEWoodenDoor
+  id: CEWoodenDoorJester
+  suffix: Шут
+  components:
+  - type: CELock
+    autoGenerateShape: Jester
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEWoodenDoorSmelter
+  suffix: Плавильщик
+  components:
+  - type: CELock
+    autoGenerateShape: Smelter
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: KDIronDoorAristocrat
+  suffix: Аристократ
+  components:
+  - type: CELock
+    autoGenerateShape: Aristocrat
+  - type: Lock
+    locked: true
+
+# Servants
+
+- type: entity
+  parent: CEIronDoor
+  id: KDIronDoorCourtMage
+  suffix: Придворный маг
+  components:
+  - type: CELock
+    autoGenerateShape: CourtMage
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEWoodenDoor
+  id: KDIronDoorTaverner
+  suffix: Тавернщик
+  components:
+  - type: CELock
+    autoGenerateShape: Taverner
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorCastleGate
+  suffix: Ворота
+  components:
+  - type: CELock
+    autoGenerateShape: CastleGate
+  - type: Lock
+    locked: true

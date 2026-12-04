@@ -1,0 +1,42 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponMageWound
+  parent: KDBaseWeaponMageWound
+  name: mage wound
+  description: a mage wound
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/mage_wound.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 30
+
+- type: entity
+  id: KDBaseWeaponMageWound
+  parent:
+   - BaseItem
+   - KDBaseWeaponSelfDamage
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 0.6
+    range: 1.4
+    angle: 170
+    damage:
+      types:
+        Blunt: 20
+  - type: Wieldable
+  - type: MeleeRequiresWield
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: KDEnchantment
+    enchantments:
+    - trigger: InHand
+      effect:
+        !type:KDEnchantManaRegenEffect
+        value: 1
+        isPercentage: false

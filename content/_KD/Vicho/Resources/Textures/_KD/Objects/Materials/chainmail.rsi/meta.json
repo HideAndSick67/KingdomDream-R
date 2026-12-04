@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "size": {
+    "x": 48,
+    "y": 48
+  },
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Created by faputa",
+  "states": [
+    {
+      "name": "chainmail"
+    },
+    {
+      "name": "chainmailLEFT"
+    },
+    {
+      "name": "chainmailRIGHT"
+    }
+  ]
+}

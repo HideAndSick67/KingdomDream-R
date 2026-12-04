@@ -1,0 +1,17 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: CEClothingHeadStrawHat
+  name: straw hat
+  description: A simple but practical straw hat perfect for working outdoors or casual wear.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Misc/straw_hat.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Misc/straw_hat.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+  # KD edit end

@@ -1,0 +1,93 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDChurchPreacher
+  setPreference: true
+  name: kd-job-name-church-preacher
+  description: kd-job-desc-church-preacher
+  playTimeTracker: KDJobChurchPreacher
+  startingGear: KDChurchPreacherGear
+  icon: KDJobIconPreacher
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 2
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 2
+        HarmfulMagic:
+          max: 2
+        PeacefulMagic:
+          max: 6
+        Athletic:
+          max: 3
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+      - KDTeaching
+    - type: CESalaryCounter
+      salary: 100
+    # Церковь охотится на вампиров, поэтому её роли видят землю клана.
+    - type: KDVampireTerritorySight
+    - type: KDSocialClass
+      socialClass: KDSocialClassClergy
+  - !type:CELearnSkillsSpecial
+    skills:
+    - AlchemyVision
+    - HealingFusion
+  requirements:
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDChurchPreacherGear
+  equipment:
+    belt: KDKeyRingChurchPreacher
+    pocket1: KDWalletFilledChurchPreacher
+    pocket2: KDSurgicalThread
+    cloak: CEClothingCloakCapeFur2
+    neck: KDWeaponSwordIron
+    outerClothing: KDClothingOuterClothingChainmail
+  storage:
+    back:
+    - KDBookLibrary
+    - CEPlastiseal
+    - CEMagicDefib
+    - KDLifeCompass
+
+- type: entity
+  id: KDKeyRingChurchPreacher
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyChurch
+
+- type: entity
+  id: KDWalletFilledChurchPreacher
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver5
+    - id: CECoinCopper10

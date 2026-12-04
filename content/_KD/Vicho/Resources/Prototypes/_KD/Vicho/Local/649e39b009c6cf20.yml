@@ -1,0 +1,7 @@
+# Оригинальные записи KingdomDream
+
+- type: magicType
+  id: Magic
+  name: cp14-essence-magic
+  color: "#5497d6"
+  essenceProto: CP14EssenceMagic

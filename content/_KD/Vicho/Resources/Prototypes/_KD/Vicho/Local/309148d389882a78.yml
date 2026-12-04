@@ -1,0 +1,31 @@
+# Оригинальные записи KingdomDream
+
+- type: utilityQuery
+  id: NearbyFearedTargets
+  query:
+  - !type:NearbyFearedQuery
+  considerations:
+  - !type:TargetIsAliveCon
+    curve: !type:BoolCurve
+  # Only something that has actually come close is worth panicking over. The score is zero from
+  # this range out, so a crew member crossing the far side of the room is ignored, while one that
+  # walks up to you is not. A timid animal should bolt at a thing coming for it, not at the whole
+  # population of the station. The range is per-NPC: see the FearRange blackboard key, which lets
+  # a rabbit bolt from across the room while a sheep only panics at arm's length.
+  - !type:TargetDistanceCon
+    maxDistanceKey: FearRange
+    curve: !type:PresetCurve
+      preset: TargetDistance
+  # Only something bigger than us, and only from close by, counts as a threat on sight. A crew
+  # member (Medium) is not bigger than a sheep (Medium), so it can walk past without setting it off;
+  # a bear is, so it clears out. Getting hit is handled separately and needs neither condition.
+  - !type:TargetSizeCon
+    maxScore: 3
+    curve: !type:QuadraticCurve
+      slope: 1
+      exponent: 2
+  - !type:TargetAccessibleCon
+    curve: !type:BoolCurve
+
+
+# Presets

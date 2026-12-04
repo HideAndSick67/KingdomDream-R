@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingMaskIdentityBlockerBase
+  id: CEClothingMaskBoneHornedMask
+  name: horned bone mask
+  description: A bone mask of some kind of animal.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Masks/horned_bone_mask.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Masks/horned_bone_mask.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 2
+      Beast: 2
+  # KD edit end

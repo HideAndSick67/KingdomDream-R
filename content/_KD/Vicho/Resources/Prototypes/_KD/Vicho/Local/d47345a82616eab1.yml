@@ -1,0 +1,106 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEMachineCoreHeater
+  parent: CEBaseMachineCore
+  name: heater machine core
+  components:
+  - type: Sprite
+    state: melting_furnace
+  - type: MachineBoard
+    prototype: CEHeater
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Fire: 3
+  # KD edit end
+
+- type: entity
+  id: CEMachineCoreTradingPlatformAlcohol
+  parent: CEMachineCoreTradingBase
+  name: trading platform machine core (Alcohol)
+  components:
+  - type: MachineBoard
+    prototype: CETradingPlatformAlcohol
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Motion: 3
+      Order: 3
+      Poison: 3
+  # KD edit end
+
+- type: entity
+  id: CEMachineCoreTradingPlatformDwarfMiners
+  parent: CEMachineCoreTradingBase
+  name: trading platform machine core (Dwarf Miners)
+  components:
+  - type: MachineBoard
+    prototype: CETradingPlatformDwarfMiners
+
+- type: entity
+  id: CEMachineCoreTradingPlatformHomeDecor
+  parent: CEMachineCoreTradingBase
+  name: trading platform machine core (Home Decor)
+  components:
+  - type: MachineBoard
+    prototype: CETradingPlatformHomeDecor
+
+- type: entity
+  id: CEMachineCoreTradingPlatformHorticulture
+  parent: CEMachineCoreTradingBase
+  name: trading platform machine core (Horticulture)
+  components:
+  - type: MachineBoard
+    prototype: CETradingPlatformHorticulture
+
+- type: entity
+  id: CEMachineCoreTradingPlatformTailors
+  parent: CEMachineCoreTradingBase
+  name: trading platform machine core (Tailors)
+  components:
+  - type: MachineBoard
+    prototype: CETradingPlatformTailors
+
+- type: entity
+  id: CEBaseMachineCore
+  parent: BaseItem
+  name: machine core
+  description: A modular control core containing the circuitry and logic needed to assemble and operate advanced machines.
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: MachineBoard
+    stackRequirements:
+      CEBrassSheet: 1
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _CE/Structures/Industrial/machine_cores.rsi
+    state: generic
+  - type: Item
+    size: Normal
+  - type: Circuitboard
+
+- type: entity
+  abstract: true
+  parent: CEBaseMachineCore
+  id: CEMachineCoreTradingBase
+  name: trading platform machine core
+  components:
+  - type: Sprite
+    state: dimensional
+  - type: StaticPrice
+    price: 140
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Motion: 3
+      Order: 3
+  # KD edit end

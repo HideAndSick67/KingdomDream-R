@@ -1,0 +1,46 @@
+# Оригинальные записи KingdomDream
+
+- type: meleeSwing
+  id: KDSwingBashLight
+  duration: 0.32
+  limbAnimation: KDLimbArmChop
+  trail: 0.25
+  trailLength: 0.07
+  offsetAnimation:
+  - time: 0
+    offset: -0.4, 0.05
+  - time: 0.06
+    offset: -0.1, -0.85
+    easing: QuadIn
+  - time: 0.1
+    offset: 0.05, -0.8
+    easing: QuadOut
+  - time: 0.3
+    offset: 0.1, -0.6
+    easing: QuadOut
+  rotationAnimation:
+  - time: 0
+    rotation: -125
+  - time: 0.06
+    rotation: -20
+    easing: QuadIn
+  - time: 0.1
+    rotation: -5
+    easing: QuadOut
+  - time: 0.3
+    rotation: 5
+  colorAnimation:
+  - time: 0.18
+    color: "#ffffff"
+  - time: 0.3
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0
+  - time: 0.06
+    offset: 0, -0.14
+    easing: QuadIn
+  - time: 0.24
+    offset: 0, 0
+    easing: QuadInOut

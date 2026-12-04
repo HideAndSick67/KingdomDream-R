@@ -1,0 +1,58 @@
+# Оригинальные записи KingdomDream
+
+- type: htnCompound
+  id: NeutralRetaliatorCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FleeCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FoodCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+# Predators that know their place in the food chain. A cat still hunts rats, but it breaks off and
+# runs when something much larger shows up, which is what the `feared` list on its faction sets up.
+
+- type: htnCompound
+  id: TimidPreyCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FleeCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FoodCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+# Neutral animals that hit back but don't start anything. Fleeing sits above combat so they run
+# rather than trade blows with something out of their weight class, and NPCRetaliation's
+# maxRetaliationSize is what stops them aggroing one in the first place.
+
+- type: htnCompound
+  id: FleeCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:FleeOperator
+        proto: NearbyFearedTargets
+
+# Prey animals. Fleeing is the first branch, so they run rather than going for food with a human
+# standing right there, and forage normally once nothing is scaring them.
+
+- type: htnCompound
+  id: CautiousPredatorCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: FleeCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: SimpleHostileCompound

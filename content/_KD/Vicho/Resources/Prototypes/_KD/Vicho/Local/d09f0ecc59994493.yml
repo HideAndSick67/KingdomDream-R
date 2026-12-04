@@ -1,0 +1,28 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: BaseAnimalOrgan
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Organ
+  - type: Edible
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+  - type: StaticPrice
+    price: 50
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+      - chicken # everything kinda tastes like chicken
+  - type: KDTimedDespawnOnGround
+    despawnTime: 100
+  - type: Tag
+    tags:
+      - Meat

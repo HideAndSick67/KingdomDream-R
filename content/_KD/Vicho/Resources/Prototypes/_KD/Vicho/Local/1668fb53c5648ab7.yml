@@ -1,0 +1,64 @@
+# Оригинальные записи KingdomDream
+
+- type: stack
+  id: CEIronOre
+  name: ce-stack-iron-ore
+  spawn: CEIronOre1
+  icon: { sprite: _CE/Objects/Materials/Metals/iron_ore.rsi, state: ore2 }
+  maxCount: 30
+
+- type: stack
+  id: CENail
+  name: ce-stack-nails
+  spawn: CENail1
+  icon: { sprite: _CE/Objects/Materials/nails.rsi, state: nail_2 }
+  maxCount: 10
+
+- type: stack
+  id: CEAsh
+  name: ce-stack-ash-pile
+  icon: { sprite: "_CE/Objects/Materials/ash.rsi", state: ash_1 }
+  spawn: CEAsh1
+  maxCount: 30
+
+- type: stack
+  id: CEScrapBrass
+  name: ce-stack-brass-scrap
+  spawn: CEScrapBrass1
+  icon: { sprite: _CE/Objects/Materials/Metals/brass_scrap.rsi, state: scrap_2 }
+  maxCount: 10
+
+- type: stack
+  id: CEBrassSheet
+  name: ce-stack-brass-sheet
+  spawn: CEBrassSheet1
+  icon: { sprite: _CE/Objects/Materials/Metals/brass_bar.rsi, state: sheet_2 }
+  maxCount: 20
+
+- type: stack
+  id: CEBrassRod
+  name: ce-stack-brass-rod
+  spawn: CEBrassRod1
+  icon: { sprite: _CE/Objects/Materials/Metals/brass_bar.rsi, state: rod_2 }
+  maxCount: 40
+
+- type: stack
+  id: CEIronSheet
+  name: ce-stack-iron-sheet
+  spawn: CEIronSheet1
+  icon: { sprite: _CE/Objects/Materials/Metals/iron_bar.rsi, state: sheet_2 }
+  maxCount: 20
+
+- type: stack
+  id: CEIronRod
+  name: ce-stack-iron-rod
+  spawn: CEIronRod1
+  icon: { sprite: _CE/Objects/Materials/Metals/iron_bar.rsi, state: rod_2 }
+  maxCount: 40
+
+- type: stack
+  id: CEScrapIron
+  name: ce-stack-iron-scrap
+  spawn: CEScrapIron1
+  icon: { sprite: _CE/Objects/Materials/Metals/iron_scrap.rsi, state: scrap_2 }
+  maxCount: 10

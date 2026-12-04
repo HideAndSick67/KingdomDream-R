@@ -1,0 +1,133 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14MobMonsterSpineguard
+  parent: KDSimpleMobBase
+  name: spineguard
+  description: Makes its prey weaker letting other monsters do the kill.
+  categories: [ ForkFiltered ]
+  components:
+  - type: MobSize
+    size: Large
+  - type: HTN
+    rootTask:
+      task: SimpleRangedHostileCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        16
+      AggroVisionRadius: !type:Single
+        12
+  - type: NpcFactionMember
+    factions:
+    - CP14Monster
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Monster/spineguard.rsi
+      state: live
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 350
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ReplacementAccent
+    accent: xeno
+  - type: Appearance
+  - type: Body
+    prototype: Animal
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      300: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      50: 0.8
+      75: 0.5
+  - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 6 damage a minute from base.yml.
+    allowedStates:
+    - Alive
+    damageCap: 100
+    damage:
+      types:
+        Poison: -0.1
+      groups:
+        Brute: -0.1
+        Burn: -0.1
+  - type: Stamina
+    baseCritThreshold: 200
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 28
+        Piercing: 14
+        Structural: 18
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: live
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatMonster
+      amount: 3
+    - id: CEFoodMeatPig
+      amount: 1
+      prob: 0.3
+    - id: CEFoodMeatMonsterLeg
+      amount: 1
+      prob: 0.6
+    - id: CP14RuggedLeather1
+      amount: 1
+      prob: 0.75
+    - id: CP14Leather1
+      amount: 1
+      maxAmount: 3
+    - id: CP14ScrapLeather
+      amount: 1
+      maxAmount: 2
+      prob: 0.5
+    # KD EDIT START
+    - id: KDSpineguardSpike1
+      amount: 3
+      prob: 1
+    # KD EDIT END
+  - type: Grammar
+    attributes:
+      gender: epicene
+  - type: BasicEntityAmmoProvider
+    proto: CP14SpikeCackleSpread
+    capacity: 2
+    count: 2
+  - type: RechargeBasicEntityAmmo
+    showExamineText: false
+    rechargeSound: null
+    rechargeCooldown: 4
+  - type: Gun
+    fireRate: 1
+    useKey: false
+    showExamineText: false
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/water_spray.ogg
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 5
+  # KD edit end

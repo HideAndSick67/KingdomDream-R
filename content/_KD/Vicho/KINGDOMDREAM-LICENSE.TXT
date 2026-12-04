@@ -1,0 +1,97 @@
+===============================================================================
+PROJECT LICENSE & COPYRIGHT NOTICE
+===============================================================================
+
+1. OWNERSHIP & PROPRIETARY LICENSE (Core Software & Assets)
+-------------------------------------------------------------------------------
+Copyright (c) 2026 QewerQueen and Project Contributors (under ICLA). 
+All rights reserved.
+
+The core software, custom source code, compiled binaries, builds, graphics, 
+audio, animations, and all associated documentation files (collectively, the 
+"Proprietary Software"), are the exclusive intellectual property of the 
+copyright holder and its contributors.
+
+Any unauthorized copying, modification, reverse engineering, decompilation, 
+distribution, commercial or non-commercial use of this Proprietary Software, 
+in whole or in part, via any medium, is strictly prohibited without explicit, 
+prior written permission from QewerQueen.
+
+2. MIT LICENSED COMPONENTS (Third-Party / Specific Subsystems)
+-------------------------------------------------------------------------------
+Parts of this repository contain software components originally licensed under 
+the MIT License. For these specific components, the terms of the MIT License 
+are preserved. 
+
+A list of MIT-licensed files, dependencies, or subsystems is maintained in the 
+project repository (e.g., see THIRD-PARTY-NOTICES / inline file headers).
+
+THE MIT LICENSE OVERVIEW:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of those specific MIT-licensed components to deal in them without restriction, 
+provided that the original copyright notices and this permission notice are 
+included in all copies or substantial portions of them.
+
+3. ASSETS & METADATA
+-------------------------------------------------------------------------------
+Most assets are private and proprietary unless stated otherwise in their 
+respective metadata files. For any historical or specific assets licensed 
+under CC-BY-SA 3.0, their license and original copyright are explicitly 
+specified in the metadata file (for example, see the metadata for a crowbar).
+
+4. DISCLAIMER OF WARRANTY
+-------------------------------------------------------------------------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR 
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE.
+
+RU
+
+===============================================================================
+ЛИЦЕНЗИЯ НА ПРОЕКТ И УВЕДОМЛЕНИЕ ОБ АВТОРСКИХ ПРАВАХ
+===============================================================================
+
+1. ПРАВО СОБСТВЕННОСТИ И СОБСТВЕННАЯ ЛИЦЕНЗИЯ (основное программное обеспечение и активы)
+-------------------------------------------------------------------------------
+Авторское право (c) 2026 QewerQueen и участников проекта (в соответствии с ICLA). 
+Все права защищены.
+
+Основное программное обеспечение, пользовательский исходный код, скомпилированные двоичные файлы, сборки, графика,
+аудио, анимация и все связанные с ними файлы документации (в совокупности именуемые 
+"Проприетарное программное обеспечение"), являются исключительной интеллектуальной собственностью
+правообладателя и его соавторов.
+
+Любое несанкционированное копирование, модификация, реверс-инжиниринг, декомпиляция,
+распространение, коммерческое или некоммерческое использование данного Фирменного программного обеспечения,
+полностью или частично, любым способом без явного
+предварительного письменного разрешения QewerQueen строго запрещено.
+
+2. ЛИЦЕНЗИРОВАННЫЕ КОМПОНЕНТЫ MIT (сторонние /специфические подсистемы)
+-------------------------------------------------------------------------------
+Части этого хранилища содержат программные компоненты, первоначально лицензированные по
+лицензии MIT. Для этих конкретных компонентов условия лицензии MIT
+сохраняются. 
+
+Список лицензированных MIT файлов, зависимостей или подсистем хранится в репозитории
+проекта (например, см. раздел УВЕДОМЛЕНИЯ СТОРОННИХ ОРГАНИЗАЦИЙ / заголовки встроенных файлов).
+
+ОБЗОР ЛИЦЕНЗИЙ MIT:
+Настоящим предоставляется бесплатное разрешение любому лицу, получающему копию
+этих конкретных компонентов, лицензированных MIT, на использование их без ограничений,
+при условии, что исходные уведомления об авторских правах и это уведомление о разрешении соответствуют 
+включено во все копии или в их значительную часть.
+
+3. РЕСУРСЫ и МЕТАДАННЫЕ
+-------------------------------------------------------------------------------
+Большинство ресурсов являются частными, если в
+соответствующих файлах метаданных не указано иное. Для любых исторических или специфических ресурсов, лицензированных
+в соответствии с CC-BY-SA 3.0, их лицензия и первоначальные авторские права явно
+указаны в файле метаданных (например, смотрите метаданные для crowbar).
+
+4. ОТКАЗ ОТ ГАРАНТИЙ
+-------------------------------------------------------------------------------
+ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ "КАК ЕСТЬ", БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ 
+подразумеваемый. НИ В КОЕМ СЛУЧАЕ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО 
+ПРЕТЕНЗИЯ, ВОЗМЕЩЕНИЕ УЩЕРБА ИЛИ ИНАЯ ОТВЕТСТВЕННОСТЬ, БУДЬ ТО В РЕЗУЛЬТАТЕ ДЕЙСТВИЯ ДОГОВОРА, ДЕЛИКТА ИЛИ 
+ИНЫМ ОБРАЗОМ, ВОЗНИКАЮЩИМ В РЕЗУЛЬТАТЕ ИСПОЛЬЗОВАНИЯ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ, ИЗ-ЗА НЕГО ИЛИ В СВЯЗИ С НИМ.

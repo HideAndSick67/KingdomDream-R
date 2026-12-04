@@ -1,0 +1,101 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDGuardZhelejov # почему рыцарь-феодал guard
+  setPreference: true
+  name: zhelejov-job-name-guard
+  description: zhelejov-job-desc-guard
+  playTimeTracker: KDJobGuardZhelejov
+  startingGear: KDGuardZhelejovGear
+  icon: CEJobIconGuard
+  supervisors: kd-job-supervisors-guard-commander
+  canBeAntag: false
+  joinNotifyCrew: true
+  lateJoinAllowed: true
+  special:
+    - !type:AddComponentSpecial
+      components:
+      - type: CESkillStorage
+        skillPoints:
+          HarmfulMagic:
+            max: 8
+          PeacefulMagic:
+            max: 8
+          Athletic:
+            max: 7
+        availableSkillTrees:
+        - Athletic
+        - Craftsmanship
+        - Education
+        - Electromancy
+        - Healing
+        - Hydrosophistry
+        - Illusion
+        - Metamagic
+        - Pyrokinetic
+        freeLearnedSkills:
+        - KDReading
+        - KDWriting
+        - KDTeaching
+      - type: CESalaryCounter
+        salary: 50
+      - type: KDSocialClass
+        socialClass: KDSocialClassHighAristocracy
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 28800 # 8 hours
+  - !type:DepartmentTimeRequirement
+    department: KDChurch
+    time: 3h
+  - !type:DepartmentTimeRequirement
+    department: KDGuard
+    time: 3h
+  - !type:RoleTimeRequirement
+    role: KDJobHeadman
+    time: 1h
+  - !type:SpeciesRequirement
+    species: [ CEHuman ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDGuardZhelejovGear
+  equipment:
+    belt: KDKeyRingGuardZhelejov
+    pocket1: KDWalletFilledGuardZhelejov
+    shirt: KDClothingShirtGambeson
+    cloak: KDClothingCloakNobleKnight
+  storage:
+    back:
+    - CEGuidebookImperialLaws
+    - KDGuideBookKodex
+
+- type: entity
+  id: KDKeyRingGuardZhelejov
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Storage
+    grid:
+    - 0,0,2,2
+  - type: StorageFill
+    contents:
+    - id: CEKeyNobleKnightRoom
+    - id: CEKeyNobleKnightHouse
+    - id: CEKeyGuardArsenal
+    - id: CEKeyCastleGate
+    - id: CEKeyStorage
+    - id: CEKeyGuardHall
+    - id: CEKeyGuardStaff
+
+- type: entity
+  id: KDWalletFilledGuardZhelejov
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #100cp total
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

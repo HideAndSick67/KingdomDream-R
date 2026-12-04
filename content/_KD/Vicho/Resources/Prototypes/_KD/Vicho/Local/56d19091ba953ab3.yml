@@ -1,0 +1,27 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CESpawnPointTechnician
+  parent: CESpawnPointJobBase
+  name: technician
+  categories:
+  - Spawner
+  components:
+  - type: SpawnPoint
+    job_id: CETechnician
+  - type: Sprite
+    layers:
+      - state: green
+      - state: workman
+
+- type: entity
+  id: CESpawnPointJobBase
+  parent: SpawnPointJobBase
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Markers/jobs.rsi
+    snapCardinals: true
+
+# Guards

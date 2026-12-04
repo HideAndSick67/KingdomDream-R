@@ -1,0 +1,49 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBaseMagicTrap
+  name: magic trap
+  description: Manifestation of magical energy in the physical plane
+  abstract: true
+  components:
+  - type: Transform
+    anchored: false
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: KDSpectral
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    noRot: true
+    drawDepth: FloorTiles
+    sprite: _KD/Effects/Magic/magic_trap.rsi
+# KD edit end
+
+- type: entity
+  id: CEBaseMagicImpact
+  name: magic impact
+  description: manifestation of magical energy in the physical plane
+  abstract: true
+  components:
+  - type: TimedDespawn
+    lifetime: 1.6
+  - type: AnimationPlayer
+  - type: Tag
+    tags:
+      - HideContextMenu
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CE/Effects/cast_impact48.rsi
+    noRot: true
+
+
+# KD14 edit start - fire branch
+
+- type: entity
+  id: CEActionSpellBase
+  abstract: true
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/rumble.ogg

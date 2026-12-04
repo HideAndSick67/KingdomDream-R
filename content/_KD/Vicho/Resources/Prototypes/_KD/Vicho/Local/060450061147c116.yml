@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: CEClothingHeadMetalHeadband
+  name: metal headband
+  description: A simple but effective metal headband that provides minimal protection while keeping hair out of the way.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Helmets/metalheadband.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Helmets/metalheadband.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 1
+  # KD edit end

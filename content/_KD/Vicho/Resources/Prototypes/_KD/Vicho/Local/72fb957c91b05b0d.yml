@@ -1,0 +1,19 @@
+# Оригинальные записи KingdomDream
+
+- type: statusEffect
+  id: TemporaryBlindness
+
+- type: statusEffect
+  id: Flashed
+
+- type: statusEffect
+  id: RadiationProtection
+
+- type: statusEffect
+  id: SlurredSpeech
+
+- type: statusEffect
+  id: RatvarianLanguage #Praise him
+
+- type: statusEffect
+  id: PressureImmunity

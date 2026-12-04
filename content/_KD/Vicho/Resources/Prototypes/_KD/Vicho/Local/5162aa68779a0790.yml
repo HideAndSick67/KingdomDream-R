@@ -1,0 +1,35 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - CEClothingCloakBase
+  id: CEClothingShirtSyurkoBlue
+  name: blue syurko
+  description: A blue syurko cloak with distinct cultural patterns.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Syurko/blue.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Syurko/blue.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end
+
+- type: entity
+  parent:
+  - CEClothingCloakBase
+  id: CEClothingShirtSyurkoGuard
+  name: guard syurko
+  description: A syurko styled for guard uniforms.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Syurko/guard.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Syurko/guard.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 4
+  # KD edit end

@@ -1,0 +1,119 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - BaseStructure
+  id: KDMagicSpellTable
+  name: spell research table
+  description: A table for composing and inscribing spell word sequences.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    snapCardinals: true
+    sprite: _CE/Structures/Furniture/Tables/workbench.rsi
+    state: research_table
+  - type: Icon
+    sprite: _CE/Structures/Furniture/Tables/workbench.rsi
+    state: research_table
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Anchorable
+  - type: Climbable
+  - type: PlaceableSurface
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: false
+  - type: KDMagicSpellTable
+  - type: ActivatableUI
+    key: enum.KDMagicSpellTableUiKey.Key
+    requiresComplex: true
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.KDMagicSpellTableUiKey.Key:
+        type: KDMagicSpellTableBoundUserInterface
+  - type: ItemSlots
+    slots:
+      bookSlot:
+        name: spell-book-slot
+        whitelist:
+          tags:
+          - Book
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+      paperSlot:
+        name: spell-paper-slot
+        whitelist:
+          components:
+          - Paper
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+      paperSlot2:
+        name: spell-paper-slot
+        whitelist:
+          components:
+          - Paper
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+      paperSlot3:
+        name: spell-paper-slot
+        whitelist:
+          components:
+          - Paper
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+      paperSlot4:
+        name: spell-paper-slot
+        whitelist:
+          components:
+          - Paper
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+      sealSlot:
+        name: spell-seal-slot
+        whitelist:
+          components:
+          - KDMagicSeal
+        insertSound:
+          path: /Audio/Effects/packetrip.ogg
+        ejectSound:
+          path: /Audio/Effects/packetrip.ogg
+  - type: ContainerContainer
+    containers:
+      bookSlot: !type:ContainerSlot
+      paperSlot: !type:ContainerSlot
+      paperSlot2: !type:ContainerSlot
+      paperSlot3: !type:ContainerSlot
+      paperSlot4: !type:ContainerSlot
+      sealSlot: !type:ContainerSlot

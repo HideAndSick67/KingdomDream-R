@@ -1,0 +1,143 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDFishPike
+  parent: BaseFish
+  name: pike
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+    state: pike
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+  - type: KDRewardFishing
+    experiencePointType: PeacefulMagic
+    amount: 2
+  - type: Butcherable
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 2
+  - type: Fish
+    difficulty: 0.033
+
+- type: entity
+  id: KDFishCatfish
+  parent: BaseFish
+  name: catfish
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+    state: white_catfish
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+  - type: KDRewardFishing
+    experiencePointType: PeacefulMagic
+    amount: 10
+  - type: Butcherable
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 5
+  - type: Fish
+    difficulty: 0.04
+
+- type: entity
+  id: KDFishSilverBream
+  parent: BaseFish
+  name: silver bream
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+    state: silver_bream
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+  - type: KDRewardFishing
+    experiencePointType: PeacefulMagic
+    amount: 1
+  - type: Butcherable
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 1
+
+- type: entity
+  id: KDFishCrucian
+  parent: BaseFish
+  name: crucian
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+    state: crucian
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+  - type: KDRewardFishing
+    experiencePointType: PeacefulMagic
+    amount: 0.5
+  - type: Butcherable
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 1
+
+- type: entity
+  id: KDFishHerring
+  parent: BaseFish
+  name: herring
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+    state: herring
+  - type: Item
+    sprite: _KD/Objects/Specific/Fishing/fish.rsi
+  - type: KDRewardFishing
+    experiencePointType: PeacefulMagic
+    amount: 0.5
+  - type: Butcherable
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 1
+
+- type: entity
+  id: BaseFish
+  parent: [SimpleMobBase, BaseItem]
+  abstract: true
+  name: fish
+  description: Water-born creature from the infinite sea... Or toilet.
+  components:
+  - type: Fish
+    difficulty: 0.029
+  - type: StaticPrice
+    price: 250
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1: Critical
+      5: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.1
+    baseSprintSpeed: 0.1
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 20
+    damage:
+      types:
+        Asphyxiation: 1
+  - type: Respirator
+    damage:
+      types:
+        Asphyxiation: 1.0
+    damageRecovery:
+      types:
+        Asphyxiation: 0
+  - type: Butcherable
+    gibOnButcher: false
+    spawned:
+    - id: KDFoodMeatFish
+      amount: 2
+  - type: Bloodstream
+    bloodMaxVolume: 20
+    bloodReagent: Blood
+  - type: ZombieImmune

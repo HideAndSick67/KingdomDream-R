@@ -1,0 +1,17 @@
+# Оригинальные записи KingdomDream
+
+- type: injectorMode
+  parent: [ BaseCP14DropperMode, BaseDrawMode ]
+  id: CP14DropperDrawMode
+
+- type: injectorMode
+  parent: [ BaseCP14DropperMode, BaseInjectMode ]
+  id: CP14DropperInjectMode
+
+- type: injectorMode
+  abstract: true
+  id: BaseCP14DropperMode
+  transferAmounts:
+  - 0.25
+  - 0.5
+  - 1

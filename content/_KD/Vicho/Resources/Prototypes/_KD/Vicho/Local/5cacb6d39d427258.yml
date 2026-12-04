@@ -1,0 +1,24 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDString
+  parent: BaseItem
+  name: strings
+  description: Thin thread. Material for mending clothes, or sewing new ones.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Stack
+    stackType: KDString
+    count: 1
+    baseLayer: icon
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _KD/Objects/Materials/string.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CECloth: 5
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1

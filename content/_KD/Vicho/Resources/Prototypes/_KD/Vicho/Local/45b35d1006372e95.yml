@@ -1,0 +1,32 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseItem
+  id: CEAsh1
+  name: ash
+  description: It used to be something that could be interesting and useful, now it's not.
+  suffix: 1
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _CE/Objects/Materials/ash.rsi
+    layers:
+      - state: ash_1
+        map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: CEAsh
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ash_1
+    - ash_2
+    - ash_3
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Fire: 1
+      Chaos: 1
+  # KD edit end

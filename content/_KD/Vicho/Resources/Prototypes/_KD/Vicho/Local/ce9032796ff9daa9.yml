@@ -1,0 +1,15 @@
+# Оригинальные записи KingdomDream
+
+- type: department
+  id: KDChurch
+  name: department-KDChurch
+  description: department-KDChurch-desc
+  weight: 5
+  color: "#dcde35"
+  editorHidden: false
+  roles:
+  - KDChurchLady
+  - KDChurchInquisitor
+  - KDChurchPreacher
+  - KDChurchPilgrim
+  - KDChurchFlagellant

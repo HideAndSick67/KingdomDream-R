@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entityTable
+  id: WaterFishTable
+  table: !type:GroupSelector
+    children:
+    - id: KDFishPike
+      weight: 15
+    - id: KDFishCatfish
+      weight: 5
+    - id: KDFishSilverBream
+      weight: 20
+    - id: KDFishCrucian
+      weight: 25
+    - id: KDFishHerring
+      weight: 25
+
+# Items from Water

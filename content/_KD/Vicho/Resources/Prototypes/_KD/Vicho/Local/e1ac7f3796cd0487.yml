@@ -1,0 +1,542 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14MobBoar
+  parent: CP14MobPig
+  name: boar
+  description: A distant relative of pigs, same pros, but unlike its peaceful relatives, will definitely try to pick you up on its fangs if you show aggression towards it.
+  categories: [ ForkFiltered ]
+  components:
+  - type: HTN
+    rootTask:
+      task: NeutralRetaliatorCompound
+  # Replaces the inherited CP14PeacefulAnimals outright rather than adding to it, on purpose:
+  # joining that faction too would make the boar timid, and a boar that runs from every
+  # crew member is not the animal its own description promises.
+  - type: NpcFactionMember
+    factions:
+    - CP14Boar
+  - type: MobSize
+    size: Small
+  - type: NPCFear
+    contagious: false
+    scream:
+      path: /Audio/Animals/pig_oink.ogg
+    screamRadius: 10
+    screamCooldown: 4
+    safeDistance: 5
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Animals/boar.rsi
+      state: live
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 5
+        Slash: 2
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatBoar
+      amount: 4
+    - id: CP14Leather1
+      amount: 2
+      maxAmount: 4
+    - id: CEBone1
+      amount: 2
+      maxAmount: 4
+    gibOnButcher: false
+    offspring:
+    - id: CP14MobBoar
+      maxAmount: 1
+  - type: ReproductivePartner
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 4.5
+  - type: NPCRetaliation
+    attackMemoryLength: 10
+    # A crew member is Medium, so the boar answers them. A big bear is Huge and the boar
+    # leaves it alone, which is the half of the mechanic that actually shows up in play.
+    maxRetaliationSize: Medium
+    maxRetaliationThreat: 2.5
+  - type: FactionException
+  - type: InteractionPopup
+    successChance: 0.2
+    interactSuccessString: petting-success-pig
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/pig_oink.ogg
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 5
+  # KD edit end
+
+- type: entity
+  name: frog
+  parent: KDSimpleMobBase
+  id: CP14MobFrog
+  description: Green and constantly jumping frog, and perhaps thanks to it mosquitoes have not completely filled the marshes.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBloodAnimal
+        Quantity: 100
+  - type: NpcFactionMember
+    factions:
+    - CP14Neutrals
+  - type: HTN
+    rootTask:
+      task: TimidPreyCompound
+  - type: MobSize
+    size: Tiny
+  # A marsh full of frogs croaking in panic is the audible warning that something walked in.
+  - type: NPCFear
+    contagious: true
+    scream:
+      path: /Audio/Animals/frog_ribbit.ogg
+    screamRadius: 14
+    screamCooldown: 3
+    safeDistance: 6
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5
+  - type: Sprite
+    drawdepth: SmallMobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base", "movement"]
+      sprite: _CP14/Mobs/Animals/frog.rsi
+      state: frog
+  - type: Clothing
+    quickEquip: false
+    sprite: _CP14/Mobs/Animals/frog_helmet.rsi
+    equippedPrefix: 0
+    slots:
+    - HEAD
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: frog_moving
+    noMovementLayers:
+      movement:
+        state: frog_blinks
+  - type: Item
+    size: Normal
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Mouse_burning
+  - type: Speech
+    speechVerb: SmallMob
+  - type: Appearance
+  - type: Physics
+  - type: FloorOcclusion
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 5
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: frog
+      Dead:
+        Base: frog_dead
+  - type: Butcherable
+    butcherDelay: 2
+    spawned:
+    - id: CEFoodMeatFrogLeg
+      amount: 2
+    gibOnButcher: false
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Slash: 0
+  - type: InteractionPopup
+    successChance: 0.6
+    interactSuccessString: petting-success-frog
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/frog_ribbit.ogg
+  - type: CanEscapeInventory
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 60
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+  - type: SpamEmitSound
+    minInterval: 10
+    maxInterval: 20
+    sound:
+      collection: CP14Frog
+      params:
+        volume: -8
+        variation: 0.125
+  - type: SoundWhileAlive
+
+- type: entity
+  id: CP14MobRabbit
+  parent: KDSimpleMobBase
+  name: rabbit
+  description: A little fluffy rabbit. I could eat it.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBloodAnimal
+        Quantity: 100
+  - type: HTN
+    rootTask:
+      task: TimidPreyCompound
+    # A rabbit is the most skittish thing on the station: it bolts at a crew member from right
+    # across a corridor, not just from arm's length. FearRange has to stay at or below VisionRadius
+    # or the query can't see anything further than that anyway, so both are given here.
+    blackboard:
+      FearRange: !type:Single
+        10
+      VisionRadius: !type:Single
+        12
+  - type: NpcFactionMember
+    factions:
+    - CP14PeacefulAnimals
+  - type: MobSize
+    size: Tiny
+  # The squeak is the whole point: one terrified rabbit is enough to put the whole warren into a
+  # panic, which is what contagious does. It only spreads to things that are also afraid of
+  # whatever scared this rabbit, so a hen does not panic because a rabbit shrieked at a cat.
+  - type: NPCFear
+    contagious: true
+    scream:
+      path: /Audio/Animals/fox_squeak.ogg
+    screamRadius: 7
+    screamCooldown: 3
+    safeDistance: 7
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Animals/rabbit.rsi
+      state: rabbit
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 8
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+    offspring:
+    - id: CP14MobRabbit
+      maxAmount: 2
+  - type: ReproductivePartner
+  - type: Speech
+    speechVerb: SmallMob
+  - type: Appearance
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Mouse_burning
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 1
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 4
+    baseSprintSpeed : 5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: rabbit
+      Dead:
+        Base: rabbit_dead
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatRabbit
+      amount: 4
+    - id: CP14ThinLeather1
+      amount: 1
+      maxAmount: 2
+    gibOnButcher: false
+  - type: InteractionPopup
+    successChance: 0.5
+    interactSuccessString: cp14-petting-success-rabbit
+    interactFailureString: cp14-petting-failure-rabbit
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/fox_squeak.ogg
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 5
+  # KD edit end
+
+- type: entity
+  id: CP14MobSnail
+  parent: KDSimpleMobBase
+  name: snail
+  description: A small and slow snail. It seems that any touch could crush it.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBloodAnimal
+        Quantity: 100
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: cp14-ghost-role-information-name-snail
+    description: cp14-ghost-role-information-description-snail
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgentHarmless
+  - type: GhostTakeoverAvailable
+  - type: HTN
+    constantlyReplan: false
+    rootTask:
+      task: TimidPreyCompound
+  - type: NpcFactionMember
+    factions:
+      - CP14PeacefulAnimals
+  - type: MobSize
+    size: Tiny
+  # No scream. A snail is silent when it is terrified, so it bolts on its own and cannot warn
+  # the other snails with it, which is why contagious is off.
+  - type: NPCFear
+    contagious: false
+    safeDistance: 5
+  - type: Sprite
+    drawdepth: SmallMobs
+    layers:
+    - sprite: _CP14/Mobs/Animals/snail.rsi
+      state: live
+  - type: Item
+    size: Tiny
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.1
+        density: 20
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3
+  - type: Speech
+    speechVerb: SmallMob
+  - type: ReplacementAccent
+    accent: mouse
+  - type: Thirst
+    baseDecayRate: 0.01
+  - type: Hunger
+    baseDecayRate: 0.01
+  - type: Body
+    prototype: null
+  - type: Respirator
+    minSaturation: 5.0
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 3
+  - type: Tag
+    tags:
+    - Meat
+  - type: CombatMode
+    combatToggleAction: ActionCombatModeToggleOff
+  - type: CanEscapeInventory
+  - type: BadFood
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Mouse_burning
+  - type: NoSlip
+  - type: Slippery
+  - type: StepTrigger
+    requiredTriggeredSpeed: 1
+  - type: TriggerOnStepTrigger
+  - type: RandomChanceTriggerCondition
+    successChance: 0.3
+  - type: GibOnTrigger
+  - type: ProtectedFromStepTriggers
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          CEFoodMeatHydra:
+            min: 1
+            max: 1
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 3
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Slash
+        damage: 5
+      behaviors:
+      - !type:GibBehavior
+        recursive: false
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 9
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          CP14Ash1:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior { }
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+
+- type: entity
+  id: CP14MobPig
+  parent: KDSimpleMobBase
+  name: pig
+  description: An omnivorous and unpretentious animal that is sure to make juicy cuts of meat.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBloodAnimal
+        Quantity: 100
+  - type: HTN
+    rootTask:
+      task: TimidPreyCompound
+  - type: NpcFactionMember
+    factions:
+    - CP14PeacefulAnimals
+  - type: MobSize
+    size: Small
+  # A pig grunts and trots away rather than bolting, and a fright in a sty does not stampede the
+  # neighbours, so contagious is off for it.
+  - type: NPCFear
+    contagious: false
+    scream:
+      path: /Audio/Animals/pig_oink.ogg
+    screamRadius: 10
+    screamCooldown: 4
+    safeDistance: 5
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _CP14/Mobs/Animals/pig.rsi
+      state: live
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 150
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+    offspring:
+    - id: CP14MobPig
+      maxAmount: 2
+  - type: ReproductivePartner
+  - type: Appearance
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      60: Dead
+  - type: CombatMode
+  - type: MeleeWeapon
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 2
+        Slash: 2
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 4
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: live
+      Dead:
+        Base: dead
+  - type: Butcherable
+    spawned:
+    - id: CEFoodMeatPig
+      amount: 3
+    - id: CEFoodMeatPig
+      amount: 1
+      prob: 0.5
+    - id: CP14Leather1
+      amount: 1
+      maxAmount: 3
+    - id: CEBone1
+      amount: 2
+      maxAmount: 3
+    gibOnButcher: false
+  - type: Grammar
+    attributes:
+      gender: epicene
+  - type: ReplacementAccent
+    accent: pig
+  - type: InteractionPopup
+    successChance: 0.7
+    interactSuccessString: petting-success-pig
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      path: /Audio/Animals/pig_oink.ogg

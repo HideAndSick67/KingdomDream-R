@@ -1,0 +1,36 @@
+# Оригинальные записи KingdomDream
+
+- type: stack
+  id: KDChainmailStack
+  name: kd-stack-chainmail
+  spawn: KDChainmail
+  icon: { sprite: _KD/Objects/Materials/chainmail.rsi, state: chainmail }
+  maxCount: 10
+
+- type: stack
+  id: KDCopperOre
+  name: kd-stack-copper-ore
+  spawn: KDCopperOre1
+  icon: { sprite: _KD/Objects/Materials/Metals/copper_ore.rsi, state: ore2 }
+  maxCount: 30
+
+- type: stack
+  id: KDGoldOre
+  name: kd-stack-gold-ore
+  spawn: KDGoldOre1
+  icon: { sprite: _KD/Objects/Materials/Metals/gold_ore.rsi, state: ore2 }
+  maxCount: 30
+
+- type: stack
+  id: KDSpineguardSpike
+  name: kd-stack-spineguard-spike
+  icon: { sprite: "_KD/Objects/Materials/spineguard_spike.rsi", state: spike }
+  spawn: KDSpineguardSpike1
+  maxCount: 5
+
+- type: stack
+  id: KDCopperScrap
+  name: kd-stack-copper-scrap
+  spawn: KDCopperScrap1
+  icon: { sprite: _KD/Objects/Materials/Metals/copper_scrap.rsi, state: scrap_2 }
+  maxCount: 10

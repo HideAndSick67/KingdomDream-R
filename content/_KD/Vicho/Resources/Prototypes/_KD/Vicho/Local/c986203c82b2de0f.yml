@@ -1,0 +1,140 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDClothingHeadBascinet
+  parent: CEClothingHeadBase
+  name: bascinet
+  description: Protects most of the head, but the face is still not worth catching blows.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Helmets/bascinet.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Helmets/bascinet.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Head: 0.80
+        Neck: 0.80
+      Puncture:
+        Head: 0.40
+        Neck: 0.60
+      Blunt:
+        Head: 0.35
+        Neck: 0.35
+  - type: StaminaResistance
+    damageCoefficient: 0.70
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3
+  - type: ViewconeModifier
+    angleModifier: 0.9
+
+- type: entity
+  id: KDClothingHeadChapel
+  parent: CEClothingHeadBase
+  name: Chapel
+  description: A chapel helmet. Offers modest head protection and leaves the neck exposed.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Helmets/chapel.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Helmets/chapel.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Head: 0.75
+      Puncture:
+        Head: 0.20
+      Blunt:
+        Head: 0.15
+  - type: StaminaResistance
+    damageCoefficient: 0.70
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3
+
+- type: entity
+  id: KDClothingHeadKnight
+  parent: CEClothingHeadBase
+  name: Knight head
+  description: Protects most of the head, but the face is still not worth catching blows.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Helmets/knight.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Helmets/knight.rsi
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: KDEyeProtection
+    protection: 1.0
+  - type: FlashImmunity
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Head: 0.90
+        Neck: 0.90
+      Puncture:
+        Head: 0.80
+        Neck: 0.80
+      Blunt:
+        Head: 0.35
+        Neck: 0.35
+  - type: StaminaResistance
+    damageCoefficient: 0.60
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3
+  - type: ViewconeModifier
+    angleModifier: 0.5
+
+- type: entity
+  id: KDClothingHeadQuiltedHelmet
+  parent: CEClothingHeadBase
+  name: Quilted helmet
+  description: Protects most of the head, but the face is still not worth catching blows.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Helmets/quilted_helmet.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Helmets/quilted_helmet.rsi
+  - type: KDUnderHelmet
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Head: 0.40
+        Neck: 0.30
+      Puncture:
+        Head: 0.10
+        Neck: 0.10
+      Blunt:
+        Head: 0.25
+        Neck: 0.15
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2

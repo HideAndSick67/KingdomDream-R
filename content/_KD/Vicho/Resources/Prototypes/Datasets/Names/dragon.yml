@@ -1,0 +1,13 @@
+# SS14 baseline + KingdomDream: Prototypes/Datasets/Names/dragon.yml
+
+- type: localizedDataset
+  id: NamesDragon
+  values:
+    prefix: names-dragon-dataset-
+    count: 31
+
+- type: localizedDataset
+  id: NamesDragonTitle
+  values:
+    prefix: names-dragon-title-dataset-
+    count: 30

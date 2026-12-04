@@ -1,0 +1,183 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseItem
+  id: KDMagicSeal
+  name: magic seal
+  description: A seal used to finalize inscribed spell sheets.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/stamp.rsi
+    state: approved
+  - type: Item
+    size: Tiny
+  - type: KDMagicSeal
+  - type: Tag
+    tags:
+    - KDMagicSeal
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicWordBookVitalis
+  name: "spell tome: Vitalis"
+  description: A tome containing healing word sequences for this cycle.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3f6b4f"
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#8fd19a"
+      map: [ "decor" ]
+    - state: icon_magic
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    school: KDMagicSchoolVitalis
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicWordBookLumen
+  name: "spell tome: Lumen"
+  description: A tome containing light word sequences for this cycle.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#6b5a2a"
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#f2d16b"
+      map: [ "decor" ]
+    - state: icon_magic
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    school: KDMagicSchoolLumen
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicWordBookAqua
+  name: "spell tome: Aqua"
+  description: A tome containing water word sequences for this cycle.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#244e6b"
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#7fc8f2"
+      map: [ "decor" ]
+    - state: icon_magic
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    school: KDMagicSchoolAqua
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicWordBookRandom
+  name: arcane spell tome
+  description: A tome containing assorted word sequences for this cycle.
+  suffix: Random school
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3a3550"
+      map: [ "cover" ]
+    - state: decor_line
+      color: "#9a8fcf"
+      map: [ "decor" ]
+    - state: icon_magic
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    randomSpellCount: 2
+    school: KDMagicSchoolVitalis
+
+# Story-only books (no magic words, but filled with tales and lore)
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicStoryBookTales
+  name: old book of tales
+  description: A worn book filled with stories, legends, and travel notes.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#5a4632"
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#c7a97a"
+      map: [ "decor" ]
+    - state: icon_text
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    storyOnly: true
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicStoryBookChronicles
+  name: wanderer's chronicles
+  description: A thick chronicle of journeys, rumors, and forgotten places.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3f4f5a"
+      map: [ "cover" ]
+    - state: decor_line
+      color: "#9fb6c4"
+      map: [ "decor" ]
+    - state: icon_text
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    storyOnly: true
+
+- type: entity
+  parent: CEBookWriteableBase
+  id: KDMagicStoryBookLegends
+  name: collection of legends
+  description: A collection of local legends, songs, and curious anecdotes.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#4a3b5a"
+      map: [ "cover" ]
+    - state: decor_frame
+      color: "#bfa6d8"
+      map: [ "decor" ]
+    - state: icon_text
+      map: [ "icon" ]
+    - state: bookmark_short
+      map: [ "overlay" ]
+  - type: KDMagicWordBook
+    storyOnly: true

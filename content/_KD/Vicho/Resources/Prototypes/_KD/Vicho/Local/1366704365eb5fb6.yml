@@ -1,0 +1,341 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDSpawnPointAristocrat
+  parent: CESpawnPointJobBase
+  name: aristocrat
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDAristocrat
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+#Guardsman
+
+- type: entity
+  id: KDSpawnPointBeggar
+  parent: CESpawnPointJobBase
+  name: beggar
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDBeggar
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+#Peasant
+
+- type: entity
+  id: KDSpawnPointCourtMage
+  parent: CESpawnPointJobBase
+  name: court mage
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDCourtMage
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+#Sergeant
+
+- type: entity
+  id: KDSpawnPointFlagellant
+  parent: CESpawnPointJobBase
+  name: Flagellant
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDChurchFlagellant
+  - type: Sprite
+    layers:
+    - state: green
+    - state: church
+
+# Шут
+
+- type: entity
+  id: KDSpawnPointGuardCommander
+  parent: CESpawnPointJobBase
+  name: guard commander
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDGuardCommander
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: guard_commander
+
+- type: entity
+  id: KDSpawnPointGuardZhelejov
+  parent: CESpawnPointJobBase
+  name: guard
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDGuardZhelejov
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+      - state: green
+      - state: guard
+
+# Church
+
+- type: entity
+  id: KDSpawnPointGuardsman
+  parent: CESpawnPointJobBase
+  name: guardsman
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDGuardsman
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+- type: entity
+  id: KDSpawnPointHeadman
+  parent: CESpawnPointJobBase
+  name: headman
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDHeadman
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+- type: entity
+  id: KDSpawnPointInquisitor
+  parent: CESpawnPointJobBase
+  name: Inquisitor
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDChurchInquisitor
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: church
+
+- type: entity
+  id: KDSpawnPointJester
+  parent: CESpawnPointJobBase
+  name: jester
+  suffix: Шут
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDJester
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+- type: entity
+  id: KDSpawnPointLady
+  parent: CESpawnPointJobBase
+  name: Lady
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDChurchLady
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: church
+
+- type: entity
+  id: KDSpawnPointLumberjack
+  parent: CESpawnPointJobBase
+  name: lumberjack
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDLumberjack
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+#Aristocrat
+
+- type: entity
+  id: KDSpawnPointMasterMiner
+  parent: CESpawnPointJobBase
+  name: master miner
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDMasterMiner
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+# Servants
+
+- type: entity
+  id: KDSpawnPointMiner
+  parent: CESpawnPointJobBase
+  name: miner
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDMiner
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+# Master-Miner
+
+- type: entity
+  id: KDSpawnPointNobleman
+  parent: CESpawnPointJobBase
+  name: nobleman
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDNobleman
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+- type: entity
+  id: KDSpawnPointPeasant
+  parent: CESpawnPointJobBase
+  name: peasant
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDPeasant
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+- type: entity
+  id: KDSpawnPointPilgrim
+  parent: CESpawnPointJobBase
+  name: Pilgrim
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDChurchPilgrim
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: church
+
+- type: entity
+  id: KDSpawnPointPreacher
+  parent: CESpawnPointJobBase
+  name: Preacher
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDChurchPreacher
+  - type: Sprite
+    layers:
+    - state: green
+    - state: church
+
+- type: entity
+  id: KDSpawnPointRecruit
+  parent: CESpawnPointJobBase
+  name: recruit
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDRecruit
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+#Guardsman
+
+- type: entity
+  id: KDSpawnPointSergeant
+  parent: CESpawnPointJobBase
+  name: sergeant
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDSergeant
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+## Miner Brotherhood
+
+# Miner
+
+- type: entity
+  id: KDSpawnPointSmelter
+  parent: CESpawnPointJobBase
+  name: smelter
+  suffix: Кузнец
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDSmelter
+    kd_late_join_role_spawn: true
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+# Court Mage
+
+- type: entity
+  id: KDSpawnPointTaverner
+  parent: CESpawnPointJobBase
+  name: taverner
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDTaverner
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman
+
+# Lumberjack
+
+- type: entity
+  id: KDSpawnPointYeomen
+  parent: CESpawnPointJobBase
+  name: yeomen
+  categories: [Spawner]
+  components:
+  - type: SpawnPoint
+    job_id: KDYeomen
+  - type: Sprite
+    layers:
+    - state: green
+    - state: workman

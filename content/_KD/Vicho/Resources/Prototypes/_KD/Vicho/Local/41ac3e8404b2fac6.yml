@@ -1,0 +1,179 @@
+# Оригинальные записи KingdomDream
+
+- type: npcFaction
+  id: CP14Boar
+  feared:
+    - CP14AggressiveAnimals
+    - CP14Monster
+    - CP14Undead
+    - CP14HostileEveryone
+
+- type: npcFaction
+  id: CP14Monster
+  hostile:
+  - CP14Adventurers
+  - CP14HostileEveryone
+  - CP14AggressiveAnimals
+  - KDRtsTrotski
+  - CP14Cat
+  - CP14Rodent
+  - CP14Boar
+
+- type: npcFaction
+  id: CP14Neutrals
+  timid: true
+
+# Predators that a scavenger or a feral cat should back away from. Not timid: a cat only runs
+# from things that can actually eat it, and happily goes for a rat on the way home.
+
+- type: npcFaction
+  id: CP14Fishies
+  hostile:
+  - CP14Adventurers
+  - CP14HostileEveryone
+  - CP14AggressiveAnimals
+  - CP14Insects
+  - CP14Undead
+
+- type: npcFaction
+  id: CP14PeacefulAnimals
+  timid: true
+
+- type: npcFaction
+  id: CP14Rodent
+  timid: true
+
+- type: npcFaction
+  id: CP14AggressiveAnimals
+  hostile:
+  - CP14Adventurers
+  - CP14Undead
+  - CP14PeacefulAnimals
+  - CP14Monster
+  - KDRtsTrotski
+  - CP14Slimes
+  - CP14HostileEveryone
+  - CP14Fishies
+  - CP14Cat
+  - CP14Rodent
+  - CP14Boar
+
+- type: npcFaction
+  id: CP14Undead
+  hostile:
+  - CP14Adventurers
+  - CP14HostileEveryone
+  - CP14PeacefulAnimals
+  - CP14AggressiveAnimals
+  - CP14Fishies
+  - CP14Cat
+  - CP14Rodent
+  - CP14Boar
+
+# Rabbits, sheep, snails and pigs. timid means they are afraid of anything they are not
+# friendly with, so a rabbit bolts from a person, a cat and a wolf alike, but not from another
+# rabbit. This does not make them hostile: fear and fighting are independent.
+
+- type: npcFaction
+  id: CP14HostileEveryone
+  hostile:
+  - CP14Adventurers
+  - CP14Undead
+  - CP14PeacefulAnimals
+  - CP14AggressiveAnimals
+  - CP14Monster
+  - KDRtsTrotski
+  - CP14Slimes
+  - CP14Fishies
+  - CP14Cat
+  - CP14Rodent
+  - CP14Boar
+
+- type: npcFaction
+  id: CP14Cat
+  hostile:
+    - CP14Rodent
+    - CP14Fishies
+  feared:
+    - CP14AggressiveAnimals
+    - CP14Monster
+    - CP14HostileEveryone
+
+# The boar is the aggressive half of the pig family. It inherits nothing from CP14PeacefulAnimals
+# so that it keeps its ferocity: it will gore whoever provokes it, and only bolts from predators
+# that outclass it. Listed as hostile by the same factions that hunt CP14PeacefulAnimals so the
+# predator/prey relationships the rest of the pack relies on are unchanged.
+
+- type: npcFaction
+  id: CP14Adventurers #TODO - Change name to some lore-related
+  hostile:
+  - CP14AggressiveAnimals
+  - CP14Undead
+  - CP14HostileEveryone
+  - CP14Monster
+  - CP14Insects
+  - CP14Slimes
+  - CP14Fishies
+  - CP14Boar
+  - KDQueen
+
+- type: npcFaction
+  id: KDRtsTrotski
+  hostile:
+  - CP14Monster
+  - CP14AggressiveAnimals
+  - CP14HostileEveryone
+  - Zombie
+  - SimpleHostile
+  - SimpleNeutral
+  - Dragon
+  - AllHostile
+  - KDRtsTrotskiRed
+
+# PvP RTS guests. The two sides fight each other, both sides also shoot at
+# hostile creatures. Only the red side is hostile to the regular Trotski raids.
+
+- type: npcFaction
+  id: CP14Insects
+  hostile:
+  - CP14Adventurers
+  - CP14AggressiveAnimals
+  - CP14Fishies
+
+- type: npcFaction
+  id: CP14Slimes
+  hostile:
+  - CP14Adventurers
+  - CP14HostileEveryone
+  - CP14AggressiveAnimals
+  - CP14Cat
+  - CP14Rodent
+
+- type: npcFaction
+  id: KDRtsTrotskiRed
+  hostile:
+  - KDRtsTrotskiBlue
+  - KDRtsTrotski
+  - CP14Monster
+  - CP14AggressiveAnimals
+  - CP14HostileEveryone
+  - CP14Undead
+  - Zombie
+  - SimpleHostile
+  - SimpleNeutral
+  - Dragon
+  - AllHostile
+
+- type: npcFaction
+  id: KDRtsTrotskiBlue
+  hostile:
+  - KDRtsTrotskiRed
+  - CP14Monster
+  - CP14AggressiveAnimals
+  - CP14HostileEveryone
+  - CP14Undead
+  - Zombie
+  - SimpleHostile
+  - SimpleNeutral
+  - Dragon
+  - AllHostile

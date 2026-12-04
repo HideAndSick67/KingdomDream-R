@@ -1,0 +1,53 @@
+# Оригинальные записи KingdomDream
+
+- type: weather
+  id: CERain
+  temperatureDelta: -5
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: rain
+  sound:
+    collection: Rain
+    params:
+      loop: true
+      volume: -6
+  effects:
+  - type: Puddle
+    chance: 0.6
+    intervalSeconds: 40
+    amount: 4
+    tilesPerEffect: 1600
+    maxAmount: 60
+    reagent: Water
+    quantity: 3
+    minQuantity: 2
+    maxQuantity: 4
+    floodsPuddles: true
+    floodIntervalSeconds: 15
+    maxPuddleVolume: 8
+
+- type: weather
+  id: CEStorm
+  temperatureDelta: -9
+  sprite:
+    sprite: /Textures/_CE/Effects/weather.rsi
+    state: storm
+  sound:
+    path: /Audio/Effects/Weather/rain_heavy.ogg
+    params:
+      loop: true
+      volume: -6
+  effects:
+  - type: Puddle
+    chance: 0.85
+    intervalSeconds: 30
+    amount: 6
+    tilesPerEffect: 1000
+    maxAmount: 80
+    reagent: Water
+    quantity: 4
+    minQuantity: 3
+    maxQuantity: 6
+    floodsPuddles: true
+    floodIntervalSeconds: 15
+    maxPuddleVolume: 12

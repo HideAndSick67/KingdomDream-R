@@ -1,0 +1,19 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  parent: DrinkBottlePlasticBaseFull
+  id: DrinkBottlePlasticSmallBaseFull
+  components:
+  - type: Item
+    size: Small
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+  - type: Sprite
+    sprite: Objects/Consumable/Drinks/waterbottle.rsi # fallback
+  - type: FitsInDispenser
+    solution: drink
+
+# Empty

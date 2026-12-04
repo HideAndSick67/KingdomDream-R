@@ -1,0 +1,36 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: KDClothingShirtAdelDress
+  name: Adel Dress
+  description: Mysterious merchants, who had not been seen for hundreds of years, wore exactly this type of clothing.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Shirt/adel.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Shirt/adel.rsi
+    slots:
+    - shirt
+  - type: Armor
+    modifiers:
+      coefficients:
+        Heat: 0.40
+        Cold: 0.40
+        Shock: 0.40
+  - type: StaminaResistance
+    damageCoefficient: 0.70
+  - type: KDEnchantmentLimit
+    maxEnchantments: 2
+  - type: KDEnchantment
+    enchantments:
+    - trigger: OnEquip
+      effect:
+        !type:KDEnchantManaRegenEffect
+        value: 3
+        isPercentage: false
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+      Energia: 4
+      Magic: 6

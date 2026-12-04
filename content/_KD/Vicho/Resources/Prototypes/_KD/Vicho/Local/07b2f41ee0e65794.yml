@@ -1,0 +1,6 @@
+# Оригинальные записи KingdomDream
+
+- type: shader
+  id: Viewcone
+  kind: source
+  path: "/Textures/_KD/Shaders/viewcone.swsl"

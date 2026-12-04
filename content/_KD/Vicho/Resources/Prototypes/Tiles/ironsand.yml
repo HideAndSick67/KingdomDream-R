@@ -1,0 +1,60 @@
+# SS14 baseline + KingdomDream: Prototypes/Tiles/ironsand.yml
+
+- type: tile
+  id: FloorAsteroidIronsandBorderless
+  name: tiles-asteroid-ironsand-borderless
+  sprite: /Textures/Tiles/Asteroid/ironsand.png
+  variants: 15
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: FloorAsteroidIronsand
+  parent: FloorAsteroidIronsandBorderless
+  name: tiles-asteroid-ironsand
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/Tiles/Asteroid/iron_single_edge.png
+    NorthEast: /Textures/Tiles/Asteroid/iron_single_edge.png
+    NorthWest: /Textures/Tiles/Asteroid/iron_single_edge.png
+    SouthWest: /Textures/Tiles/Asteroid/iron_single_edge.png
+    South: /Textures/Tiles/Asteroid/iron_double_edge.png
+    East: /Textures/Tiles/Asteroid/iron_double_edge.png
+    North: /Textures/Tiles/Asteroid/iron_double_edge.png
+    West: /Textures/Tiles/Asteroid/iron_double_edge.png
+
+- type: tile
+  parent: [ BaseStationTile, FloorAsteroidIronsand ]
+  id: FloorAstroIronsand
+  name: tiles-astro-ironsand
+  footstepSounds:
+    collection: FootstepAsteroid
+  itemDrop: FloorTileItemAstroIronsand
+
+- type: tile
+  parent: [ BaseStationTile, FloorAsteroidIronsandBorderless ]
+  id: FloorAstroIronsandBorderless
+  name: tiles-astro-ironsand-borderless
+  footstepSounds:
+    collection: FootstepAsteroid
+  itemDrop: FloorTileItemAstroIronsandBorderless

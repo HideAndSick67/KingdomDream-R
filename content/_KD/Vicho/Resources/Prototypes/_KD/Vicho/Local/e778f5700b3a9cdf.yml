@@ -1,0 +1,25 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyTavernHeadRoom
+  suffix: Tavern Head Room
+  components:
+  - type: CEKey
+    autoGenerateShape: TavernHeadRoom
+
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyTavernStaff
+  suffix: Tavern Staff
+  components:
+  - type: CEKey
+    autoGenerateShape: TavernStaff
+
+- type: entity
+  parent: CEKeyIronBlank
+  id: CEKeyTavernHall
+  suffix: Tavern Hall
+  components:
+  - type: CEKey
+    autoGenerateShape: TavernHall

@@ -1,0 +1,62 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CP14BaseEssence
+  id: CP14EssenceBeast
+  name: bestia
+  components:
+  - type: Sprite
+    color: "#5c3c0f"
+  - type: SolutionContainerManager
+    solutions:
+      essence:
+        maxVol: 1
+        reagents:
+        - ReagentId: CP14EssenceBeast
+          Quantity: 1
+
+- type: entity
+  abstract: true
+  id: CP14BaseEssence
+  categories: [ ForkFiltered ]
+  name: magic essence
+  description: Particles of magical energy polarised into a particular type of magic. Will be gone soon, so try to collect them as soon as possible!
+  components:
+  - type: Clickable
+  - type: Sprite
+    noRot: true
+    drawdepth: Mobs
+    sprite: _CP14/Objects/Specific/Thaumaturgy/essence.rsi
+    layers:
+    - state: small
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 60
+  - type: CanMoveInAir
+  - type: RandomWalk
+    minSpeed: 0.25
+    maxSpeed: 0.75
+  - type: Physics
+    bodyType: Dynamic
+    bodyStatus: InAir
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 20
+        mask:
+        #- ItemMask # CP14 swap ItemMask to Impassable only
+        - Impassable
+        restitution: 0.3  # fite me
+        friction: 0.2
+  - type: ChasingWalk
+    maxChaseRadius: 5
+    minSpeed: 0.5
+    maxSpeed: 1
+    chasingComponent:
+    - type: CP14MagicEssenceAttractor
+  - type: CP14MagicEssence
+
+# Basic 6

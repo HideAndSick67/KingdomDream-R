@@ -1,0 +1,144 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEStoneBlock1
+  parent: BaseItem
+  name: stone block
+  description: A block of cold stone.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    noRot: true
+    sprite: _CE/Objects/Materials/stone.rsi
+    layers:
+      - state: stone
+        map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: CEStone
+    count: 1
+    baseLayer: base
+    layerStates:
+    - stone
+    - stone_2
+    - stone_3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      CEStone: 10
+  - type: FloorTile
+    placeTileSound:
+      collection: CEDigging #TODO
+      params:
+        variation: 0.03
+        volume: 2
+    outputs:
+      - CECobblestone
+      - CEStone
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Earth: 1
+  # KD edit end
+  # KD: Despawn on ground after 5 minutes
+  - type: KDTimedDespawnOnGround
+    despawnTime: 300
+
+- type: entity
+  id: KDDesert1
+  parent: BaseItem
+  name: desert block
+  description: A block of excellent desert soil.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    noRot: true
+    sprite: _KD/Objects/Materials/desert.rsi
+    layers:
+      - state: desert
+        map: ["base"]
+  - type: FloorTile
+    placeTileSound:
+      collection: CEDigging
+      params:
+        variation: 0.03
+        volume: 2
+    outputs:
+      - CESand
+  - type: Appearance
+  - type: Stack
+    stackType: KDDesert
+    count: 1
+    baseLayer: base
+    layerStates:
+    - desert
+    - desert_2
+    - desert_3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      KDDesert: 10
+  - type: CETemperatureTransformation
+    entries:
+    - temperatureRange: 500, 700
+      transformTo: CEGlassSheet1
+  - type: Temperature
+    currentTemperature: 100
+  - type: InternalTemperature
+    thickness: 0.02
+    area: 0.02
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Earth: 1
+  # KD edit end
+  # KD: Despawn on ground after 5 minutes
+  - type: KDTimedDespawnOnGround
+    despawnTime: 300
+
+- type: entity
+  id: CEDirtBlock1
+  parent: BaseItem
+  name: dirt block
+  description: A block of excellent black soil.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    noRot: true
+    sprite: _CE/Objects/Materials/dirt.rsi
+    layers:
+      - state: dirt
+        map: ["base"]
+  - type: FloorTile
+    placeTileSound:
+      collection: CEDigging
+      params:
+        variation: 0.03
+        volume: 2
+    outputs:
+      - CEDirt
+      - CEDirtSeedbed
+  - type: Appearance
+  - type: Stack
+    stackType: CEDirt
+    count: 1
+    baseLayer: base
+    layerStates:
+    - dirt
+    - dirt_2
+    - dirt_3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      CEDirt: 10
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Earth: 1
+  # KD edit end

@@ -1,0 +1,103 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDGuardCommander
+  setPreference: true
+  name: kd-job-name-guard-commander
+  description: kd-job-desc-guard-commander
+  playTimeTracker: KDJobGuardCommander
+  startingGear: KDGuardCommanderGear
+  icon: KDJobIconGuardCommander
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 3
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 0
+        HarmfulMagic:
+          max: 3
+        PeacefulMagic:
+          max: 1.5
+        Athletic:
+          max: 5
+        Craftsmanship:
+          max: 2
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+    - type: CESalaryCounter
+      salary: 200
+    - type: KDSocialClass
+      socialClass: KDSocialClassMiddleAristocracy
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 10500
+  - !type:DepartmentTimeRequirement
+    department: KDGuard
+    time: 5h
+  - !type:AgeRequirement
+    requiredAge: 25
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDGuardCommanderGear
+  equipment:
+    belt: KDKeyRingGuardCommander
+    pocket1: KDWalletFilledGuardCommander
+    shirt: KDClothingShirtGambeson
+  storage:
+    back:
+    - CEGuidebookImperialLaws
+
+- type: entity
+  id: KDKeyRingGuardCommander
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Storage
+    grid:
+    - 0,0,2,2
+  - type: StorageFill
+    contents:
+    - id: CEKeyCastleGate
+    - id: CEKeyStorage
+    - id: CEKeybeholder
+    - id: CEKeyGuardArmory
+    - id: CEKeyGuardHeadRoom
+    - id: CEKeyGuardHall
+    - id: CEKeyGuardStaff
+
+- type: entity
+  id: KDWalletFilledGuardCommander
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #200cp total
+    - id: CECoinGold1
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

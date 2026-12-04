@@ -1,0 +1,15 @@
+# SS14 baseline + KingdomDream: Prototypes/Tiles/space.yml
+
+- type: tile
+  id: Space
+  name: ce-tiles-space
+  editorHidden: false
+  edgeSpritePriority: 10000
+  friction: 0.2 #CrystallEdge
+  weather: true #CrystallEdge
+  transparent: true #CrystallEdge
+  isSubfloor: true
+  isSpace: true
+  sturdy: false
+  thermalConductivity: 0.4
+  heatCapacity: 700000

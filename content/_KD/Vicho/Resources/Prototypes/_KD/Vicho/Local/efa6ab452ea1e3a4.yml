@@ -1,0 +1,41 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEMachinePartCoalDiffuser1
+  parent: BaseItem
+  name: coal diffuser
+  suffix: 1
+  description: Glass-carbon energy dissipator. Used as a material for mechanical engineering.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _CE/Objects/Materials/machine_parts.rsi
+    layers:
+      - state: coal_diffuser
+        map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: CEMachinePartCoalDiffuser
+    count: 1
+    baseLayer: base
+    layerStates:
+    - coal_diffuser
+    - coal_diffuser_2
+    - coal_diffuser_3
+  - type: StackPrice
+    price: 5 # Coal + Work
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 5
+      CEBrass: 20
+      CEGlass: 10
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Energia: 1
+      Motion: 1
+      Fire: 1
+      Order: 1
+  # KD edit end

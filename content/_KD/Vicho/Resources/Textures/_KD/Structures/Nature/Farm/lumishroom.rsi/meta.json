@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-4.0",
+  "copyright": "grown-1 created by Dinazewwr",
+  "states": [
+    {
+      "name": "grow-1"
+    },
+    {
+      "name": "grow-2"
+    },
+    {
+      "name": "grown-1"
+    }
+  ]
+}

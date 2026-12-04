@@ -1,0 +1,11 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorTavernHeadRoom
+  suffix: Tavern Head Room
+  components:
+  - type: CELock
+    autoGenerateShape: TavernHeadRoom
+  - type: Lock
+    locked: true

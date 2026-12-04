@@ -1,0 +1,54 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: DrinkBase
+  id: KDWoodenCup
+  categories: [ ForkFiltered ]
+  name: wooden cup
+  description: Simple wooden cup for commoners.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Consumable/Drinks/woodencup.rsi
+    scale: 0.65, 0.65
+    layers:
+    - state: woodencup
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: ExaminableSolution
+    solution: drink
+    heldOnly: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    solutionName: drink
+    maxFillLevels: 3
+    fillBaseName: fill-
+    inHandsMaxFillLevels: 1
+    inHandsFillBaseName: -fill-
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 70
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpillBehavior { }
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 3
+  - type: DamageOnHighSpeedImpact
+    minimumSpeed: 2
+    damage:
+      types:
+        Blunt: 3
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 5

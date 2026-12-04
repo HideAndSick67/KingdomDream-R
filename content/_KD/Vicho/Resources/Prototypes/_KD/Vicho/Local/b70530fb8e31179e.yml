@@ -1,0 +1,57 @@
+# Оригинальные записи KingdomDream
+
+- type: meleeSwing
+  id: KDSwingHammerSweep
+  duration: 0.5
+  limbAnimation: KDLimbArmHeavy
+  trail: 0.6
+  trailLength: 0.16
+  offsetAnimation:
+  - time: 0
+    offset: -1, 0.2
+  - time: 0.1
+    offset: -0.2, -1.15
+    easing: QuadIn
+  - time: 0.2
+    offset: 1, -0.2
+    easing: QuadOut
+  - time: 0.24
+    offset: 1.05, 0.2
+    easing: QuadOut
+  - time: 0.46
+    offset: 0.9, 0.3
+  rotationAnimation:
+  - time: 0
+    rotation: -135
+  - time: 0.1
+    rotation: -55
+    easing: QuadIn
+  - time: 0.2
+    rotation: 90
+    easing: QuadOut
+  - time: 0.24
+    rotation: 125
+  - time: 0.46
+    rotation: 145
+  scaleAnimation:
+  - time: 0
+    scale: 1.15, 1.15
+  - time: 0.2
+    scale: 1.05, 1.05
+  - time: 0.34
+    scale: 1, 1
+  colorAnimation:
+  - time: 0.3
+    color: "#ffffff"
+  - time: 0.48
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0.06
+  - time: 0.2
+    offset: 0, -0.2
+    easing: QuadOut
+  - time: 0.44
+    offset: 0, 0
+    easing: QuadInOut

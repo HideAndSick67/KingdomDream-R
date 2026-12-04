@@ -1,0 +1,16 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: CEClothingHeadHuntersHat
+  name: hunter's hat
+  description: A headdress revered by hunters on undead.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Misc/hunter_hat.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Misc/hunter_hat.rsi
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 2
+      Beast: 2

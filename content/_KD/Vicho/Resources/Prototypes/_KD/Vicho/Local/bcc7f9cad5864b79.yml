@@ -1,0 +1,16 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: ClothingOuterWizardBase
+  id: ClothingOuterWizard
+  name: wizard robes
+  description: A bizarre gem-encrusted blue robe that radiates magical energies.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Misc/wizard.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Misc/wizard.rsi
+  - type: Tag
+    tags:
+    - CorgiWearable
+    - WhitelistChameleon

@@ -1,0 +1,13 @@
+ce-book-ui-title = Book
+ce-book-ui-prev = ‹
+ce-book-ui-next = ›
+ce-book-ui-page = Page { $current } / { $total }
+ce-book-ui-spread = { $from }–{ $to } / { $total }
+ce-book-ui-empty-page = Empty page
+ce-book-ui-blank-page = Blank sheet
+ce-book-ui-insert-hint = Click to insert a sheet of paper
+ce-book-ui-eject-hint = Right-click to remove the sheet
+ce-book-ui-eject-tooltip = Remove this sheet from the book
+ce-book-ui-page-empty-tooltip = Page { $page }: click to insert held paper
+ce-book-ui-page-filled-tooltip = Page { $page }: right-click to remove paper
+ce-book-cant-insert = You can't put that in the book.

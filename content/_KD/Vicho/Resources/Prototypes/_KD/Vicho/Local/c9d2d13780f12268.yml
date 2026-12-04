@@ -1,0 +1,21 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: KDClothingHeadCombatHood
+  name: combat hood
+  description: The mark of a professional in his field.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Misc/jagermeister_hat.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Misc/jagermeister_hat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.95
+        Piercing: 0.95
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3

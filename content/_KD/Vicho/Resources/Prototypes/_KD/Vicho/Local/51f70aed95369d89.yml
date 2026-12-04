@@ -1,0 +1,75 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDSmelter
+  setPreference: true
+  name: kd-job-name-smelter
+  description: kd-job-desc-smelter
+  playTimeTracker: KDJobSmelter
+  startingGear: KDSmelterGear
+  icon: KDJobIconSmelter
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 2
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 0
+        Athletic:
+          max: 1.5
+        Craftsmanship:
+          max: 2
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - SmithI
+      - SmithII
+      - KDReading
+      - KDWriting
+    - type: CESalaryCounter
+      salary: 60
+  requirements:
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDSmelterGear
+  equipment:
+    belt: KDKeyRingSmelter
+    pocket1: KDWalletFilledSmelter
+    shirt: CEClothingShirtWhiteCollar
+    pants: CEClothingPantsBrown
+    shoes: CEClothingShoesBlack
+    cloak: CEClothingCloakBlacksmithApron
+
+- type: entity
+  id: KDKeyRingSmelter
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeySmelter
+
+- type: entity
+  id: KDWalletFilledSmelter
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinCopper10
+    - id: CECoinCopper5

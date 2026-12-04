@@ -1,0 +1,127 @@
+# Оригинальные записи KingdomDream
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconAristocrat
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: aristocrat
+  jobName: kd-job-name-aristocrat
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconFlagellant
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: flagellant
+  jobName: kd-job-name-church-flagellant
+
+# Miner Brotherhood
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconGuardCommander
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: guardcommander
+  jobName: kd-job-name-guard-commander
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconGuardsman
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: guardsman
+  jobName: kd-job-name-guardsman
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconInquisitor
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: inquisitor
+  jobName: kd-job-name-church-inquisitor
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconLadyGraal
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: ladygraal
+  jobName: kd-job-name-church-lady
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: CEJobIconMasterMiner
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: masterminer
+  jobName: kd-job-name-masterminer
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: CEJobIconMiner
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: miner
+  jobName: kd-job-name-miner
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconNobleman
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: nobleman
+  jobName: kd-job-name-nobleman
+
+# Civil
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconPilgrim
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: pilgrim
+  jobName: kd-job-name-church-pilgrim
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconPreacher
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: preacher
+  jobName: kd-job-name-church-preacher
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconRecruit
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: recruit
+  jobName: kd-job-name-recruit
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconSergeant
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: sergeant
+  jobName: kd-job-name-sergeant
+
+# Guild
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconSmelter
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: smelter
+  jobName: kd-job-name-smelter
+
+- type: jobIcon
+  parent: CEJobIcon
+  id: KDJobIconTaverner
+  icon:
+    sprite: _KD/Interface/Misc/Icons/job_icons.rsi
+    state: taverner
+  jobName: kd-job-name-taverner

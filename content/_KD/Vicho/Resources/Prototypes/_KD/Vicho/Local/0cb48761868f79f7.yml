@@ -1,0 +1,23 @@
+# Оригинальные записи KingdomDream
+
+- type: reagent
+  id: DirtyWater
+  name: reagent-name-dirty-water
+  parent: BaseDrink
+  desc: reagent-desc-dirty-water
+  physicalDesc: reagent-physical-desc-dirty-water
+  flavor: water
+  color: "#8B7D3C"
+  recognizable: true
+  boilingPoint: 100.0
+  tileReactions:
+  - !type:KDWashBloodTileReaction
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 4
+    Poison:
+      effects:
+      - !type:Vomit
+        probability: 0.5

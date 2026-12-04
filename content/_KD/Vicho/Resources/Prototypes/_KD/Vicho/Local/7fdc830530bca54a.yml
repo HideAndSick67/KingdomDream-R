@@ -1,0 +1,15 @@
+# Оригинальные записи KingdomDream
+
+- type: skill
+  id: HealingFusion
+  skillUiPosition: 3, 2
+  tree: Healing
+  name: kd-skill-fusion-name
+  desc: kd-skill-fusion-desc
+  learnCost: 2
+  icon:
+    sprite: _KD/Objects/Tools/surgical_thread.rsi
+    state: icon
+  effects:
+  - !type:AddAction
+    action: KDActionSpellFusion

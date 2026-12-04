@@ -1,0 +1,80 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CEBaseWindowFrame
+  categories: [ ForkFiltered ]
+  parent: BaseStructure
+  abstract: true
+  description: Provides a nice breeze. The gap looks big enough to climb through.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Window
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+  - type: Icon
+    state: full
+  - type: IconSmooth
+    key: CEwindow
+    base: window
+  - type: PlacementReplacement
+    key: walls
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - HalfWallLayer
+  - type: Appearance
+  - type: Climbable
+
+- type: entity
+  id: CEWindowBase
+  abstract: true
+  parent: Window
+  categories: [ ForkFiltered ]
+  components:
+  - type: CEZPhysics
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    drawdepth: Mobs
+  - type: Icon
+    state: full
+  - type: IconSmooth
+    key: CEwindow
+    base: window
+  - type: CEAutoTilePlacement
+    tile: CEPlanks
+  - type: PlacementReplacement
+    key: walls
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150 #excess damage (nuke?). avoid computational cost of spawning entities.
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: CEZLevelHighGround

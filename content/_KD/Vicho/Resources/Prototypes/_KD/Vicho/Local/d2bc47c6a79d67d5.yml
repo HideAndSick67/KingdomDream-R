@@ -1,0 +1,30 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseItem
+  id: KDLifeCompass
+  name: life compass
+  categories: [ ForkFiltered ]
+  description: A hand-held holy compass. Use it to see every soul wearing a cross.
+  components:
+  - type: Item
+    size: Small
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _KD/Objects/Misc/compass.rsi
+    noRot: true
+    layers:
+    - state: icon
+      map: ["base"]
+    - state: arrow
+      map: ["arrow"]
+      shader: unshaded
+      visible: false
+  - type: KDCompass
+  - type: UserInterface
+    interfaces:
+      enum.KDCompassUiKey.Key:
+        type: KDCompassBoundUserInterface
+  - type: StaticPrice
+    price: 150

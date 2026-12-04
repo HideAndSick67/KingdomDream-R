@@ -1,0 +1,47 @@
+# Оригинальные записи KingdomDream
+
+- type: startingGear
+  id: KDBoblinShamanLoadout
+  equipment:
+    shirt: CEClothingShirtWarriorGarb
+    pants: CEClothingPantsLoincloth
+    back: CEClothingBackBackpack
+    mask: KDClothingMaskShamanMask
+
+- type: startingGear
+  id: KDWildBoblinLoadout
+  equipment:
+    shirt: CEClothingShirtWarriorGarb
+    pants: CEClothingPantsLoincloth
+    back: CEClothingBackBackpack
+    belt: KDClothingBeltQuiverBoblin
+    neck: KDWeaponBoneSpear
+    outerClothing: KDClothingOuterClothingBoneArmor
+  storage:
+    back:
+    - KDBowCombat
+
+- type: entity
+  id: KDClothingMaskShamanMask
+  parent: CEClothingMaskBoneHornedMask
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: KDEnchantment
+    enchantments:
+    - trigger: OnEquip
+      effect:
+        !type:KDEnchantManaRegenEffect
+        value: 1
+        isPercentage: false
+
+# Боблин
+
+- type: entity
+  id: KDClothingBeltQuiverBoblin
+  parent: CEClothingBeltQuiver
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: KDBoneArrow
+      amount: 8

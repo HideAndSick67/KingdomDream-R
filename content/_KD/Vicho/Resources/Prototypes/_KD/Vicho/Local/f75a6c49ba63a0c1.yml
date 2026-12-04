@@ -1,0 +1,43 @@
+# Оригинальные записи KingdomDream
+
+- type: skillTree
+  id: Healing
+  name: kd-skill-tree-healing-name
+  desc: kd-skill-tree-healing-desc
+  skillType: PeacefulMagic
+  color: "#51cf72"
+
+- type: skillTree
+  id: Electromancy
+  name: kd-skill-tree-electromancy-name
+  desc: kd-skill-tree-electromancy-desc
+  skillType: HarmfulMagic
+  color: "#e8ff4c"
+
+- type: skillTree
+  id: Hydrosophistry
+  name: kd-skill-tree-hydrosophistry-name
+  desc: kd-skill-tree-hydrosophistry-desc
+  skillType: HarmfulMagic
+  color: "#1554a1"
+
+- type: skillTree
+  id: Illusion
+  name: kd-skill-tree-illusion-name
+  desc: kd-skill-tree-illusion-desc
+  skillType: PeacefulMagic
+  color: "#f55faf"
+
+- type: skillTree
+  id: Metamagic
+  name: kd-skill-tree-metamagic-name
+  desc: kd-skill-tree-metamagic-desc
+  skillType: PeacefulMagic
+  color: "#56e5f5"
+
+- type: skillTree
+  id: Pyrokinetic
+  name: kd-skill-tree-pyrokinetic-name
+  desc: kd-skill-tree-pyrokinetic-desc
+  skillType: HarmfulMagic
+  color: "#d6933c"

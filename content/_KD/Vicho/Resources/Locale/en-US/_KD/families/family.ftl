@@ -1,0 +1,67 @@
+kd-family-role-Head = Head of the family
+kd-family-role-Heir = Heir
+kd-family-role-Member = Family member
+
+kd-family-kinship-None = Not a relative
+kd-family-kinship-Self = You
+kd-family-kinship-Husband = Husband
+kd-family-kinship-Wife = Wife
+kd-family-kinship-Spouse = Spouse
+kd-family-kinship-Father = Father
+kd-family-kinship-Mother = Mother
+kd-family-kinship-Parent = Parent
+kd-family-kinship-Son = Son
+kd-family-kinship-Daughter = Daughter
+kd-family-kinship-Child = Child
+kd-family-kinship-Brother = Brother
+kd-family-kinship-Sister = Sister
+kd-family-kinship-Sibling = Sibling
+kd-family-kinship-Grandfather = Grandfather
+kd-family-kinship-Grandmother = Grandmother
+kd-family-kinship-Grandparent = Grandparent
+kd-family-kinship-Grandson = Grandson
+kd-family-kinship-Granddaughter = Granddaughter
+kd-family-kinship-Grandchild = Grandchild
+kd-family-kinship-GreatGrandfather = Great-grandfather
+kd-family-kinship-GreatGrandmother = Great-grandmother
+kd-family-kinship-GreatGrandparent = Great-grandparent
+kd-family-kinship-GreatGrandson = Great-grandson
+kd-family-kinship-GreatGranddaughter = Great-granddaughter
+kd-family-kinship-GreatGrandchild = Great-grandchild
+kd-family-kinship-Uncle = Uncle
+kd-family-kinship-Aunt = Aunt
+kd-family-kinship-Nephew = Nephew
+kd-family-kinship-Niece = Niece
+kd-family-kinship-Cousin = Cousin
+kd-family-kinship-MaleCousin = Male cousin
+kd-family-kinship-FemaleCousin = Female cousin
+kd-family-kinship-FatherInLaw = Father-in-law
+kd-family-kinship-MotherInLaw = Mother-in-law
+kd-family-kinship-WifeFather = Wife's father
+kd-family-kinship-WifeMother = Mother-in-law (wife's mother)
+kd-family-kinship-HusbandFather = Father-in-law (husband's father)
+kd-family-kinship-HusbandMother = Mother-in-law (husband's mother)
+kd-family-kinship-SonInLaw = Son-in-law
+kd-family-kinship-DaughterInLaw = Daughter-in-law
+kd-family-kinship-BrotherInLaw = Brother-in-law
+kd-family-kinship-SisterInLaw = Sister-in-law
+kd-family-kinship-HusbandBrother = Brother-in-law (husband's brother)
+kd-family-kinship-HusbandSister = Sister-in-law (husband's sister)
+kd-family-kinship-WifeBrother = Brother-in-law (wife's brother)
+kd-family-kinship-WifeSister = Sister-in-law (wife's sister)
+kd-family-kinship-CoBrotherInLaw = Co-brother-in-law
+kd-family-kinship-SisterHusband = Brother-in-law (sister's husband)
+kd-family-kinship-BrotherWife = Sister-in-law (brother's wife)
+kd-family-kinship-StepFather = Stepfather
+kd-family-kinship-StepMother = Stepmother
+kd-family-kinship-StepSon = Stepson
+kd-family-kinship-StepDaughter = Stepdaughter
+kd-family-kinship-StepBrother = Stepbrother
+kd-family-kinship-StepSister = Stepsister
+kd-family-kinship-Relative = Relative
+kd-family-kinship-FemaleRelative = Female relative
+
+kd-family-roundstart-chat = [font size=14][color=#e6b8d0][bold]Your family:[/bold][/color]{$members}[/font]
+kd-family-roundstart-hint = [font size=14]You can view more details in the "U" menu — memory.[/font]
+kd-family-roundstart-member = - [bold]{$name}[/bold] {$surname} / {$familyRole} / {$job}
+kd-family-examine-relation = This is your [color=#ff8cbf][bold]{ $relation }[/bold][/color].

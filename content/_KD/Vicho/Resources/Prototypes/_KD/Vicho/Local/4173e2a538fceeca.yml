@@ -1,0 +1,33 @@
+# Оригинальные записи KingdomDream
+
+- type: soundCollection
+  id: CP14Dinosaurs
+  files:
+  - /Audio/_KD/Animals/dino1.ogg
+  - /Audio/_KD/Animals/dino2.ogg
+  - /Audio/_KD/Animals/dino3.ogg
+
+- type: soundCollection
+  id: CP14Fairy
+  files:
+  - /Audio/_KD/Animals/fairy1.ogg
+  - /Audio/_KD/Animals/fairy2.ogg
+  - /Audio/_KD/Animals/fairy3.ogg
+  - /Audio/_KD/Animals/fairy4.ogg
+  - /Audio/_KD/Animals/fairy5.ogg
+  - /Audio/_KD/Animals/fairy6.ogg
+
+- type: soundCollection
+  id: CP14Frog
+  files:
+  - /Audio/_KD/Animals/frog1.ogg
+  - /Audio/_KD/Animals/frog2.ogg
+  - /Audio/_KD/Animals/frog3.ogg
+
+- type: soundCollection
+  id: CP14Flem
+  files:
+  - /Audio/_KD/Animals/flem1.ogg
+  - /Audio/_KD/Animals/flem2.ogg
+  - /Audio/_KD/Animals/flem3.ogg
+  - /Audio/_KD/Effects/bubbles.ogg

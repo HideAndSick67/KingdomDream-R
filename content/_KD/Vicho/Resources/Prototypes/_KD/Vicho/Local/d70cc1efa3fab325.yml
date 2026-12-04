@@ -1,0 +1,64 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDJester
+  setPreference: true
+  name: kd-job-name-jester
+  description: kd-job-desc-jester
+  playTimeTracker: KDJobJester
+  startingGear: KDJesterGear
+  icon: CEJobIconTownfolk
+  canBeAntag: true
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 1
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        PeacefulMagic:
+          max: 1.5
+        Athletic:
+          max: 1.5
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+    - type: CESalaryCounter
+      salary: 30
+
+- type: startingGear
+  id: KDJesterGear
+  equipment:
+    belt: KDKeyRingJester
+    pocket1: KDWalletFilledJester
+    shirt: CEClothingShirtJestersAttire
+    pants: CEClothingPantsJesters
+    shoes: CEClothingShoesBlack
+    head: CEClothingHeadJestersCap
+
+- type: entity
+  id: KDKeyRingJester
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyJester
+
+- type: entity
+  id: KDWalletFilledJester
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinCopper10
+    - id: CECoinCopper5
+    - id: CECoinCopper1

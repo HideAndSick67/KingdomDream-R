@@ -1,0 +1,151 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEDrinkBottleBase
+  id: CEBottleRum
+  name: rum bottle
+  description: Tropical spirit with notes of caramel and exotic adventure.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Drinks/Bottles/rum.rsi
+    layers:
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon
+    - state: stopper
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Rum
+          Quantity: 100
+  - type: RandomMetadata
+    nameSegments:
+    - CENamesRumState
+    - CENamesRumBrand
+    nameFormat: ce-rum-name-format
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Life: 2
+      Poison: 2
+  # KD edit end
+
+# Syrups
+
+- type: entity
+  parent: CEDrinkBottleBase
+  id: CEBottleVodka
+  name: vodka bottle
+  description: Pure crystalline spirits for the refined palate.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Drinks/Bottles/vodka.rsi
+    layers:
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon
+    - state: stopper
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Vodka
+          Quantity: 100
+  - type: RandomMetadata
+    nameSegments:
+    - CENamesVodkaState
+    - CENamesVodkaBrand
+    nameFormat: ce-vodka-name-format
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Life: 2
+      Poison: 3
+  # KD edit end
+
+- type: entity
+  parent: CEDrinkBottleBase
+  id: CEBottleWhiskey
+  name: whiskey bottle
+  description: A strong drink for strong people.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _CE/Objects/Consumable/Drinks/Bottles/whiskey.rsi
+    layers:
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon
+    - state: stopper
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Whiskey
+          Quantity: 100
+  - type: RandomMetadata
+    nameSegments:
+    - CENamesWhiskeyState
+    - CENamesWhiskeyBrand
+    nameFormat: ce-whiskey-name-format
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Life: 2
+      Poison: 1
+  # KD edit end
+
+- type: entity
+  parent: CEDrinkBottleBase
+  id: CEBottleWine
+  name: wine bottle
+  description: A bouquet of scents from the last century.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Drinks/Bottles/wine.rsi
+    layers:
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon
+      map: ["random"]
+    - state: stopper
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: RandomSprite
+    available:
+      - random:
+          icon: ""
+          icon2: ""
+          icon3: ""
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Wine
+          Quantity: 100
+  - type: RandomMetadata
+    nameSegments:
+    - CENamesWineState
+    - CENamesWineBrand
+    nameFormat: ce-wine-name-format
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Life: 3
+      Poison: 1
+  # KD edit end

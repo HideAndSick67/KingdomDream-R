@@ -1,0 +1,32 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  name: ground sage
+  parent: BaseItem
+  id: CEGroundSage
+  description: Ground and dried sage root as it turns out is an excellent substitute for tobacco.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: THC
+          Quantity: 8
+        - ReagentId: Happiness
+          Quantity: 2
+  - type: Sprite
+    sprite: _CE/Objects/Misc/reagent_fillings.rsi
+    state: sage_powder
+  - type: Tag
+    tags:
+      - Smokable
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Earth: 1
+      Poison: 3
+      Chaos: 1
+  # KD edit end

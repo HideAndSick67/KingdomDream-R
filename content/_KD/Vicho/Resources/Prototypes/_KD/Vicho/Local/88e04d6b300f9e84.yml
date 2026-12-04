@@ -1,0 +1,56 @@
+# Оригинальные записи KingdomDream
+
+- type: startingGear
+  id: CP14MobUndeadEasy1
+  equipment:
+    shirt: CEClothingShirtBlack
+    pants: CEClothingPantsTrouserDarkBlue
+    belt: CP14WalletFilledLootT1
+
+- type: startingGear
+  id: CP14MobUndeadEasy2
+  equipment:
+    head: CEClothingHeadMetalHeadband
+    pants: CEClothingPantsLoincloth
+
+- type: startingGear
+  id: CP14MobUndeadEasy3
+  equipment:
+    pants: CEClothingPantsTrouserDarkBlue
+    shoes: CEClothingShoesSandals
+    mask: CEClothingMaskSinner
+
+- type: startingGear
+  id: CP14MobUndeadEasy4
+  equipment:
+    cloak: CEClothingCloakVampireWhite
+    pants: CEClothingPantsGreen
+
+- type: startingGear
+  id: CP14MobUndeadEasy5
+  equipment:
+    pants: CEClothingPantsBrown
+    outerClothing: CEClothingOuterClothingBrownVest1
+    belt: CP14WalletFilledLootT1
+
+- type: entity
+  id: CP14WalletFilledLootT1
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinGold1
+      prob: 0.001
+      orGroup: ZombieLootT1
+    - id: CECoinSilver5
+      prob: 0.1
+      orGroup: ZombieLootT1
+    - id: CECoinSilver1
+      prob: 0.3
+      orGroup: ZombieLootT1
+    - id: CECoinCopper5
+      prob: 0.6
+      orGroup: ZombieLootT1
+    - id: CECoinCopper1
+      orGroup: ZombieLootT1

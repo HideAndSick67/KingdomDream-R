@@ -1,0 +1,21 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseAction
+  id: ActionStartFishing
+  name: Throw fishing lure
+  description: Throw lure from the fishing rod to catch something!
+  components:
+  - type: Action
+    icon:
+      sprite: _KD/Objects/Specific/Fishing/fishing_lure.rsi
+      state: icon
+    sound:
+      path: /Audio/_KD/Items/Fishing/fishing_rod_cast.ogg
+    itemIconStyle: BigAction
+    useDelay: 2.5
+  - type: TargetAction
+    range: 15
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:ThrowFishingLureActionEvent

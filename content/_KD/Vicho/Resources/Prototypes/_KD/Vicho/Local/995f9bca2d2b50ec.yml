@@ -1,0 +1,21 @@
+# Оригинальные записи KingdomDream
+
+- type: tradingFaction
+  id: DwarfMiners
+  color: "#76503c"
+  name: ce-trade-faction-dwarf-mining
+
+- type: tradingFaction
+  id: HomeDecor
+  color: "#749a94"
+  name: ce-trade-faction-home-decor
+
+- type: tradingFaction
+  id: Horticulture
+  color: "#3cb371"
+  name: ce-trade-faction-horticulture
+
+- type: tradingFaction
+  id: Tailors
+  color: "#75b3bb"
+  name: ce-trade-faction-tailors

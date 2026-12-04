@@ -1,0 +1,61 @@
+kd-screenwriter-window-title = Scene Screenwriter
+kd-screenwriter-window-no-writer = No screenwriter has been picked for this scene.
+kd-screenwriter-window-writer = Screenwriter: {$name}
+kd-screenwriter-window-assistants = Assistants: {$names}
+kd-screenwriter-window-mode = Selection mode: {$mode}
+kd-screenwriter-window-ready-header = Ready to become screenwriter
+kd-screenwriter-window-ready-empty = Nobody has raised a hand.
+kd-screenwriter-window-lower-hand = Lower hand
+
+kd-screenwriter-mode-disabled = Disabled
+kd-screenwriter-mode-vote = Vote
+kd-screenwriter-mode-handraise = Raise hand
+kd-screenwriter-mode-hostpick = Host pick
+
+kd-screenwriter-window-script-header = Script
+kd-screenwriter-window-script-empty = No script has been written yet.
+kd-screenwriter-window-picture-header = Scene picture
+kd-screenwriter-window-picture-empty = No picture uploaded.
+
+kd-screenwriter-window-admin-header = Scene management
+kd-screenwriter-round-host-only = During a round, only the host can replace the screenwriter.
+kd-screenwriter-window-start-vote = Start vote
+kd-screenwriter-window-raise-hand = Raise hand
+kd-screenwriter-window-candidates = Candidates (adminwho):
+kd-screenwriter-window-candidates-round = Players (replace screenwriter):
+kd-screenwriter-window-pick = Pick
+kd-screenwriter-window-change-writer = Replace screenwriter
+kd-screenwriter-window-add-assistant = + Assistant
+kd-screenwriter-window-remove-assistant = − Assistant
+kd-screenwriter-window-add-exception = + Exception
+kd-screenwriter-window-remove-exception = − Exception
+kd-screenwriter-window-edit-script = Script editor
+kd-screenwriter-window-save-script = Save script
+kd-screenwriter-window-upload-image = Upload picture from computer
+kd-screenwriter-window-image-invalid-hint = PNG, GIF or WebP, up to {$max} KB
+kd-screenwriter-window-clear = Clear screenwriter
+kd-screenwriter-window-change-vote = Re-vote the screenwriter
+kd-screenwriter-window-resign = Step down as screenwriter
+kd-screenwriter-round-change-hint = During the round the screenwriter can be changed by vote, replaced manually by the host, or the screenwriter can step down.
+
+kd-screenwriter-mode-host-only = Only the host can change the screenwriter selection mode.
+kd-screenwriter-vote-title = Screenwriter vote
+kd-screenwriter-announce-mode = Screenwriter selection mode: {$mode}
+kd-screenwriter-announce-vote = Screenwriter by vote: {$name}
+kd-screenwriter-announce-tie = The vote ended in a tie, no screenwriter was picked.
+kd-screenwriter-announce-host-change = The host replaced the screenwriter during the round: {$name}
+kd-screenwriter-announce-resign = Screenwriter {$name} has stepped down.
+kd-screenwriter-no-candidates = There are no candidates in the adminwho list.
+kd-screenwriter-image-invalid = Could not upload the picture. Use PNG, GIF or WebP up to {$max} KB.
+kd-screenwriter-admin-title = Screenwriter
+kd-screenwriter-assistant-admin-title = Screenwriter Assistant
+
+kd-players-window-title = Players and Roles
+kd-players-window-map = Map: {$map}
+kd-players-window-roles-header = Roles on this map
+kd-players-window-no-roles = No roles are configured for the selected map.
+kd-players-window-role = {$role}
+kd-players-window-nobody = Nobody picked this role
+kd-players-window-player = • {$player}
+kd-players-window-character = Character: {$character}
+kd-players-unknown-map = No map selected

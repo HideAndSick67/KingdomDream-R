@@ -1,0 +1,31 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDChainmail1
+  parent: BaseItem
+  name: chainmail
+  description: A heavy, slightly green, piece of refined copper
+  suffix: 1
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _KD/Objects/Materials/chainmail.rsi
+    layers:
+      - state: chainmail
+        map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: KDChainmailStack
+    count: 1
+#    baseLayer: base
+#    layerStates:
+#    - chainmail
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      KDCopper: 10
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1

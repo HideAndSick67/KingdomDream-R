@@ -1,0 +1,56 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponSkimitarIron
+  parent: KDBaseWeaponSkimitar
+  name: iron skimitar
+  description: A finely crafted skimitar favored by Bafamir carcats.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Skimitar/iron.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 10
+      CEIron: 20
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDBaseWeaponSkimitar
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    resetOnHandSelected: false
+    attackRate: 1.5
+    range: 1.2
+    angle: 60
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Slash: 15
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: KDComboBonusMeleeDamage
+    bonusDamage:
+      types:
+        Piercing: 10
+  - type: Clothing
+    slots:
+    - neck
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: Tag
+    tags:
+    - Knife
+  - type: GrabBlockingWeapon

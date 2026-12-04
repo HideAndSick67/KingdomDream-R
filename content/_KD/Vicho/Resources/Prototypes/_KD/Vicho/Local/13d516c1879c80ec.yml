@@ -1,0 +1,49 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtWhite
+  name: white shirt
+  description: A clean and classic white shirt suitable for formal occasions.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Shirt/white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Shirt/white.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtWhiteCollar
+  name: white shirt with collar
+  description: A professional white shirt featuring a prominent collar design.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Shirt/white_collar.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Shirt/white_collar.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end
+
+- type: entity
+  parent: CEClothingShirtBase
+  id: CEClothingShirtYellowCollar
+  name: yellow shirt with collar
+  description: A vibrant yellow shirt featuring an elegant collar design.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Shirt/Shirt/yellow_collar.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Shirt/Shirt/yellow_collar.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end

@@ -1,0 +1,50 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14WorkbenchFurnace
+  parent:
+  - CEBaseWorkbench
+  name: melting furnace
+  description: A red-hot stone construction that allows ores to be smelted into pure metal
+  components:
+  - type: Sprite
+    snapCardinals: false
+    drawdepth: Mobs
+    sprite: _CP14/Structures/furnace.rsi
+    layers:
+    - state: base
+    - state: fire
+      shader: unshaded
+  - type: Icon
+    sprite: _CP14/Structures/furnace.rsi
+    state: base
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PointLight
+    color: "#99411f"
+    radius: 2
+    energy: 2
+  - type: CEWorkbench
+    workbenchRadius: 0.5
+    craftSound:
+      path: /Audio/_CE/Effects/furnace_start.ogg
+      params:
+        variation: 0.05
+    recipeTags:
+    - CERecipeMeltingFurnace
+  - type: EntityHeater
+    Power: 45
+    Range: 4.0
+    HeatPerSecond: true

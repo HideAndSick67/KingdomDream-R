@@ -1,0 +1,67 @@
+kd-family-role-Head = Глава семьи
+kd-family-role-Heir = Наследник
+kd-family-role-Member = Член семьи
+
+kd-family-kinship-None = Не родственник
+kd-family-kinship-Self = Вы
+kd-family-kinship-Husband = Муж
+kd-family-kinship-Wife = Жена
+kd-family-kinship-Spouse = Супруг(а)
+kd-family-kinship-Father = Отец
+kd-family-kinship-Mother = Мать
+kd-family-kinship-Parent = Родитель
+kd-family-kinship-Son = Сын
+kd-family-kinship-Daughter = Дочь
+kd-family-kinship-Child = Ребёнок
+kd-family-kinship-Brother = Брат
+kd-family-kinship-Sister = Сестра
+kd-family-kinship-Sibling = Брат или сестра
+kd-family-kinship-Grandfather = Дедушка
+kd-family-kinship-Grandmother = Бабушка
+kd-family-kinship-Grandparent = Бабушка или дедушка
+kd-family-kinship-Grandson = Внук
+kd-family-kinship-Granddaughter = Внучка
+kd-family-kinship-Grandchild = Внук или внучка
+kd-family-kinship-GreatGrandfather = Прадедушка
+kd-family-kinship-GreatGrandmother = Прабабушка
+kd-family-kinship-GreatGrandparent = Прабабушка или прадедушка
+kd-family-kinship-GreatGrandson = Правнук
+kd-family-kinship-GreatGranddaughter = Правнучка
+kd-family-kinship-GreatGrandchild = Правнук или правнучка
+kd-family-kinship-Uncle = Дядя
+kd-family-kinship-Aunt = Тётя
+kd-family-kinship-Nephew = Племянник
+kd-family-kinship-Niece = Племянница
+kd-family-kinship-Cousin = Кузен или кузина
+kd-family-kinship-MaleCousin = Кузен
+kd-family-kinship-FemaleCousin = Кузина
+kd-family-kinship-FatherInLaw = Отец супруга
+kd-family-kinship-MotherInLaw = Мать супруга
+kd-family-kinship-WifeFather = Тесть
+kd-family-kinship-WifeMother = Тёща
+kd-family-kinship-HusbandFather = Свёкор
+kd-family-kinship-HusbandMother = Свекровь
+kd-family-kinship-SonInLaw = Зять
+kd-family-kinship-DaughterInLaw = Невестка
+kd-family-kinship-BrotherInLaw = Брат супруга
+kd-family-kinship-SisterInLaw = Сестра супруга
+kd-family-kinship-HusbandBrother = Деверь
+kd-family-kinship-HusbandSister = Золовка
+kd-family-kinship-WifeBrother = Шурин
+kd-family-kinship-WifeSister = Свояченица
+kd-family-kinship-CoBrotherInLaw = Свояк
+kd-family-kinship-SisterHusband = Муж сестры
+kd-family-kinship-BrotherWife = Жена брата
+kd-family-kinship-StepFather = Отчим
+kd-family-kinship-StepMother = Мачеха
+kd-family-kinship-StepSon = Пасынок
+kd-family-kinship-StepDaughter = Падчерица
+kd-family-kinship-StepBrother = Сводный брат
+kd-family-kinship-StepSister = Сводная сестра
+kd-family-kinship-Relative = Родственник
+kd-family-kinship-FemaleRelative = Родственница
+
+kd-family-roundstart-chat = [font size=14][color=#e6b8d0][bold]Ваша семья:[/bold][/color]{$members}[/font]
+kd-family-roundstart-hint = [font size=14]Вы можете посмотреть подробнее в меню "U" - память.[/font]
+kd-family-roundstart-member = - [bold]{$name}[/bold] {$surname} / {$familyRole} / {$job}
+kd-family-examine-relation = Это [color=#ff8cbf][bold]{ $relation }[/bold][/color].

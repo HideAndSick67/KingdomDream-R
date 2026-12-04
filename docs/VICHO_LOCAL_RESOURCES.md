@@ -1,8 +1,11 @@
-# Локальный оверлей Vicho
+# Vicho resources
 
-Все пять карт Vicho уже лежат в этом репозитории. Часть оригинальных
-прототипов, текстур и звуков не входит в публичную ветку. Собирайте их локально
-из копии KingdomDream, к которой у вас уже есть доступ.
+The bundled Vicho resources are at content/_KD/Vicho/Resources and load
+automatically. ASTRO_KD_RESOURCES is optional and can override the bundled
+resources. The standard Space Station 14 resource setup is still required.
+The original maps are in Resources/Maps/_KD/Vicho.
+
+## Rebuilding an optional local overlay
 
 1. Подготовьте чистую рабочую копию KingdomDream на ревизии
    `bb84097c31a1bab3c6d1712fb9aab865ca1e56c4`.

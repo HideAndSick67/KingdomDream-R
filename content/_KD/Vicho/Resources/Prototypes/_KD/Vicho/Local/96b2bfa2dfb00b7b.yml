@@ -1,0 +1,45 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDClothingShirtGambeson
+  parent: CEClothingShirtBase
+  name: Gambeson
+  description: Light armour plate on the chest, little protection, little heaviness.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Shirt/gambeson.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Shirt/gambeson.rsi
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Torso: 0.25
+        Groin: 0.25
+        LeftArm: 0.25
+        RightArm: 0.25
+        LeftLeg: 0.25
+        RightLeg: 0.25
+      Puncture:
+        Torso: 0.10
+        Groin: 0.10
+        LeftArm: 0.10
+        RightArm: 0.10
+        LeftLeg: 0.10
+        RightLeg: 0.10
+      Blunt:
+        Torso: 0.15
+        Groin: 0.15
+        LeftArm: 0.15
+        RightArm: 0.15
+        LeftLeg: 0.15
+        RightLeg: 0.15
+  - type: StaminaResistance
+    damageCoefficient: 0.90
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.5
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3

@@ -1,0 +1,39 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: [BaseItem, BaseMagicalContraband]
+  id: KDObservingOrb
+  name: observing orb
+  description: A blue crystal orb that consumes magical energy to reveal and observe those marked by a cross.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/pondering_orb.rsi
+    layers:
+    - state: icon
+      shader: unshaded
+  - type: Item
+    size: Normal
+    sprite: Objects/Fun/pondering_orb.rsi
+  - type: PointLight
+    enabled: true
+    radius: 3
+    energy: 2
+    color: "#2fb7ff"
+  - type: Battery
+    maxCharge: 50
+    startingCharge: 0
+  - type: ExaminableBattery
+  - type: KDObservingOrb
+    drainPerSecond: 10
+  - type: ActivatableUI
+    key: enum.KDObservingOrbUiKey.Key
+    requireActiveHand: false
+    inHandsOnly: false
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.KDObservingOrbUiKey.Key:
+        type: KDObservingOrbBoundUserInterface
+  - type: StaticPrice
+    price: 120

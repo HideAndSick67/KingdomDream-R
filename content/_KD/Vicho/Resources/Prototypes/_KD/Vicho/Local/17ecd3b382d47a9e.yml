@@ -1,0 +1,24 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: CEClothingPantsBase
+  categories: [ ForkFiltered ]
+  description: Pants to cover my thighs from the cold.
+  components:
+  - type: Clothing
+    equipDelay: 1
+    unequipDelay: 1
+    slots:
+    - pants
+  - type: Sprite
+    state: icon
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: CECloth1
+      amount: 3
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.9

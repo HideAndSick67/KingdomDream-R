@@ -1,0 +1,38 @@
+# Оригинальные записи KingdomDream
+
+- type: alert
+  id: CombatMode
+  category: NACombatMode
+  clickEvent: !type:ToggleCombatModeAlertEvent
+  icons:
+  - sprite: /Textures/Interface/Alerts/combat_mode.rsi
+    state: harm0
+  - sprite: /Textures/Interface/Alerts/combat_mode.rsi
+    state: harm1
+  name: alerts-combatmode-name
+  description: alerts-combatmode-desc
+  minSeverity: 0
+  maxSeverity: 1
+  hudPositionX: -576
+  hudPositionY: 448
+  altHudPositionX: -64
+  altHudPositionY: 448
+  isGeneric: false
+
+- type: alert
+  id: Fixed
+  clickEvent: !type:ToggleFixedEyeAlertEvent
+  icons:
+  - sprite: /Textures/Interface/Alerts/fixed.rsi
+    state: fixed0
+  - sprite: /Textures/Interface/Alerts/fixed.rsi
+    state: fixed1
+  name: alerts-fixed-name
+  description: alerts-fixed-desc
+  minSeverity: 0
+  maxSeverity: 1
+  hudPositionX: -544
+  hudPositionY: 320
+  altHudPositionX: 0
+  altHudPositionY: 448
+  isGeneric: false

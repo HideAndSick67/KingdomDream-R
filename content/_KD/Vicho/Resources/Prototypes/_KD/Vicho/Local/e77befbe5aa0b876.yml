@@ -1,0 +1,76 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14VialSmallHealingAirloss
+  parent: CP14VialSmall
+  name: "brad's airloss healing potion"
+  suffix: Healing airloss 10%
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CP14SideEffectEmpty
+          Quantity: 5
+        - ReagentId: CP14HealingEffectHealAirloss
+          Quantity: 5
+
+- type: entity
+  id: CP14VialSmallHealingBlood
+  parent: CP14VialSmall
+  name: "brad's blood restoration potion"
+  suffix: Blood restore 10%
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CP14SideEffectEmpty
+          Quantity: 5
+        - ReagentId: CP14HealingEffectBloodRestore
+          Quantity: 5
+
+- type: entity
+  id: CP14VialSmallHealingBrute
+  parent: CP14VialSmall
+  name: "brad's healing potion"
+  suffix: Healing brute 10%
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CP14SideEffectEmpty
+          Quantity: 5
+        - ReagentId: CP14HealingEffectHealBrute
+          Quantity: 5
+
+- type: entity
+  id: CP14VialSmallHealingMana
+  parent: CP14VialSmall
+  name: "brad's mana potion"
+  suffix: Mana restore 10%
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CP14SideEffectEmpty
+          Quantity: 5
+        - ReagentId: CP14PositiveEffectHealMana
+          Quantity: 5
+
+- type: entity
+  id: CP14VialSmallHealingPoison
+  parent: CP14VialSmall
+  name: "brad's antidote potion"
+  suffix: Healing poison 10%
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      vial:
+        reagents:
+        - ReagentId: CP14SideEffectEmpty
+          Quantity: 5
+        - ReagentId: CP14HealingEffectHealPoison
+          Quantity: 5

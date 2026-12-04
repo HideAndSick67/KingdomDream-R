@@ -1,0 +1,114 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponAxeIron
+  parent: KDBaseWeaponAxe
+  name: iron axe
+  description: A heavy axe made of iron, designed for powerful strikes in battle.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Axe/iron.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEIron: 20
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 3
+
+- type: entity
+  id: KDWeaponLightBattleAxe
+  parent: KDBaseWeaponLightBattleAxe
+  name: light battle axe
+  description: A heavy axe made of iron, designed for powerful strikes in battle.
+  components:
+  - type: MeleeSwingSet
+    set: KDMeleeThrustSlash
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Axe/light_battle_axe.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEIron: 30
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 3
+
+- type: entity
+  id: KDBaseWeaponAxe
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 1
+    range: 1.3
+    angle: 150 #Bigger in 2 times
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Slash: 5
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 20
+        Structural: 60
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: MeleeSwingSet
+    set: KDMeleeHammer
+  - type: Wieldable
+  - type: Clothing
+    slots:
+    - neck
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: Tag
+    tags:
+    - Knife
+
+- type: entity
+  id: KDBaseWeaponLightBattleAxe
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1.1
+    angle: 150
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Slash: 30
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 5
+  - type: Clothing
+    slots:
+    - neck
+    - belt
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: Tag
+    tags:
+    - Knife

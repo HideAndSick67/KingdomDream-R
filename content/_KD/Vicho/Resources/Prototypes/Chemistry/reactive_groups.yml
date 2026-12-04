@@ -1,0 +1,10 @@
+# SS14 baseline + KingdomDream: Prototypes/Chemistry/reactive_groups.yml
+
+- type: reactiveGroup
+  id: Flammable
+
+- type: reactiveGroup
+  id: Extinguish
+
+- type: reactiveGroup
+  id: Acidic

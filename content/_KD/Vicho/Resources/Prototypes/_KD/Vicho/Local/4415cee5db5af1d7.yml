@@ -1,0 +1,194 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBrassBarrel
+  name: Brass Barrel
+  description: A large brass barrel for brewing alcohol.
+  categories: [ ForkFiltered ]
+  parent:
+  - BaseStructureDynamic
+  - CEBaseMachinePowered
+  components:
+  - type: Openable
+    closeable: true
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_KD/Misc/barrel.ogg
+  - type: Rotatable
+  - type: Anchorable
+  - type: Physics
+  - type: KDModeSolution
+  - type: SolutionTransfer
+  - type: ExaminableSolution
+    solution: drink
+  - type: Alchoholmaking
+    requiresPower: true
+  - type: Appearance
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: PhysicalComposition
+    materialComposition:
+      CEBrass: 10
+  - type: Thirst
+    thirst: 50 # Не уверен за что вообще отвечает этот параметр...
+  - type: CP14MagicEssenceContainer
+    essences:
+      Water: 10
+  - type: Sprite
+    sprite: _KD/Structures/Furniture/brass_barrel.rsi
+    state: full
+    layers:
+    - state: full
+      map: [ "base" ]
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 350
+  - type: Construction
+    graph: KDBrassBarrel
+    node: KDBrassBarrel
+  - type: GenericVisualizer
+    visuals:
+      enum.AlchoholBarrelVisuals.Working:
+        base:
+          True:  { state: working }
+          False: { state: full }
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEBrassSheet1:
+            min: 1
+            max: 3
+          CENail1:
+            min: 1
+            max: 3
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Storage
+    grid:
+    - 0,0,3,3
+    maxItemSize: Normal
+    ignorelist:
+      tags:
+      - Bucket
+    storageOpenSound:
+      collection: storageRustle
+    storageCloseSound:
+      collection: storageRustle
+    storageInsertSound:
+      collection: storageRustle
+  - type: ContainerContainer
+    containers:
+     storagebase: !type:Container
+      ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  id: KDWoodenBarrelCleanWater
+  parent:
+    - KDWoodenBarrel
+  name: Clean Water Barrel
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 250
+        reagents:
+          - ReagentId: Water
+            Quantity: 250
+
+# Бочка 2 на 2
+
+- type: entity
+  id: KDWoodenBarrelWine
+  parent:
+    - KDWoodenBarrel
+  name: Wine Barrel
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 250
+        reagents:
+          - ReagentId: Wine
+            Quantity: 250
+
+- type: entity
+  id: KDWoodenBarrel
+  parent:
+  - KDWoodenBarrelBase
+  - BaseStructureDynamic
+  name: Wooden Barrel
+  description: Wooden product for storing liquids.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Structures/Furniture/barrel.rsi
+    state: full
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 250
+  - type: Construction
+    graph: KDWoodenBarrel
+    node: KDWoodenBarrel
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEWoodenPlanks1:
+            min: 1
+            max: 5
+          CENail1:
+            min: 1
+            max: 3
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Админспавн бочки (я хз куда их надо было пихать)
+
+- type: entity
+  id: KDWoodenBarrelBase
+  abstract: true
+  name: Wooden Barrel Base
+  description: Wooden product for storing liquids. If you see that, it's a bug.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Openable
+    closeable: true
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_KD/Misc/barrel.ogg
+  - type: Rotatable
+  - type: KDModeSolution
+  - type: SolutionTransfer
+  - type: ExaminableSolution
+    solution: drink
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: CEWood
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 30
+  - type: Thirst
+    thirst: 50 # Не уверен за что вообще отвечает этот параметр...
+  - type: CP14MagicEssenceContainer
+    essences:
+      Water: 10

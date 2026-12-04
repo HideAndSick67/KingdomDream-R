@@ -1,0 +1,26 @@
+# Оригинальные записи KingdomDream
+
+- type: guideEntry
+  hidden: false
+  id: KDRecruitRU
+  name: Рекрут
+  locFilter: "ru-RU"
+  text: "/ServerInfo/_KD/Guidebook/ru-RU/Recruit.xml"
+  priority: 1
+#---------
+
+- type: guideEntry
+  hidden: false
+  id: KDSergeantRU
+  name: Сержант
+  locFilter: "ru-RU"
+  text: "/ServerInfo/_KD/Guidebook/ru-RU/Sergeant.xml"
+  priority: 1
+
+- type: guideEntry
+  hidden: false
+  id: KDRulesRU
+  name: Законы Троцки
+  locFilter: "ru-RU"
+  text: "/ServerInfo/_KD/Guidebook/ru-RU/Rules.xml"
+  priority: 1

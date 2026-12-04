@@ -1,0 +1,56 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingBeltQuiver
+  id: CEClothingBeltQuiverArrows
+  categories: [ ForkFiltered ]
+  suffix: Filled with arrows
+  components:
+  - type: StorageFill
+    contents:
+    - id: KDArrow
+      amount: 16
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3
+      Void: 2
+      Motion: 2
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: CEClothingBeltQuiver
+  name: quiver
+  description: Holds many crossbow bolts, and fits snug around your waist.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Belt/quiver.rsi
+    layers:
+    - state: icon
+    - map: [ "enum.StorageContainerVisualLayers.Fill" ]
+      visible: false
+  - type: Clothing
+    equipDelay: 0.45
+    unequipDelay: 0.45
+    quickEquip: false
+    breakOnMove: false
+    slots:
+    - belt
+  - type: Storage
+    grid:
+    - 0,0,7,3
+    maxItemSize: Small
+    whitelist:
+      tags:
+      - KDCrossbowBolt
+      - KDArrow
+      - KDBigCrossbowBolt
+  - type: Appearance
+  - type: StorageContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: fill-
+  - type: PhysicalComposition
+    materialComposition:
+      CP14Leather: 20 # 20CP14Leatherer (2x10u)
+      CECloth: 20 # 20u CP14String (4x5u)
+  # Cost: (20×1.2) + (20×0.3) = 24 + 6 = 30 copper coins

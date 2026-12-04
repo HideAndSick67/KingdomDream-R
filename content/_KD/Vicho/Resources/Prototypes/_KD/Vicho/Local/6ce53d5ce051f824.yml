@@ -1,0 +1,115 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyCastleGate
+  suffix: Ворота
+  components:
+  - type: CEKey
+    autoGenerateShape: CastleGate
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyChurch
+  suffix: Церковь
+  components:
+  - type: CEKey
+    autoGenerateShape: Church
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyChurchInc
+  suffix: Церковь Инквизитор
+  components:
+  - type: CEKey
+    autoGenerateShape: ChurchInc
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyChurchLady
+  suffix: Церковь Леди
+  components:
+  - type: CEKey
+    autoGenerateShape: ChurchLady
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyGuardArsenal
+  suffix: Арсенал
+  components:
+  - type: CEKey
+    autoGenerateShape: GuardArsenal
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyJester
+  suffix: Шут
+  components:
+  - type: CEKey
+    autoGenerateShape: Jester
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyNobleKnightHouse
+  suffix: Дом Рыцаря-Феодала
+  components:
+  - type: CEKey
+    autoGenerateShape: NobleKnightHouse
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeySmelter
+  suffix: Кузнец
+  components:
+  - type: CEKey
+    autoGenerateShape: Smelter
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: KDKeyTaverner
+  suffix: Тавернщик
+  components:
+  - type: CEKey
+    autoGenerateShape: Taverner
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: KDKeyAristocrat
+  suffix: Аристократ
+  components:
+  - type: CEKey
+    autoGenerateShape: Aristocrat
+
+# Servants
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyStorage
+  suffix: Хранилище
+  components:
+  - type: CEKey
+    autoGenerateShape: Storage
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyCourtMage
+  suffix: Придворный маг
+  components:
+  - type: CEKey
+    autoGenerateShape: CourtMage
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeybeholder
+  suffix: Комната Смотрящего
+  components:
+  - type: CEKey
+    autoGenerateShape: beholder
+
+- type: entity
+  parent: CEKeyGuardBase
+  id: CEKeyNobleKnightRoom
+  suffix: Комната Рыцаря-Феодала
+  components:
+  - type: CEKey
+    autoGenerateShape: NobleKnightRoom

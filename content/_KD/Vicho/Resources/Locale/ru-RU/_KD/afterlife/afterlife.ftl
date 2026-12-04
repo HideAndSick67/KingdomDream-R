@@ -1,0 +1,9 @@
+kd-afterlife-reposed = Ты упокоился. Призрачные чары утихли.
+kd-afterlife-flower-limit = Цветки больше не действуют на тебя.
+kd-afterlife-flower-collected = Цветок призрака сгорает, оставляя тебе одно послание.
+kd-afterlife-flower-message = [Призрак { $ghost }] { $message }
+kd-afterlife-ghost-emote = [Призрак { $ghost }] { $emote }
+kd-afterlife-restless-no-warp = Беспокойный призрак не может телепортироваться или следовать за другими.
+kd-afterlife-ghost-gui-surrender = Сдаться
+kd-afterlife-no-soul = У этой куклы, кажется, нет души.
+kd-afterlife-body-revived = Твоё тело ожило. Теперь ты можешь вернуться в него.

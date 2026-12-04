@@ -1,0 +1,6 @@
+# Оригинальные записи KingdomDream
+
+- type: damageContainer
+  id: KDSpectral
+  supportedTypes:
+  - Shock

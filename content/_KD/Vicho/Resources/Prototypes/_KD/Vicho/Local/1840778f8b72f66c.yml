@@ -1,0 +1,129 @@
+# Оригинальные записи KingdomDream
+
+- type: limbAnimation
+  id: KDLimbArmThrust
+  limb: Arm
+  duration: 0.28
+  east:
+  - time: 0
+    rotation: 30
+  - time: 0.05
+    rotation: 85
+    offset: 2, 0
+    easing: CubicOut
+  - time: 0.1
+    rotation: 80
+    offset: 2, 0
+  - time: 0.26
+    easing: QuadInOut
+  south:
+  - time: 0
+  - time: 0.05
+    rotation: 8
+    offset: 0, -2
+    scale: 1.08, 1.12
+    easing: CubicOut
+  - time: 0.1
+    rotation: 6
+    offset: 0, -2
+    scale: 1.06, 1.1
+  - time: 0.26
+    easing: QuadInOut
+  north:
+  - time: 0
+  - time: 0.05
+    rotation: -8
+    offset: 0, 2
+    scale: 0.95, 0.88
+    easing: CubicOut
+  - time: 0.1
+    rotation: -6
+    offset: 0, 2
+    scale: 0.95, 0.9
+  - time: 0.26
+    easing: QuadInOut
+
+- type: limbAnimation
+  id: KDLimbArmHeavy
+  limb: Arm
+  duration: 0.46
+  east:
+  - time: 0
+    rotation: 210
+  - time: 0.08
+    rotation: 120
+    easing: QuadIn
+  - time: 0.14
+    rotation: 40
+    offset: 1, 0
+  - time: 0.2
+    rotation: 10
+    offset: 1, 0
+    easing: QuadOut
+  - time: 0.42
+    easing: QuadInOut
+  south:
+  - time: 0
+    rotation: -170
+  - time: 0.07
+    rotation: -90
+    easing: QuadIn
+  - time: 0.13
+    rotation: 0
+  - time: 0.19
+    rotation: 70
+    easing: QuadOut
+  - time: 0.42
+    easing: QuadInOut
+  north:
+  - time: 0
+    rotation: 170
+  - time: 0.07
+    rotation: 90
+    easing: QuadIn
+  - time: 0.13
+    rotation: 0
+  - time: 0.19
+    rotation: -70
+    easing: QuadOut
+  - time: 0.42
+    easing: QuadInOut
+
+- type: limbAnimation
+  id: KDLimbArmChop
+  limb: Arm
+  duration: 0.34
+  east:
+  - time: 0
+    rotation: 190
+  - time: 0.07
+    rotation: 40
+    offset: 1, 0
+    easing: QuadIn
+  - time: 0.11
+    rotation: 30
+    offset: 1, 0
+  - time: 0.32
+    easing: QuadInOut
+  south:
+  - time: 0
+    rotation: -165
+    offset: 0, 1
+  - time: 0.07
+    rotation: -20
+    easing: QuadIn
+  - time: 0.12
+    rotation: 10
+  - time: 0.32
+    easing: QuadInOut
+  north:
+  - time: 0
+    rotation: 165
+    offset: 0, 1
+  - time: 0.07
+    rotation: 20
+    easing: QuadIn
+  - time: 0.12
+    rotation: -10
+  - time: 0.32
+    easing: QuadInOut

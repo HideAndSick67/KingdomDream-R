@@ -1,0 +1,116 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEBigBrassPipe1
+  id: CEBigBrassPipe30
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30
+
+- type: entity
+  parent: CEMediumBrassPipe1
+  id: CEMediumBrassPipe30
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30
+
+- type: entity
+  id: CEBigBrassPipe1
+  parent: CEBrassPipeStackBase
+  name: big brass pipe
+  suffix: 1
+  description: A large pipe for transferring mana energy. The brass casing insulates accidental spills, but if damaged, the flow can harm surrounding entities.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    layers:
+    - state: pipe
+      map: ["base"]
+  - type: Item
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    size: Normal
+  - type: Stack
+    count: 1
+    stackType: CEBigBrassPipe
+    baseLayer: base
+    layerStates:
+    - pipe
+    - pipe_2
+    - pipe_3
+  - type: PhysicalComposition
+    materialComposition:
+      CEBrass: 4
+  - type: CablePlacer
+    overTile: true
+    cablePrototypeID: CEPipeBrassBig
+    blockingWireType: HighVoltage
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 3
+      Cycle: 1
+  # KD edit end
+
+- type: entity
+  id: CEMediumBrassPipe1
+  parent: CEBrassPipeStackBase
+  name: medium brass pipe
+  suffix: 1
+  description: A  pipe for transferring mana energy. The brass casing insulates accidental spills, but if damaged, the flow can harm surrounding entities.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    layers:
+    - state: smol_pipe
+      map: ["base"]
+  - type: Item
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    size: Small
+    storedRotation: 90
+  - type: Stack
+    count: 1
+    stackType: CEMediumBrassPipe
+    baseLayer: base
+    layerStates:
+    - smol_pipe
+    - smol_pipe_2
+    - smol_pipe_3
+  #- type: StackPrice
+  #  price: 2.25
+  - type: PhysicalComposition
+    materialComposition:
+      CEBrass: 2
+  - type: CablePlacer
+    overTile: true
+    cablePrototypeID: CEPipeBrassMedium
+    blockingWireType: Apc
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 2
+      Cycle: 1
+  # KD edit end
+
+- type: entity
+  id: CEBrassPipeStackBase
+  abstract: true
+  parent: BaseItem
+  name: metal pipes
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Small
+  - type: CablePlacer
+  - type: Stack
+  - type: Appearance
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 1
+      Cycle: 1
+  # KD edit end

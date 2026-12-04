@@ -1,0 +1,57 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "KingdomDream",
+
+    "size": {
+        "x": 9,
+        "y": 9
+    },
+    "states": [
+        {
+            "name": "guardcommander"
+        },
+        {
+            "name": "guardsman"
+        },
+        {
+            "name": "recruit"
+        },
+        {
+            "name": "miner"
+        },
+        {
+            "name": "masterminer"
+        },
+        {
+            "name": "nobleman"
+        },
+        {
+            "name": "sergeant"
+        },
+        {
+            "name": "smelter"
+        },
+        {
+            "name": "taverner"
+        },
+        {
+            "name": "aristocrat"
+        },
+        {
+            "name": "inquisitor"
+        },
+        {
+            "name": "ladygraal"
+        },
+        {
+            "name": "pilgrim"
+        },
+        {
+            "name": "preacher"
+        },
+        {
+            "name": "flagellant"
+        }
+    ]
+}

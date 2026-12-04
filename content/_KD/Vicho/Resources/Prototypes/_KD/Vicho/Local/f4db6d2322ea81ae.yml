@@ -1,0 +1,10 @@
+# Оригинальные записи KingdomDream
+
+- type: material
+  id: KDChainmail
+  stackEntity: KDChainmail1
+  name: kd-material-chainmail
+  unit: materials-unit-bar
+  icon: { sprite: _KD/Objects/Materials/chainmail.rsi, state: chainmail }
+  color: "#292929"
+  price: 7

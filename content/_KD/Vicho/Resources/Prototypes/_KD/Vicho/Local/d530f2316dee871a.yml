@@ -1,0 +1,110 @@
+# Оригинальные записи KingdomDream
+
+- type: meleeSwing
+  id: KDSwingCleaveChop
+  duration: 0.38
+  limbAnimation: KDLimbArmChop
+  trail: 0.45
+  trailLength: 0.12
+  offsetAnimation:
+  - time: 0
+    offset: -0.4, 0.35
+  - time: 0.05
+    offset: -0.6, -0.2
+    easing: QuadIn
+  - time: 0.1
+    offset: -0.05, -1
+    easing: QuadIn
+  - time: 0.15
+    offset: 0.25, -0.85
+    easing: QuadOut
+  - time: 0.34
+    offset: 0.3, -0.75
+  rotationAnimation:
+  - time: 0
+    rotation: -160
+  - time: 0.05
+    rotation: -110
+    easing: QuadIn
+  - time: 0.1
+    rotation: -10
+    easing: QuadIn
+  - time: 0.15
+    rotation: 25
+    easing: QuadOut
+  - time: 0.34
+    rotation: 30
+  scaleAnimation:
+  - time: 0
+    scale: 1.15, 1.15
+  - time: 0.1
+    scale: 1.05, 1.05
+  - time: 0.25
+    scale: 1, 1
+  colorAnimation:
+  - time: 0.24
+    color: "#ffffff"
+  - time: 0.36
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0.05
+  - time: 0.1
+    offset: 0, -0.2
+    easing: QuadIn
+  - time: 0.32
+    offset: 0, 0
+    easing: QuadInOut
+
+- type: meleeSwing
+  id: KDSwingCleaveSmash
+  duration: 0.45
+  limbAnimation: KDLimbArmChop
+  trail: 0.45
+  trailLength: 0.1
+  offsetAnimation:
+  - time: 0
+    offset: -0.15, 0.35
+  - time: 0.09
+    offset: 0, -0.95
+    easing: QuadIn
+  - time: 0.12
+    offset: 0, -0.88
+    easing: QuadOut
+  - time: 0.4
+    offset: 0, -0.8
+  rotationAnimation:
+  - time: 0
+    rotation: -165
+  - time: 0.09
+    rotation: -5
+    easing: QuadIn
+  - time: 0.4
+    rotation: 0
+  scaleAnimation:
+  - time: 0
+    scale: 1.45, 1.45
+  - time: 0.09
+    scale: 1.05, 1.05
+    easing: QuadIn
+  - time: 0.12
+    scale: 1.15, 1.15
+    easing: QuadOut
+  - time: 0.24
+    scale: 1, 1
+  colorAnimation:
+  - time: 0.3
+    color: "#ffffff"
+  - time: 0.43
+    color: "#ffffff00"
+    easing: QuadIn
+  userAnimation:
+  - time: 0
+    offset: 0, 0.07
+  - time: 0.09
+    offset: 0, -0.26
+    easing: QuadIn
+  - time: 0.38
+    offset: 0, 0
+    easing: QuadInOut

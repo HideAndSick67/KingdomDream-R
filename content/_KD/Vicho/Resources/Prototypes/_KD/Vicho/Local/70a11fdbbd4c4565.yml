@@ -1,0 +1,17 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingHeadBase
+  id: CEClothingHeadBeretAlchemist
+  name: alchemist's beret
+  description: A scholarly beret worn by practitioners of the alchemical arts. The fabric seems to shimmer with traces of arcane knowledge.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Head/Berets/alchemist.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Head/Berets/alchemist.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1
+  # KD edit end

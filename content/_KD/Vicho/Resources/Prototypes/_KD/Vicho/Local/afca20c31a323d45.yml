@@ -1,0 +1,9 @@
+# Оригинальные записи KingdomDream
+
+- type: reagent
+  id: Saxoite
+  name: reagent-name-saxoite
+  desc: reagent-desc-saxoite
+  physicalDesc: reagent-physical-desc-ground-brass
+  flavor: sax
+  color: "#B8A603"

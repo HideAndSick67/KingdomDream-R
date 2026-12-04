@@ -1,0 +1,27 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingEyesBase
+  id: CP14ClothingEyesThaumaturgyGlasses
+  name: thaumaturgy glasses
+  description: Goggles that allow you to scan magical items and creatures to clearly see the amount of energy left in them.
+  components:
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-flip-verb
+    foldVerbText: fold-flip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: flipped
+    foldedHeldPrefix: flipped
+  - type: Sprite
+    sprite: _CP14/Clothing/Eyes/thaumaturgy_glasses.rsi
+  - type: Clothing
+    sprite: _CP14/Clothing/Eyes/thaumaturgy_glasses.rsi
+  - type: CP14MagicEssenceScanner
+  - type: VisionCorrection
+  - type: CP14MagicEssenceContainer
+    essences:
+      Crystal: 2
+      Energia: 4
+      Magic: 4
+      Light: 2

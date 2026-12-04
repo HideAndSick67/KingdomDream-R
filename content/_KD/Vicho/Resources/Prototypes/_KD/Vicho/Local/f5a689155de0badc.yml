@@ -1,0 +1,35 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBaseSharpeningStone
+  name: sharpening stone
+  description: Allows you to sharpen blunted weapons. If you overdo it, you may well sharpen the weapon completely.
+  categories: [ ForkFiltered ]
+  parent: BaseItem
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _KD/Objects/Tools/sharpening_stone.rsi
+    state: base
+  - type: UseDelay
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: KDSharpeningStone
+    sharpnessHeal: 0.1
+  - type: StaticPrice
+    price: 3
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2

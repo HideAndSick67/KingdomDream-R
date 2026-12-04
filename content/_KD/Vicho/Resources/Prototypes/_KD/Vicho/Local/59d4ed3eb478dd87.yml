@@ -1,0 +1,33 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBaseWeaponDestructible
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: ExaminableDamage
+    messages: KDWeaponMessages
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: KDMeleeParriable
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  id: KDBaseWeaponSelfDamage
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: KDMeleeSelfDamage
+    damageToSelf:
+      types:
+        Blunt: 0.5 # 100 hits

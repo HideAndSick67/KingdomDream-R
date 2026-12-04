@@ -1,0 +1,367 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - MobBloodstream
+  - MobFlammable
+  - CEBaseMobSpecies
+  - CEMobRespirator
+  id: CEBaseMobSpeciesOrganic
+  save: false
+  abstract: true
+  components:
+  - type: StatusEffects
+    allowed:
+    - Stun
+    - KnockedDown
+    - SlowedDown
+    - Stutter
+    - SeeingRainbows
+    - Electrocution
+    - ForcedSleep
+    - TemporaryBlindness
+    - Drunk
+    - SlurredSpeech
+    - RatvarianLanguage
+    - PressureImmunity
+    - Muted
+    - Pacified
+    - StaminaModifier
+    - Flashed
+    - RadiationProtection
+    - Drowsiness
+    - Adrenaline
+  - type: Blindable
+  - type: EyeClosing
+  - type: CanEnterCryostorage
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBlood
+        Quantity: 600
+  - type: FireVisuals
+    sprite: _CE/Mobs/Effects/onfire.rsi
+    normalState: Small_burning
+    alternateState: Humanoid_burning
+  - type: CEAmbitionsSetup
+  # KD edit start
+  - type: KDIncreaseAttackExperience
+    increaseRatio: 10
+  # KD edit end
+
+- type: entity
+  save: false
+  parent:
+  - BaseMob
+  - MobCombat
+  - CEMobDamageable
+  - CEMobMagical
+  - CEMobTemperature
+  - MobPolymorphable
+  - KDMobStarving
+  id: CEBaseMobSpecies
+  categories: [ ForkFiltered ]
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+    - map: [ "enum.HumanoidVisualLayers.Belly" ]
+      visible: false
+    - map: [ "enum.HumanoidVisualLayers.Breast" ]
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.RArm" ]
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+    - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "crause" ]
+    - map: [ "pants" ]
+    - map: [ "shoes" ]
+    - map: [ "shirt" ]
+    - map: [ "enum.HumanoidVisualLayers.LHand" ]
+    - map: [ "enum.HumanoidVisualLayers.RHand" ]
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "cloak" ]
+    - map: [ "belt" ]
+    - map: [ "belt2" ]
+    - map: [ "neck" ]
+    - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
+    - map: [ "eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+    - map: ["enum.HumanoidVisualLayers.Handcuffs"]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+  - type: DamageVisuals
+    thresholds: [ 10, 20, 30, 50, 70, 100 ]
+    targetLayers:
+    - "enum.HumanoidVisualLayers.Breast"
+    - "enum.HumanoidVisualLayers.Head"
+    - "enum.HumanoidVisualLayers.LArm"
+    - "enum.HumanoidVisualLayers.LLeg"
+    - "enum.HumanoidVisualLayers.RArm"
+    - "enum.HumanoidVisualLayers.RLeg"
+    # The chest is drawn as a separate layer above the torso, so the damage sprites have to be
+    # inserted above it while still using the chest art.
+    layerStateNames:
+      Breast: Chest
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#FF0000"
+      Burn:
+        sprite: Mobs/Effects/burn_damage.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.CreamPiedVisuals.Creamed:
+        clownedon: # Not 'creampied' bc I can already see Skyrat complaining about conflicts.
+          True: {visible: true}
+          False: {visible: false}
+  - type: StatusIcon
+    bounds: -0.5,-0.5,0.5,0.5
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: HumanoidAppearance
+    species: CEHuman
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      60: 0.7
+      70: 0.6
+      80: 0.5
+  - type: Fixtures
+    fixtures: # TODO: This needs a second fixture just for mob collisions.
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: FloorOcclusion
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          MeatBulletImpact
+    soundTypes:
+      Heat:
+        collection:
+          MeatLaserImpact
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+      Acidic: [Touch, Ingestion]
+  # KD edit start - CE player characters burn slower and take 3x less fire damage
+  - type: Flammable
+    fireSpread: true
+    canResistFire: true
+    heatEnergyPerStack: 4167  # vanilla 12500, reduced 3x
+    damage:
+      types:
+        Heat: 0.5  # vanilla 1.5, reduced 3x
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 400
+      behaviors:
+      - !type:GibBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 5000
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Smoke:
+            min: 0
+            max: 2
+          Ash: #TODO - CE Ash
+            min: 2
+            max: 3
+      - !type:BurnBodyBehavior { }
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+  # KD edit end
+  - type: StatusEffects
+    allowed:
+    - Electrocution
+    - RatvarianLanguage
+    - PressureImmunity
+    - Muted
+    - TemporaryBlindness
+    - Pacified
+    - StaminaModifier
+    - Flashed
+    - RadiationProtection
+    - Adrenaline
+  - type: Body
+    prototype: CEHuman
+    requiredLegs: 2
+  - type: Crawler
+  - type: Identity
+  - type: Hands
+  - type: ComplexInteraction
+  - type: Inventory
+  - type: InventorySlots
+  - type: Climbing
+  - type: Cuffable
+  - type: Ensnareable
+    sprite: Objects/Misc/ensnare.rsi
+    state: icon
+  - type: AnimationPlayer
+  - type: KDJumpAnimation
+  - type: Buckle
+  - type: CombatMode
+    canDisarm: true
+  - type: Targeting
+  - type: KDWounds
+  - type: KDEyes
+  - type: KDPainAudio
+    maleScreamsShort: !type:SoundCollectionSpecifier
+      collection: KD_PainScreamsShortMale
+    femaleScreamsShort: !type:SoundCollectionSpecifier
+      collection: KD_PainScreamsShortFemale
+    agonyScreamsMale: !type:SoundCollectionSpecifier
+      collection: KD_AgonyScreamsMale
+    agonyScreamsFemale: !type:SoundCollectionSpecifier
+      collection: KD_AgonyScreamsFemale
+    painShockScreamsMale: !type:SoundCollectionSpecifier
+      collection: KD_PainShockScreamsMale
+    painShockScreamsFemale: !type:SoundCollectionSpecifier
+      collection: KD_PainShockScreamsFemale
+    painShockWhimpersMale: !type:SoundCollectionSpecifier
+      collection: KD_PainShockWhimpersMale
+    painShockWhimpersFemale: !type:SoundCollectionSpecifier
+      collection: KD_PainShockWhimpersFemale
+    critWhimpersMale: !type:SoundCollectionSpecifier
+      collection: KD_CritWhimpersMale
+    critWhimpersFemale: !type:SoundCollectionSpecifier
+      collection: KD_CritWhimpersFemale
+    organDamagePainedMale: !type:SoundCollectionSpecifier
+      collection: KD_OrganDamagePainedMale
+    organDamagePainedFemale: !type:SoundCollectionSpecifier
+      collection: KD_OrganDamagePainedFemale
+    organDamageWhimpersMale: !type:SoundCollectionSpecifier
+      collection: KD_OrganDamageWhimpersMale
+    organDamageWhimpersFemale: !type:SoundCollectionSpecifier
+      collection: KD_OrganDamageWhimpersFemale
+    rattles: !type:SoundCollectionSpecifier
+      collection: KD_PainRattles
+    gaspMale: !type:SoundCollectionSpecifier
+      collection: MaleGasp
+    gaspFemale: !type:SoundCollectionSpecifier
+      collection: FemaleGasp
+    boneGone: !type:SoundCollectionSpecifier
+      collection: KD_BoneGone
+    organDestroyed: !type:SoundCollectionSpecifier
+      collection: KD_OrganDestroyed
+    woundableDestroyed: !type:SoundCollectionSpecifier
+      collection: KD_WoundableDestroyed
+    woundableDelimbed: !type:SoundCollectionSpecifier
+      collection: KD_WoundableDelimbed
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 1.3
+    damage:
+      types:
+        Blunt: 3
+  - type: SleepEmitSound
+  - type: SSDIndicator
+  - type: StandingState
+  - type: MindContainer
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: hugging-success-generic
+    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+    messagePerceivedByOthers: hugging-success-generic-others
+  - type: NpcFactionMember
+    factions:
+    - CEImperial
+  - type: Stripping
+  - type: Strippable
+  - type: UserInterface
+    interfaces:
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.CEAmbitionsUIKey.Key:
+        type: CEAmbitionsBoundUserInterface
+      enum.KDInspectUiKey.Key:
+        type: KDInspectBoundUserInterface
+  - type: Puller
+  - type: Speech
+    speechSounds: Alto
+  - type: DamageForceSay
+  - type: Vocal
+    sounds:
+      Male: KDVoiceMaleHuman
+      Female: KDVoiceFemaleHuman
+      Unsexed: KDVoiceMaleHuman
+  - type: Emoting
+  - type: BodyEmotes
+    soundsId: GeneralBodyEmotes
+  - type: Grammar
+    attributes:
+      proper: true
+  - type: Tag
+    tags:
+    - FootstepSound
+  - type: MovementAlwaysTouching
+  - type: MovementSpeedModifier
+    weightlessAcceleration: 0.8 # Slow swimming
+    weightlessFriction: 2
+    weightlessModifier: 0.6
+  - type: CEBlinker
+  - type: CESkillStorage
+    # KD EDIT START
+    skillPoints:
+      Memory:
+        max: 5
+      Athletic:
+        max: 4
+    availableSkillTrees:
+    - Athletic
+    - Craftsmanship
+    - Electromancy
+    - Healing
+    - Hydrosophistry
+    - Illusion
+    - Metamagic
+    - Education
+    # KD EDIT END
+  - type: CEVampireEssenceHolder
+  - type: KDVampireEssenceHolder
+  - type: Hunger
+  - type: Thirst
+  #- type: CESatiations #Хуйня которая не работает и нахуй её придумали нахуй блять нахуй
+  #  satiations:
+  #    Hunger: 10
+  #    Thirst: 10

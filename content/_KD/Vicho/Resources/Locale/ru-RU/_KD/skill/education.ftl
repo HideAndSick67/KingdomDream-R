@@ -1,0 +1,11 @@
+﻿kd-skill-teaching-name = Обучение
+kd-skill-teaching-desc = Позволяет обучать других персонажей, передавая им опыт ветки образования.
+kd-education-teach-verb = Обучить
+kd-education-teach-group-verb = Обучить группу рядом
+kd-education-teach-cooldown = Вы устали от обучения. Повторить можно через {$seconds} с.
+kd-education-teach-group-empty = Рядом нет никого, кого можно обучить.
+kd-education-teach-success-target-quality = {$user} обучил вас (качество обучения: {$quality}).
+kd-education-teach-start-teacher = Вы начинаете обучать {$target}...
+kd-education-teach-start-target = {$user} начинает обучать вас.
+kd-education-teach-success-teacher = Вы обучили {$target}.
+kd-education-teach-fail = Обучение прервано.

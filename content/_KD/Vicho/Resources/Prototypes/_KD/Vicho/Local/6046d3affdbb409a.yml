@@ -1,0 +1,31 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: Pen
+  id: CEPenFeather
+  name: fountain pen
+  categories: [ ForkFiltered ]
+  description: A sharp clipped feather of a bird, adapted as a writing implement.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Bureaucracy/pens.rsi
+    state: feather
+  - type: Item
+    sprite: _CE/Objects/Bureaucracy/pens.rsi
+    heldPrefix: feather
+    size: Tiny
+  - type: Tag
+    tags:
+    - Write
+    - Pen
+  - type: StaticPrice
+    price: 3
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 0 #Parenting from vanilla moment
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Water: 1
+      Order: 1
+  # KD edit end

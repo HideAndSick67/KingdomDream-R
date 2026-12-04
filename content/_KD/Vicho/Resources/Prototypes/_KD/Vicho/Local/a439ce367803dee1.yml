@@ -1,0 +1,76 @@
+# Оригинальные записи KingdomDream
+
+- type: reagent
+  id: CP14BloodFlowerSap
+  group: CP14Precurser
+  name: cp14-reagent-name-bloodflowersap
+  desc: cp14-reagent-desc-bloodflowersap
+  flavor: CP14Metallic
+  color: "#5c1f0a"
+  physicalDesc: cp14-reagent-physical-desc-ferrous
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+  pricePerUnit: 0.40
+
+- type: reagent
+  id: CP14YellowDayflinPulp
+  group: CP14Precurser
+  name: cp14-reagent-name-yellow-dayflin-pulp
+  desc: cp14-reagent-desc-yellow-dayflin-pulp
+  flavor: CP14Sweetly
+  color: "#ffe269"
+  physicalDesc: cp14-reagent-physical-desc-pureed
+  pricePerUnit: 0.35
+
+- type: reagent
+  id: CP14WildSageSap
+  group: CP14Precurser
+  name: cp14-reagent-name-wild-sage-sap
+  desc: cp14-reagent-desc-wild-sage-sap
+  flavor: CP14Sweetly
+  color: "#b06bc7"
+  physicalDesc: cp14-reagent-physical-desc-cloudy
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -1
+      - !type:GenericStatusEffect
+        key: SeeingRainbows
+        component: SeeingRainbows
+        type: Add
+        time: 3
+        refresh: false
+  pricePerUnit: 0.44
+
+# Fungus based
+
+- type: reagent
+  id: CP14WhistlerPoison
+  group: CP14Precurser
+  name: cp14-reagent-name-whistler-poison
+  desc: cp14-reagent-desc-whistler-poison
+  flavor: CP14VerySweet
+  color: "#6bb4bf"
+  physicalDesc: reagent-physical-desc-powdery
+  metabolisms:
+    Narcotic:
+      effects:
+      - !type:Emote
+        emote: Yawn
+        showInChat: true
+        probability: 0.2
+      - !type:GenericStatusEffect
+        conditions:
+        - !type:ReagentCondition
+          reagent: CP14WhistlerPoison
+          min: 8
+        key: ForcedSleep
+        component: ForcedSleeping
+        refresh: false
+        type: Add
+  pricePerUnit: 3.52

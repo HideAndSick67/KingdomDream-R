@@ -1,0 +1,22 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseGrowingHalfDay
+  components:
+  - type: CEPlantGrowing
+    growthPerUpdate: 0.1428 # ~7 minutes to full grow (x1.75 быстрее)
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseGrowing1Day
+  components:
+  - type: CEPlantGrowing
+    growthPerUpdate: 0.0714 # ~14 минут до полного роста (x1.75 быстрее)
+
+- type: entity
+  abstract: true
+  id: CEPlantBaseGrowing2Day
+  components:
+  - type: CEPlantGrowing
+    growthPerUpdate: 0.0357 # ~28 минут до полного роста (x1.75 быстрее)

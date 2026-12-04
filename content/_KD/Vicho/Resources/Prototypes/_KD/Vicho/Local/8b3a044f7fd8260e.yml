@@ -1,0 +1,10 @@
+# Оригинальные записи KingdomDream
+
+- type: CERecipeCategory
+  id: FloorTile
+  name: ce-recipe-category-tile
+
+- type: CERecipeCategory
+  id: Armor
+  name: ce-recipe-category-armor
+  priority: 2

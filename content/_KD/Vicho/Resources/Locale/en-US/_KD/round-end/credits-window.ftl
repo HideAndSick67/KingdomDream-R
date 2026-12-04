@@ -1,0 +1,20 @@
+kd-credits-window-fast-forward = Fast Forward
+kd-credits-window-normal-speed = Normal Speed
+kd-credits-window-round-header = [font size=36][color=yellow]Performance: #{$roundId}[/color][/font]
+kd-credits-window-player-count = [font size=28]Number of actors (players): {$count}[/font]
+kd-credits-window-map-name = [font size=28]Performance was on: {$mapName}[/font]
+kd-credits-window-scene = [font size=28]Scene: {$gamemode}[/font]
+kd-credits-window-days-lived = [font size=28]Days lived: {$days}[/font]
+kd-credits-window-actors-header = [font size=32][color=yellow]Actors:[/color][/font]
+kd-credits-window-player-info = [color=gray]{$playerOOCName}[/color] as [color={$icNameColor}]{$playerICName}[/color] - [color=orange]{$playerRole}[/color]
+kd-credits-window-player-observer = [color=gray]{$playerOOCName}[/color] as [color=lightblue]{$playerICName}[/color] - observer
+kd-credits-window-final-credit = [font size=160][color=#FFD700]Kingdom Dream by @desstrinity[/color][/font]
+kd-credits-window-thief-notes-header = [font size=28][color=yellow]Thief Notes:[/color][/font]
+kd-credits-window-thief-note-entry = [color=gray]{$playerICName}[/color]: [font size=12][color=#aaaaaa]"{$note}"[/color][/font]
+kd-credits-window-family-header = [font size=24][color=#d99ab5]Family {$surname}[/color][/font]
+kd-credits-window-family-member = [font size=13][color=#c98aa8]{$familyRole}[/color][/font]
+kd-credits-window-player-debt = [font size=13][color=#d9a441]Debt: {$debt} copper[/color][/font]
+kd-credits-window-player-repaid = [font size=13][color=#7ec850]Repaid: {$repaid} copper[/color][/font]
+kd-credits-window-screenwriter-header = [font size=28][color=yellow]Screenwriter:[/color][/font]
+kd-credits-window-screenwriter = [font size=22][color=#FFD700]{$name}[/color][/font]
+kd-credits-window-screenwriter-assistants = [font size=18][color=#d99ab5]Assistants: {$names}[/color][/font]

@@ -1,0 +1,67 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDNobleman
+  setPreference: true
+  name: kd-job-name-nobleman
+  description: kd-job-desc-nobleman
+  playTimeTracker: KDJobNobleman
+  startingGear: KDNoblemanGear
+  icon: KDJobIconNobleman
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: true
+  lateJoinAllowed: true
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 2
+        PeacefulMagic:
+          max: 1.5
+        Craftsmanship:
+          max: 2
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - CraftsmanI
+      - CraftsmanII
+      - KDReading
+      - KDWriting
+      - KDTeaching
+  - !type:AddComponentSpecial
+    components:
+    - type: CESalaryCounter
+      salary: 100
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 2400
+
+- type: startingGear
+  id: KDNoblemanGear
+  equipment:
+    pocket1: KDWalletFilledNobleman
+
+- type: entity
+  id: KDWalletFilledNobleman
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #200cp total
+    - id: CECoinGold1
+    - id: CECoinSilver5
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

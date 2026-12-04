@@ -1,0 +1,10 @@
+# Оригинальные записи KingdomDream
+
+- type: construction
+  hide: false
+  id: cegauze
+  graph: CEGauze
+  startNode: start
+  targetNode: cegauze
+  category: construction-category-tools
+  objectType: Item

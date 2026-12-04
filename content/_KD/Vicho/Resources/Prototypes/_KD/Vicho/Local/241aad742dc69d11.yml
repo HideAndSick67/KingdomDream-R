@@ -1,0 +1,171 @@
+# Оригинальные записи KingdomDream
+
+- type: tile
+  editorHidden: false
+  id: CECobblestone
+  name: ce-tiles-cobblestone
+  sprite: /Textures/_CE/Tiles/Cobblestone/cobble.png
+  variants: 5
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 2
+  edgeSprites:
+    SouthEast: /Textures/_CE/Tiles/Cobblestone/single_edge_SE.png
+    NorthEast: /Textures/_CE/Tiles/Cobblestone/single_edge_NE.png
+    NorthWest: /Textures/_CE/Tiles/Cobblestone/single_edge_NW.png
+    SouthWest: /Textures/_CE/Tiles/Cobblestone/single_edge_SW.png
+    South: /Textures/_CE/Tiles/Cobblestone/double_edge_S.png
+    East: /Textures/_CE/Tiles/Cobblestone/double_edge_E.png
+    North: /Textures/_CE/Tiles/Cobblestone/double_edge_N.png
+    West: /Textures/_CE/Tiles/Cobblestone/double_edge_W.png
+  baseTurf: CEDirt
+  deconstructTools: [ CEShovel ]
+  itemDrop: CEStoneBlock1
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  editorHidden: false
+  id: CEDirt
+  name: ce-tiles-dirt
+  sprite: /Textures/_CE/Tiles/Dirt/cavedrought.png
+  variants: 16
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 1
+  edgeSprites:
+    SouthEast: /Textures/_CE/Tiles/Dirt/single_edge_SE.png
+    NorthEast: /Textures/_CE/Tiles/Dirt/single_edge_NE.png
+    NorthWest: /Textures/_CE/Tiles/Dirt/single_edge_NW.png
+    SouthWest: /Textures/_CE/Tiles/Dirt/single_edge_SW.png
+    South: /Textures/_CE/Tiles/Dirt/double_edge_S.png
+    East: /Textures/_CE/Tiles/Dirt/double_edge_E.png
+    North: /Textures/_CE/Tiles/Dirt/double_edge_N.png
+    West: /Textures/_CE/Tiles/Dirt/double_edge_W.png
+  baseTurf: CEStone
+  deconstructTools: [ CEShovel ]
+  itemDrop: KDWormSpawner
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: CEMycelium
+  editorHidden: false
+  name: ce-tiles-mycelium
+  sprite: /Textures/_CE/Tiles/Mycelium/tile.png
+  variants: 12
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 3
+  edgeSprites:
+    South: /Textures/_CE/Tiles/Mycelium/double_edge_S.png
+    East: /Textures/_CE/Tiles/Mycelium/double_edge_E.png
+    North: /Textures/_CE/Tiles/Mycelium/double_edge_N.png
+    West: /Textures/_CE/Tiles/Mycelium/double_edge_W.png
+  baseTurf: CEDirt
+  deconstructTools: [ CEShovel ]
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  id: CEMyceliumLight
+  editorHidden: false
+  name: ce-tiles-mycelium-light
+  sprite: /Textures/_CE/Tiles/MyceliumLight/tile.png
+  variants: 12
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 4
+  edgeSprites:
+    South: /Textures/_CE/Tiles/MyceliumLight/double_edge_S.png
+    East: /Textures/_CE/Tiles/MyceliumLight/double_edge_E.png
+    North: /Textures/_CE/Tiles/MyceliumLight/double_edge_N.png
+    West: /Textures/_CE/Tiles/MyceliumLight/double_edge_W.png
+  baseTurf: CEMycelium
+  deconstructTools: [ CEShovel ]
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepGrass
+  heatCapacity: 10000
+  weather: true
+
+- type: tile
+  editorHidden: false
+  id: CESand
+  name: ce-tiles-sand
+  sprite: /Textures/_CE/Tiles/Sand/sand.png
+  variants: 5
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  edgeSpritePriority: 5
+  edgeSprites:
+    SouthEast: /Textures/_CE/Tiles/Sand/single_edge_SE.png
+    NorthEast: /Textures/_CE/Tiles/Sand/single_edge_NE.png
+    NorthWest: /Textures/_CE/Tiles/Sand/single_edge_NW.png
+    SouthWest: /Textures/_CE/Tiles/Sand/single_edge_SW.png
+    South: /Textures/_CE/Tiles/Sand/double_edge_S.png
+    East: /Textures/_CE/Tiles/Sand/double_edge_E.png
+    North: /Textures/_CE/Tiles/Sand/double_edge_N.png
+    West: /Textures/_CE/Tiles/Sand/double_edge_W.png
+  baseTurf: CEStone
+  deconstructTools: [ CEShovel ]
+  isSubfloor: true
+  itemDrop: KDDesert1
+  footstepSounds:
+    collection: FootstepSnow #TODO
+  heatCapacity: 10000
+  weather: true

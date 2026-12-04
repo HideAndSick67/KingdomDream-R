@@ -1,0 +1,7 @@
+# SS14 baseline + KingdomDream: Prototypes/Datasets/Names/borg.yml
+
+- type: localizedDataset
+  id: NamesBorg
+  values:
+    prefix: names-borg-dataset-
+    count: 42

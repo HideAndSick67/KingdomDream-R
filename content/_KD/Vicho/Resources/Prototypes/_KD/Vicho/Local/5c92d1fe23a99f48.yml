@@ -1,0 +1,91 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: CP14GuardBell
+  parent: CP14BaseGuardBell
+  components:
+  - type: Sprite
+    layers:
+    - state: base
+  - type: SpawnOnTrigger
+    proto: CP14GuardBellEffect1
+
+- type: entity
+  id: CP14GuardBell4
+  parent: CP14BaseGuardBell
+  components:
+  - type: Sprite
+    layers:
+    - state: base-4
+  - type: SpawnOnTrigger
+    proto: CP14GuardBellEffect4
+
+# Effects
+
+- type: entity
+  parent: BaseStructure
+  id: CP14BaseGuardBell
+  name: guard bell
+  description: A strong bell to alert the entire settlement of a possible threat.
+  categories: [ ForkFiltered ]
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.2
+    sprite: _CP14/Structures/guard_bell.rsi
+    layers:
+    - state: base
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: TriggerOnActivate
+  - type: SpawnOnTrigger
+    proto: GuardBellEffect1
+  - type: UseDelay
+    delay: 2.0
+
+- type: entity
+  id: CP14GuardBellEffect1
+  parent: CP14BaseGuardBellEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_KD/Misc/scary-bell-short.ogg
+      params:
+        variation: 0.1
+        maxDistance: 200
+
+- type: entity
+  id: CP14GuardBellEffect4
+  parent: CP14BaseGuardBellEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_KD/Misc/major-alert-short.ogg
+      params:
+        variation: 0.1
+        maxDistance: 200
+
+- type: entity
+  id: CP14BaseGuardBellEffect
+  categories: [ HideSpawnMenu ]
+  abstract: true
+  components:
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/_KD/Misc/scary-bell-short.ogg
+      params:
+        variation: 0.1
+        maxDistance: 200
+  - type: TimedDespawn
+    lifetime: 4.8
+  - type: Sprite
+    drawdepth: Effects
+    sprite: _CP14/Effects/Magic/cast_impact.rsi
+    offset: 0, 0.5
+    layers:
+    - state: circle_increase
+      shader: unshaded

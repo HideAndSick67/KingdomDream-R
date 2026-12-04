@@ -1,0 +1,75 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDYeomen
+  setPreference: true
+  name: kd-job-name-yeomen
+  description: kd-job-desc-yeomen
+  playTimeTracker: KDJobYeomen
+  startingGear: KDYeomenGear
+  icon: CEJobIconTownfolk
+  supervisors: kd-job-supervisors-yeomen
+  canBeAntag: true
+  lateJoinAllowed: true
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 0
+        Athletic:
+          max: 1.5
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+    - type: CESalaryCounter
+      salary: 100
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 2400
+
+- type: startingGear
+  id: KDYeomenGear
+  equipment:
+    pocket1: KDWalletFilledYeomen
+    pocket2: CEWeaponDaggerIron
+    belt: KDClothingBeltQuiverYeomen
+    neck: KDBowCombat
+
+- type: entity
+  id: KDWalletFilledYeomen
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver5
+    - id: CECoinSilver5
+    - id: CECoinCopper10
+
+- type: entity
+  id: KDClothingBeltQuiverYeomen
+  parent: CEClothingBeltQuiver
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow
+    - id: KDWoodArrow

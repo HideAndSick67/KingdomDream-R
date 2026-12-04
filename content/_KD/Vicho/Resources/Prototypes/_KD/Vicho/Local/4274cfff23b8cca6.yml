@@ -1,0 +1,20 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDThrone
+  parent: CEChairWooden
+  name: throne
+  description: An ornate throne with a tall back and soft upholstery.
+  components:
+  # KD: marker used by the client to sort the throne between structures and mobs.
+  - type: KDThrone
+  # KD: no rotation verbs / click rotation - the throne always faces the same way.
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    sprite: _KD/Objects/throne.rsi
+    state: throne
+    offset: 0, 0.25
+    # KD: CE walls/windows/fences also use Mobs; RenderOrder puts the throne above them,
+    # while mobs get a higher RenderOrder so they still draw in front.
+    drawdepth: Mobs

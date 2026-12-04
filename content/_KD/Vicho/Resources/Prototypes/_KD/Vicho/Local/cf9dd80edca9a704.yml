@@ -1,0 +1,69 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDGuardsman
+  setPreference: true
+  name: kd-job-name-guardsman
+  description: kd-job-desc-guardsman
+  playTimeTracker: KDJobGuardsman
+  startingGear: KDGuardsmanGear
+  icon: KDJobIconGuardsman
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: false
+  lateJoinAllowed: true
+  special:
+    - !type:AddComponentSpecial
+      components:
+      - type: CESkillStorage
+        skillPoints:
+          Athletic:
+            max: 2.5
+        availableSkillTrees:
+        - Athletic
+        - Craftsmanship
+        - Electromancy
+        - Healing
+        - Hydrosophistry
+        - Illusion
+        - Metamagic
+        - Pyrokinetic
+      - type: CESalaryCounter
+        salary: 30
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDGuardsmanGear
+  equipment:
+    belt: KDKeyRingGuardsman
+    pocket1: KDWalletFilledGuardsman
+  storage:
+    back:
+    - CEGuidebookImperialLaws
+
+- type: entity
+  id: KDKeyRingGuardsman
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyCastleGate
+    - id: CEKeyGuardHall
+    - id: CEKeyGuardStaff
+
+- type: entity
+  id: KDWalletFilledGuardsman
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

@@ -1,0 +1,16 @@
+# Оригинальные записи KingdomDream
+
+- type: skill
+  id: MagicWordDecipher
+  skillUiPosition: 4, 0
+  tree: Education
+  name: kd-skill-magic-word-decipher-name
+  desc: kd-skill-magic-word-decipher-desc
+  learnCost: 1
+  icon:
+    sprite: _KD/Interface/Skills/basic.rsi
+    state: metamagic
+  effects:
+  - !type:AddComponents
+    components:
+    - type: KDMagicWordDecipher

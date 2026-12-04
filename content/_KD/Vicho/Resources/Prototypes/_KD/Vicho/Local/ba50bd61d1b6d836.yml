@@ -1,0 +1,38 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDCopperScrap10
+  parent: KDCopperScrap1
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  id: KDCopperScrap1
+  parent: BaseItem
+  name: copper scrap
+  description: Crooked pieces of copper. Useless. Only to be melted down.
+  suffix: 1
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _KD/Objects/Materials/Metals/copper_scrap.rsi
+    layers:
+    - state: scrap
+      map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: KDCopperScrap
+    count: 1
+    baseLayer: base
+    layerStates:
+    - scrap
+    - scrap_2
+    - scrap_3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      KDCopper: 10

@@ -1,0 +1,64 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDBaseSharpeningStoneStructure
+  parent: BaseStructure
+  name: stationary sharpening stone
+  description: A strong, durable sharpening stone capable of sharpening weapons without much damage to them.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Anchorable
+  - type: Clickable
+  - type: UseDelay
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _KD/Structures/Furniture/sharpening_stone.rsi
+    state: base
+  - type: PlaceableSurface
+  - type: ItemPlacer
+    whitelist:
+      components:
+      - KDSharpened
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: false
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassCrack
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: KDSharpeningStone
+    sharpnessHeal: 0.1
+    targetDamage:
+      types:
+        blunt: 0.5
+  - type: StaticPrice
+    price: 15

@@ -1,0 +1,34 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDClothingHeadIronCoif
+  parent: CEClothingHeadBase
+  name: iron coif
+  description: Many metal rings woven into a headdress. Light enough, well protects against cuts.
+  components:
+  - type: Sprite
+    sprite: _KD/Clothing/Head/Helmets/iron_coif.rsi
+  - type: Clothing
+    sprite: _KD/Clothing/Head/Helmets/iron_coif.rsi
+  - type: KDUnderHelmet
+  - type: HideLayerClothing
+    slots:
+    - Hair
+  - type: Armor
+    modifiers:
+      coefficients: {}
+    typeZoneProtection:
+      Slash:
+        Head: 0.75
+        Neck: 0.75
+      Puncture:
+        Head: 0.10
+        Neck: 0.10
+      Blunt:
+        Head: 0.20
+        Neck: 0.20
+  - type: StaminaResistance
+    damageCoefficient: 0.85
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 3

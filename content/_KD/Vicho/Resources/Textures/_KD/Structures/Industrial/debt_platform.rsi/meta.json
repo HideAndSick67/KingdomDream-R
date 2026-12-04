@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "All rights reserved",
+  "copyright": "RustyRider",
+  "size": {
+    "x": 39,
+    "y": 39
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "warrant"
+    }
+  ]
+}

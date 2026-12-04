@@ -1,0 +1,31 @@
+# SS14 baseline + KingdomDream: Prototypes/status_effects.yml
+
+- type: statusEffect
+  id: Stun
+  alert: Stun
+
+- type: statusEffect
+  id: SlowedDown
+
+- type: statusEffect
+  id: Jitter
+  alwaysAllowed: true
+
+- type: statusEffect
+  id: Stutter
+
+- type: statusEffect
+  id: Electrocution
+
+- type: statusEffect
+  id: Drunk
+
+- type: statusEffect
+  id: SlurredSpeechr
+
+- type: statusEffect
+  id: Corporeal
+  alert: Corporeal
+
+- type: statusEffect
+  id: Pacified #cannot attack

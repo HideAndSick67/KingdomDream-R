@@ -1,0 +1,65 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDCopperOre10
+  parent: KDCopperOre1
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  id: KDCopperOre1
+  parent: BaseItem
+  name: copper ore
+  description: A piece of pale, heavy copper.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _KD/Objects/Materials/Metals/copper_ore.rsi
+    layers:
+    - state: ore1
+      map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: KDCopperOre
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ore1
+    - ore2
+    - ore3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      KDCopper: 2
+
+- type: entity
+  id: KDGoldOre1
+  parent: BaseItem
+  name: gold ore
+  description: A piece of soft, pure gold.
+  categories: [ ForkFiltered, DoNotMap ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _KD/Objects/Materials/Metals/gold_ore.rsi
+    layers:
+    - state: ore1
+      map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: KDGoldOre
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ore1
+    - ore2
+    - ore3
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      KDGold: 2

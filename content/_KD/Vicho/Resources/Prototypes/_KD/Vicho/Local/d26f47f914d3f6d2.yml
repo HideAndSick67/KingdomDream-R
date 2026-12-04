@@ -1,0 +1,72 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponBoneSpear
+  parent: KDBaseWeaponBoneSpear
+  name: bone spear
+  description: A bone from which a semblance of a spearhead was carefully carved. Securely tied to a roughly hewn handle.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Spear/bone.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEBone: 20
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDBaseWeaponBoneSpear
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  - CEBaseWeaponThrowable
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: ThrowingAngle
+    angle: -90
+  - type: EmbeddableProjectile
+    offset: -0.15,-0.15
+    removalTime: 1.5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 16
+  - type: MeleeWeapon
+    attackRate: 0.5
+    range: 2.75
+    angle: 10
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Piercing: 15
+    clickDamage:
+      types:
+        Piercing: 18
+    wideAnimation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    animationOffset: 2
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 5
+  - type: KDBonusDistanceMeleeDamage
+    minDistance: 2.25
+    bonusDamage:
+      types:
+        Piercing: 8
+  - type: Wieldable
+  - type: Clothing
+    slots:
+    - neck
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1

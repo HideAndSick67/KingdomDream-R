@@ -1,0 +1,113 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDChurchBell
+  parent: BaseItem
+  name: lady's bell
+  description: A bell that allows you to notify all residents of the kingdom.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Decorations/bell.rsi
+    state: icon
+  - type: EmitSoundOnTrigger
+    sound:
+      path: /Audio/_CE/Effects/bell.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_CE/Effects/bell_short.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: EmitSoundOnUIOpen
+    sound:
+      path: /Audio/_CE/Effects/bell.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: ActivatableUI
+    key: enum.CommunicationsConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CommunicationsConsoleUiKey.Key:
+        type: CommunicationsBellBoundUserInterface
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-church
+    color: "#ffffff"
+    global: true
+    announceSentBy: false
+    sound: /Audio/_KD/Announce/bell_toll.ogg
+  - type: UseDelay
+    delay: 1.5
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      path: /Audio/_CE/Effects/bell_short.ogg
+      params:
+        variation: 0.03
+        volume: 3
+    damage:
+      types:
+        Blunt: 4
+  - type: Tag
+    tags:
+    - Payload
+
+- type: entity
+  id: KDKingBell
+  parent: BaseItem
+  name: king's bell
+  description: A bell that allows you to notify all residents of the kingdom.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Decorations/bell.rsi
+    state: icon
+  - type: EmitSoundOnTrigger
+    sound:
+      path: /Audio/_CE/Effects/bell.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_CE/Effects/bell_short.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: EmitSoundOnUIOpen
+    sound:
+      path: /Audio/_CE/Effects/bell.ogg
+      params:
+        variation: 0.03
+        volume: 3
+  - type: ActivatableUI
+    key: enum.CommunicationsConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CommunicationsConsoleUiKey.Key:
+        type: CommunicationsBellBoundUserInterface
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-king
+    color: "#5136ff"
+    global: true
+    announceSentBy: false
+    sound: /Audio/_KD/Announce/bell_toll.ogg
+  - type: UseDelay
+    delay: 1.5
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    soundHit:
+      path: /Audio/_CE/Effects/bell_short.ogg
+      params:
+        variation: 0.03
+        volume: 3
+    damage:
+      types:
+        Blunt: 4
+  - type: Tag
+    tags:
+    - Payload

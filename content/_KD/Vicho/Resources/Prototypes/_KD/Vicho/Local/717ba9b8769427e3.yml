@@ -1,0 +1,13 @@
+# Оригинальные записи KingdomDream
+
+- type: trait
+  id: NoFamily
+  name: trait-no-family-name
+  description: trait-no-family-desc
+  category: Family
+  components:
+  - type: NoFamily
+
+- type: traitCategory
+  id: Family
+  name: trait-category-family

@@ -1,0 +1,76 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponSpearIron
+  parent: KDBaseWeaponSpear
+  name: iron spear
+  description: A reliable spear that is standard in the Zellasian Empire. It strikes far, but slowly.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Spear/iron.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEIron: 10
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDBaseWeaponSpear
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  - CEBaseWeaponThrowable
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: ThrowingAngle
+    angle: -90
+  - type: EmbeddableProjectile
+    offset: -0.15,-0.15
+    removalTime: 1.5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 16
+  - type: MeleeWeapon
+    attackRate: 0.5
+    range: 2.75
+    angle: 10 #Lower in 4 times
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Piercing: 23
+    clickDamage:
+      types:
+        Piercing: 26
+    wideAnimation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    animationOffset: 2
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 7
+  - type: KDBonusDistanceMeleeDamage
+    minDistance: 2.25
+    bonusDamage:
+      types:
+        Piercing: 8
+  - type: Wieldable
+  - type: Clothing
+    slots:
+    - neck
+    - belt
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: GrabBlockingWeapon

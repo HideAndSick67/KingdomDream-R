@@ -1,0 +1,18 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDSurgicalThread
+  parent: BaseItem
+  name: хирургическая нить
+  description: Невероятно тонкая иголка, насаженная на покрытую спиртовым раствором нить. В умелых руках может быть использована для зашивания конечностей и ран. Хватает на пять применений.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _KD/Interface/Skills/surgery.rsi
+    state: surgery
+  - type: KDSurgicalThread
+    usesRemaining: 5
+  - type: StaticPrice
+    price: 6

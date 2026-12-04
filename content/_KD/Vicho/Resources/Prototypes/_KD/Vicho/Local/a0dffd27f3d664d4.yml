@@ -1,0 +1,71 @@
+# Оригинальные записи KingdomDream
+
+- type: playTimeTracker
+  id: KDJobAristocrat
+
+# Church
+
+- type: playTimeTracker
+  id: KDJobGuardsman
+
+- type: playTimeTracker
+  id: KDJobChurchPilgrim
+
+- type: playTimeTracker
+  id: KDJobCourtMage
+
+- type: playTimeTracker
+  id: KDJobHeadman
+
+- type: playTimeTracker
+  id: KDJobChurchFlagellant
+
+# Guard
+
+- type: playTimeTracker
+  id: KDJobGuardCommander
+
+- type: playTimeTracker
+  id: KDJobGuardZhelejov
+
+- type: playTimeTracker
+  id: KDJobChurchInquisitor
+
+- type: playTimeTracker
+  id: KDJobJester
+
+- type: playTimeTracker
+  id: KDJobChurchLady
+
+- type: playTimeTracker
+  id: KDJobLumberjack
+
+- type: playTimeTracker
+  id: KDJobMasterMiner
+
+- type: playTimeTracker
+  id: KDJobMiner
+
+- type: playTimeTracker
+  id: KDJobNobleman
+
+# Miner-Brotherhood
+
+- type: playTimeTracker
+  id: KDJobChurchPreacher
+
+- type: playTimeTracker
+  id: KDJobRecruit
+# Guild
+
+- type: playTimeTracker
+  id: KDJobSergeant
+
+- type: playTimeTracker
+  id: KDJobSmelter
+
+- type: playTimeTracker
+  id: KDJobTaverner
+
+- type: playTimeTracker
+  id: KDJobYeomen

@@ -1,0 +1,93 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWayStorage
+  parent: BaseStructure
+  name: way storage
+  description: A magical machine able to move objects across great distances.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  # TODO: временный спрайт малого ящика, заменить на собственный.
+  - type: Sprite
+    sprite: _KD/Structures/Specific/way_storage.rsi
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - state: icon
+  - type: Icon
+    sprite: _KD/Structures/Specific/way_storage.rsi
+    state: icon
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: ApcPowerReceiver
+    powerLoad: 0.1
+  - type: ExtensionCableReceiver
+    receptionRange: 0
+  - type: Speech
+    speechSounds: null
+  - type: KDWayStorage
+    # Что считается оружием и бронёй: кладётся только в слоты.
+    gear:
+      components:
+      - Armor
+      - Gun
+      - Blocking
+      - KDMeleeWeaponStaminaCost
+      - KDParryWeapon
+    # Оружие без этих компонентов. Кирка, лопата, серп и молот считаются инструментами.
+    extraGear:
+    - CEWeaponDaggerIron
+    - CEWeaponDaggerHatchet
+    - CEWeaponMaceTwoHandedGuardrail
+    - KDWeaponDaggerIce
+    - KDWeaponSkimitarIron
+    - KDWeaponSharpShovel
+  - type: ActivatableUI
+    key: enum.KDWayStorageWindowKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUIRequiresAnchor
+  - type: UserInterface
+    interfaces:
+      enum.KDWayStorageWindowKey.Key:
+        type: KDWayStorageBui
+  - type: Storage
+    grid:
+    - 0,0,7,7
+    maxItemSize: Ginormous
+    openOnActivate: false
+    showVerb: false
+    blacklist:
+      components:
+      - MobState
+  - type: ItemSlots
+    slots:
+      kd_way_slot_1: &kdWaySlot
+        name: kd-way-storage-slot
+        swap: false
+        ejectOnBreak: true
+      kd_way_slot_2: *kdWaySlot
+      kd_way_slot_3: *kdWaySlot
+      kd_way_slot_4: *kdWaySlot
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: [ ]
+      kd_way_slot_1: !type:ContainerSlot {}
+      kd_way_slot_2: !type:ContainerSlot {}
+      kd_way_slot_3: !type:ContainerSlot {}
+      kd_way_slot_4: !type:ContainerSlot {}

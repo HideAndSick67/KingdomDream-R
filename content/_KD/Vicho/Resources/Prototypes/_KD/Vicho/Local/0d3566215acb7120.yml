@@ -1,0 +1,55 @@
+# Оригинальные записи KingdomDream
+
+- type: meleeSwingSet
+  id: KDMeleeThrustSlash
+  light:
+  - swing: KDSwingThrustLight
+  - swing: KDSwingThrustLight
+    mirror: true
+  - swing: KDSwingThrustLight
+  finisher:
+    swing: KDSwingThrustFinisher
+  downed:
+    swing: KDSwingThrustDown
+  heavy:
+  - swing: KDSwingSlashHeavy
+  - swing: KDSwingSlashHeavy
+    mirror: true
+  windup:
+    restOffset: -0.4, -0.3
+    restRotation: -45
+    raisedOffset: -0.55, 0.15
+    raisedRotation: -150
+    userOffset: 0, 0.06
+  heavySound:
+    path: /Audio/_KD/Weapons/Melee/heavy_swing.ogg
+    params:
+      volume: -3
+      variation: 0.08
+
+- type: meleeSwingSet
+  id: KDMeleeHammer
+  light:
+  - swing: KDSwingBashLight
+  - swing: KDSwingBashJab
+  - swing: KDSwingBashLight
+    mirror: true
+  - swing: KDSwingCleaveChop
+  finisher:
+    swing: KDSwingCleaveSmash
+  downed:
+    swing: KDSwingCleaveSmash
+  heavy:
+  - swing: KDSwingHammerSweep
+  windup:
+    restOffset: -0.4, -0.2
+    restRotation: -55
+    raisedOffset: -0.1, 0.4
+    raisedRotation: -170
+    userOffset: 0, 0.08
+  heavySound:
+    path: /Audio/_KD/Weapons/Melee/heavy_swing.ogg
+    params:
+      volume: -2
+      pitch: 0.8
+      variation: 0.06

@@ -1,0 +1,11 @@
+# SS14 baseline + KingdomDream: Prototypes/SoundCollections/drink_close_sounds.yml
+
+- type: soundCollection
+  id: bottleCloseSounds
+  files:
+  - /Audio/Items/bottle_close1.ogg
+
+- type: soundCollection
+  id: flaskCloseSounds
+  files:
+  - /Audio/Items/flask_close1.ogg

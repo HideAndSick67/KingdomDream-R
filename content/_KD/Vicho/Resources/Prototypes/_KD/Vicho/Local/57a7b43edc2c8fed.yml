@@ -1,0 +1,48 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponMace
+  parent: KDBaseWeaponMace
+  name: mace
+  description: A mace
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Mace/mace.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+      CEIron: 30
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 3
+
+- type: entity
+  id: KDBaseWeaponMace
+  parent:
+  - BaseItem
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 1.15
+    range: 1
+    angle: 150
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Blunt: 20
+    soundHit:
+      collection: MetalThud
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: Clothing
+    slots:
+    - neck
+    - belt
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1

@@ -1,0 +1,33 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDSpineguardSpike1
+  parent: KDSpineguardSpikeBase
+  name: spineguard spike
+  description: A small, slender needle - sharp and strong.
+  suffix: 1
+  components:
+  - type: Stack
+    stackType: KDSpineguardSpike
+    count: 1
+  - type: Material
+  - type: CP14MagicEssenceContainer
+    essences:
+      Beast: 1
+      Chaos: 1
+
+- type: entity
+  id: KDSpineguardSpikeBase
+  parent: BaseItem
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,0,0 # 1x1
+  - type: Sprite
+    sprite: _KD/Objects/Materials/spineguard_spike.rsi
+    layers:
+      - state: spike
+        map: ["base"]

@@ -1,0 +1,39 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponDaggerIce
+  parent: CEBaseWeaponDagger
+  name: ice dagger
+  description: A sharp ice dagger, not very durable but can temporarily replace real weapons.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Dagger/ice.rsi
+    state: icon
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 3
+        Piercing: 3
+        Cold: 4
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 15
+        Piercing: 3
+        Cold: 4
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: TimedDespawn
+    lifetime: 60
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 3

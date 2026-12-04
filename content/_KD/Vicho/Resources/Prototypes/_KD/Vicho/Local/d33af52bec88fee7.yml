@@ -1,0 +1,58 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDDebtWarrantPlatform
+  parent:
+  - CEConstructibleMachine
+  - CEBaseMachinePowered
+  - BaseMachine
+  name: debtors' warrant
+  description: A fixed magical apparatus for viewing and closing guild debts.
+  categories: [ ForkFiltered ]
+  components:
+  - type: PlacementReplacement
+    key: walls
+  - type: Sprite
+    drawdepth: FloorTiles
+    snapCardinals: true
+    sprite: _KD/Structures/Industrial/debt_platform.rsi
+    layers:
+    - state: base
+    - state: warrant
+  - type: Icon
+    sprite: _KD/Structures/Industrial/debt_platform.rsi
+    state: warrant
+  - type: Clickable
+  - type: InteractionOutline
+  - type: PlaceableSurface
+  - type: ItemPlacer
+    maxEntities: 0
+    whitelist:
+      tags:
+      - CECoin
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - Impassable
+        - MidImpassable
+        - LowImpassable
+        hard: false
+  - type: ApcPowerReceiver
+    powerLoad: 0.1
+  - type: ActivatableUI
+    key: enum.KDDebtUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.KDDebtUiKey.Key:
+        type: KDDebtBoundUserInterface
+  - type: KDDebtConsole
+    handheld: false
+  - type: ExtensionCableReceiver
+    receptionRange: 0

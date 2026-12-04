@@ -1,0 +1,57 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponRapierIron
+  parent: KDBaseWeaponRapier
+  name: rapier
+  description: An elegant and finely balanced blade, favored by Zellasian officers for its reach and precision. Its craftsmanship reflects imperial tradition and deadly efficiency.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/Rapier/iron.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 10
+      CEIron: 10
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 4
+
+- type: entity
+  id: KDBaseWeaponRapier
+  parent:
+  - BaseItem
+  - CEBaseWeaponChemical
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  - CEBaseWeaponSharp
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 1.5
+    range: 1.2
+    angle: 20
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Piercing: 20
+    wideAnimation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 5
+  - type: Clothing
+    slots:
+    - belt
+    equipWhileMoving: true
+    equipDelay: 0.5
+    unequipDelay: 0.5
+  - type: KDParryWeapon
+    parryCost: 5
+    parryWindow: 1.5
+  - type: Tag
+    tags:
+    - Knife
+  - type: GrabBlockingWeapon

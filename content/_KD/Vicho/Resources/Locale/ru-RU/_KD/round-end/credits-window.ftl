@@ -1,0 +1,20 @@
+kd-credits-window-fast-forward = Перемотка
+kd-credits-window-normal-speed = Обычная скорость
+kd-credits-window-round-header = [font size=36][color=yellow]Представление: #{$roundId}[/color][/font]
+kd-credits-window-player-count = [font size=28]Количество актёров: {$count}[/font]
+kd-credits-window-map-name = [font size=28]Представление было на: {$mapName}[/font]
+kd-credits-window-scene = [font size=28]Сцена: {$gamemode}[/font]
+kd-credits-window-days-lived = [font size=28]Прожито дней: {$days}[/font]
+kd-credits-window-actors-header = [font size=32][color=yellow]Актёры:[/color][/font]
+kd-credits-window-player-info = [color=gray]{$playerOOCName}[/color] как [color={$icNameColor}]{$playerICName}[/color] - [color=orange]{$playerRole}[/color]
+kd-credits-window-player-observer = [color=gray]{$playerOOCName}[/color] как [color=lightblue]{$playerICName}[/color] - наблюдатель
+kd-credits-window-final-credit = [font size=160][color=#FFD700]Kingdom Dream by @desstrinity[/color][/font]
+kd-credits-window-thief-notes-header = [font size=28][color=yellow]Заметки воров:[/color][/font]
+kd-credits-window-thief-note-entry = [color=gray]{$playerICName}[/color]: [font size=12][color=#aaaaaa]"{$note}"[/color][/font]
+kd-credits-window-family-header = [font size=24][color=#d99ab5]Семья {$surname}[/color][/font]
+kd-credits-window-family-member = [font size=13][color=#c98aa8]{$familyRole}[/color][/font]
+kd-credits-window-player-debt = [font size=13][color=#d9a441]Долг: {$debt} медных[/color][/font]
+kd-credits-window-player-repaid = [font size=13][color=#7ec850]Погашено: {$repaid} медных[/color][/font]
+kd-credits-window-screenwriter-header = [font size=28][color=yellow]Сценарист:[/color][/font]
+kd-credits-window-screenwriter = [font size=22][color=#FFD700]{$name}[/color][/font]
+kd-credits-window-screenwriter-assistants = [font size=18][color=#d99ab5]Ассистенты: {$names}[/color][/font]

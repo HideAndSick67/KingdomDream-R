@@ -1,0 +1,30 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: WhitePlantLumiMushroom
+  parent:
+  - CEPlantBase
+  - CEPlantBaseSolarEnergy
+  - CEPlantBaseSingleHarvest
+  - CEPlantBaseGrowing1Day
+  - CEPlantBaseMetabolizer1Day
+  - CEPlantBaseMetabolizerWater
+  - CEPlantBaseFloralWildType
+  name: lumi mushroom
+  description: growing lumi mushroom
+  components:
+  - type: CEPlantVisuals
+    growthSteps: 2
+    readyVariations: 1
+  - type: Sprite
+    sprite: _KD/Structures/Nature/Farm/lumishroom.rsi
+    layers:
+    - state: liq-1
+      sprite: _CE/Structures/Nature/Farm/watered.rsi
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: grow-1
+      map: ["enum.PlantVisualLayers.Base"]
+  - type: CEPlantAdditionalProduceOnInteract
+    produce:
+      CP14LumiMushroom: 1

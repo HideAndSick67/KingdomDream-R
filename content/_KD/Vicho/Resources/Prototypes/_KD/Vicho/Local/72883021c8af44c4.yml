@@ -1,0 +1,16 @@
+# Оригинальные записи KingdomDream
+
+- type: flavor
+  id: CP14Sweetly
+  flavorType: Base
+  description: cp14-flavor-base-sweetly
+
+- type: flavor
+  id: CP14Magic
+  flavorType: Base
+  description: cp14-flavor-base-magic
+
+- type: flavor
+  id: CP14VerySweet
+  flavorType: Base
+  description: cp14-flavor-base-very-sweet

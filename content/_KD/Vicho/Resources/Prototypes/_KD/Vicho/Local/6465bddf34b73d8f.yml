@@ -1,0 +1,58 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDWeaponWoodClub
+  parent: KDBaseWeaponWoodClub
+  name: rough wooden club
+  description: A hefty piece of log tied to a crudely carved handle. It's hard to fight with such a weapon, but in an extreme situation it's better than nothing.
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Tools/Weapons/Melee/WarHammer/wood.rsi
+    state: icon
+  - type: PhysicalComposition
+    materialComposition:
+      CEWood: 20
+  - type: CP14MagicEssenceContainer
+    essences:
+      Chaos: 5
+
+- type: entity
+  id: KDBaseWeaponWoodClub
+  parent:
+  - BaseItem
+  - KDBaseWeaponDestructible
+  - KDBaseWeaponSelfDamage
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: MeleeWeapon
+    clickDamageModifier: 0.1
+    attackRate: 0.45 # 2 секунд
+    range: 1.5
+    angle: 170
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      collection: MetalThud
+  - type: KDMeleeWeaponStaminaCost
+    stamina: 10
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 10
+        Structural: 5
+  - type: StaminaDamageOnHit
+    damage: 11 #для теста
+  - type: Wieldable
+  - type: Clothing
+    slots:
+    - neck
+    equipWhileMoving: true
+    equipDelay: 1
+    unequipDelay: 1
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85

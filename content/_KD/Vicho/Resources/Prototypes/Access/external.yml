@@ -1,0 +1,5 @@
+# SS14 baseline + KingdomDream: Prototypes/Access/external.yml
+
+- type: accessLevel
+  id: External
+  name: id-card-access-level-external

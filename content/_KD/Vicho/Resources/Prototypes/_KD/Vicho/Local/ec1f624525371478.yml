@@ -1,0 +1,25 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: BaseItem
+  id: CEKeyFile
+  name: key file
+  description: A file, ideal for sharpening keys, and reshaping them.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    storedRotation: 45
+  - type: Sprite
+    sprite: _CE/Objects/Tools/keys.rsi
+    state: file
+  - type: CEKeyFile
+  - type: UseDelay
+    delay: 1.0
+  # KD EDIT START
+  - type: PhysicalComposition
+    materialComposition:
+      CEIron: 10
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 2
+  # KD edit end

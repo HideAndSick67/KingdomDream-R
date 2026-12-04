@@ -1,0 +1,35 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorEngineeringStaff
+  suffix: Engineering Staff
+  components:
+  - type: CELock
+    autoGenerateShape: EngineeringStaff
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent:
+    - CEIronDoorEngineeringStaff
+    - CEIronDoorMirrored
+  id: CEIronDoorEngineeringStaffMirrored
+  suffix: Engineering Staff, Mirrored
+
+- type: entity
+  parent: CEIronDoor
+  id: CEIronDoorEngineeringTunnels
+  suffix: Engineering Tunnels
+  components:
+  - type: CELock
+    autoGenerateShape: EngineeringTunnels
+  - type: Lock
+    locked: true
+
+- type: entity
+  parent:
+    - CEIronDoorEngineeringTunnels
+    - CEIronDoorMirrored
+  id: CEIronDoorEngineeringTunnelsMirrored
+  suffix: Engineering Tunnels, Mirrored

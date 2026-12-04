@@ -1,0 +1,13 @@
+# SS14 baseline + KingdomDream: Prototypes/SoundCollections/lighter_sounds.yml
+
+- type: soundCollection
+  id: lighterOnSounds
+  files:
+  - /Audio/Items/Lighters/lighter1.ogg
+  - /Audio/Items/Lighters/lighter2.ogg
+  - /Audio/Items/Lighters/lighter3.ogg
+
+- type: soundCollection
+  id: lighterOffSounds
+  files:
+  - /Audio/Items/Lighters/lighter_off.ogg

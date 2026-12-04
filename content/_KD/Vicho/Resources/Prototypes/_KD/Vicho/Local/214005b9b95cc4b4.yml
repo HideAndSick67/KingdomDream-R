@@ -1,0 +1,50 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent: CEClothingPantsBase
+  id: CEClothingPantsAristocratic
+  name: aristocratic pants
+  description: Aristocratic pants, fit for a noble.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Pants/aristocratic.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Pants/aristocratic.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 2
+  # KD edit end
+
+- type: entity
+  parent: CEClothingPantsBase
+  id: CEClothingPantsBrown
+  name: brown pants
+  description: Sturdy brown pants designed for work and travel.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Pants/brown.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Pants/brown.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+  # KD edit end
+
+- type: entity
+  parent: CEClothingPantsBase
+  id: CEClothingPantsGreen
+  name: green pants
+  description: Comfortable green pants that blend well with natural surroundings.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Pants/green.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Pants/green.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 1
+  # KD edit end

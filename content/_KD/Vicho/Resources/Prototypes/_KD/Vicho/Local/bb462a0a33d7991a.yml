@@ -1,0 +1,11 @@
+# Оригинальные записи KingdomDream
+
+- type: tile
+  id: KDTransparent
+  name: kd-tiles-transparent
+  sprite: /Textures/_KD/Tiles/transparent.png
+  # Treated as an opening by the Z-level systems, so the level below is visible
+  # through the hatch instead of rendering a black hole.
+  transparent: true
+  friction: 1.5
+  heatCapacity: 10000

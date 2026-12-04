@@ -58,6 +58,7 @@ pub fn mount_resources() -> Result<(Resources, PathBuf), String> {
         }
         resources.mount(overlay);
     }
+    crate::kd::vicho_resources::mount(&mut resources);
     resources.mount(&ss14);
     Ok((resources, ss14))
 }

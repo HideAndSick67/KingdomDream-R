@@ -1,0 +1,59 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDPistolProjectile
+  parent: KDBulletProjectile
+  name: пуля
+  categories: [ ForkFiltered ]
+  components:
+  - type: Ammo
+    muzzleFlash: KDMuzzleBlast
+
+- type: entity
+  id: KDBulletProjectile
+  parent: KDBaseArrow
+  name: пуля
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _KD/Objects/Weapons/Bullet/bullet-projectile.rsi
+    state: icon
+    noRot: true
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 125
+        Shock: 25
+    deleteOnCollide: true
+    onlyCollideWhenShot: false
+  - type: Ammo
+  - type: Tag
+    tags:
+    - KDBullet
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.1
+        density: 10
+        mask:
+        - ItemMask
+        restitution: 0.1
+        friction: 0.2
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: TimedDespawn
+    lifetime: 4
+  - type: ThrowingAngle
+    angle: 0
+  - type: MuzzleSmokeTrail
+    ribbon: true
+    trailLength: 2.6
+    trailThickness: 0.11
+    trailMaxAlpha: 0.3

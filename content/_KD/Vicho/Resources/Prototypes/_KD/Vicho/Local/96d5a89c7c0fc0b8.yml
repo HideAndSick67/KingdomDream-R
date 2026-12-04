@@ -1,0 +1,39 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  parent:
+  - CEClothingCloakBase
+  id: CEClothingCloakVampireWhite
+  name: white vampire cloak
+  description: An elegant white cloak favored by vampire nobility.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Cloak/vamipre_white.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Cloak/vamipre_white.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 6
+      Order: 2
+      Life: 2
+  # KD edit end
+
+- type: entity
+  parent:
+  - CEClothingCloakBase
+  id: CEClothingCloakVampireRed
+  name: red vampire cloak
+  description: A crimson cloak favored by vampiric aristocracy.
+  components:
+  - type: Sprite
+    sprite: _CE/Clothing/Cloak/Cloak/vampire_red.rsi
+  - type: Clothing
+    sprite: _CE/Clothing/Cloak/Cloak/vampire_red.rsi
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Void: 6
+      Order: 2
+      Life: 2
+  # KD edit end

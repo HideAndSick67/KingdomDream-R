@@ -1,0 +1,95 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDCourtMage
+  setPreference: true
+  name: kd-job-name-court-mage
+  description: kd-job-desc-court-mage
+  playTimeTracker: KDJobCourtMage
+  startingGear: KDCourtMageGear
+  icon: CEJobIconGuardCommander
+  requireAdminNotify: true
+  joinNotifyCrew: false
+  canBeAntag: false
+  lateJoinAllowed: true
+  supervisors: kd-job-supervisors-guard-commander
+  weight: 3
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 3
+        HarmfulMagic:
+          max: 8
+        PeacefulMagic:
+          max: 4
+        Craftsmanship:
+          max: 2
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+      - KDTeaching
+      - MagicWordDecipher
+    - type: CESalaryCounter
+      salary: 400
+    - type: KDSocialClass
+      socialClass: KDSocialClassHighAristocracy
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 9500
+  - !type:DepartmentTimeRequirement
+    department: KDChurch
+    time: 3h
+  - !type:RoleTimeRequirement
+    role: KDJobHeadman
+    time: 1h
+  - !type:AgeRequirement
+    requiredAge: 22
+  - !type:SpeciesRequirement
+    species: [ CEHuman, CEDwarf, CEElf ]
+
+- type: startingGear
+  id: KDCourtMageGear
+  equipment:
+    belt: KDKeyRingCourtMage
+    pocket1: KDWalletFilledCourtMage
+    shirt: CEClothingShirtWhiteCollar
+    pants: CEClothingPantsAristocratic
+    shoes: CEClothingShoesAristocraticBlack
+  inhand:
+    - KDWeaponMageWound
+
+- type: entity
+  id: KDKeyRingCourtMage
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CEKeyCastleGate
+    - id: CEKeyStorage
+    - id: CEKeyCourtMage
+
+- type: entity
+  id: KDWalletFilledCourtMage
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinGold10
+    - id: CECoinGold5
+    - id: CECoinSilver10
+    - id: CECoinCopper10

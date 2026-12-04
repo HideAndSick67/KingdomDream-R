@@ -1,0 +1,11 @@
+# SS14 baseline + KingdomDream: Prototypes/InventoryTemplates/head_inventory_template.yml
+
+- type: inventoryTemplate
+  id: head
+  slots:
+  - name: head
+    slotTexture: head
+    slotFlags: HEAD
+    uiWindowPos: 0,1
+    strippingWindowPos: 0,0
+    displayName: Head

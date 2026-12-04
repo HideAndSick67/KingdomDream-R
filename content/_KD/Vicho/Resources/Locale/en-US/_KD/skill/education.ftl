@@ -1,0 +1,11 @@
+﻿kd-skill-teaching-name = Teaching
+kd-skill-teaching-desc = Allows you to teach other characters, transferring experience in the Education branch to them.
+kd-education-teach-verb = Teach
+kd-education-teach-group-verb = Teach nearby group
+kd-education-teach-cooldown = You need rest before teaching again. Retry in {$seconds}s.
+kd-education-teach-group-empty = There is nobody nearby to teach.
+kd-education-teach-success-target-quality = {$user} taught you (teaching quality: {$quality}).
+kd-education-teach-start-teacher = You begin teaching {$target}...
+kd-education-teach-start-target = {$user} begins teaching you.
+kd-education-teach-success-teacher = You taught {$target}.
+kd-education-teach-fail = Teaching was interrupted.

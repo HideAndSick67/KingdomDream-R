@@ -1,0 +1,59 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDMasterMiner
+  setPreference: true
+  name: kd-job-name-masterminer
+  description: kd-job-desc-masterminer
+  playTimeTracker: KDJobMasterMiner
+  startingGear: KDMasterMinerGear
+  icon: CEJobIconMasterMiner
+  supervisors: ce-job-supervisors-empire
+  canBeAntag: true
+  lateJoinAllowed: true
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        HarmfulMagic:
+          max: 0
+        PeacefulMagic:
+          max: 0
+        Athletic:
+          max: 3
+        Craftsmanship:
+          max: 0
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 4h
+  - !type:SexRequirement
+    sex: Male
+
+- type: startingGear
+  id: KDMasterMinerGear
+  equipment:
+    pocket1: KDWalletFilledMasterMiner
+  storage:
+    back: [CELantern]
+
+- type: entity
+  id: KDWalletFilledMasterMiner
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents: #40cp total
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10

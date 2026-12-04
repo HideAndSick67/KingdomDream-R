@@ -1,0 +1,26 @@
+# Оригинальные записи KingdomDream
+
+- type: entity
+  id: KDMobStarving
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  #- type: Hunger
+  #  starvationDamage:
+  #    types:
+  #      Cold: 0.25
+  #      Bloodloss: 0.25
+  #- type: Thirst
+  #  starvationDamage:
+  #    types:
+  #      Cold: 0.25
+  #      Bloodloss: 0.25
+  - type: Temperature
+    CurrentTemperature: 310.15
+    SpecificHeat: 3500
+    ColdDamageThreshold: 260.0
+    HeatDamageThreshold: 320.0
+  - type: TemperatureDamage
+    ColdDamage: 1
+    HeatDamage: 1
+    DamageType: Cold

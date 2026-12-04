@@ -1,0 +1,66 @@
+# Оригинальные записи KingdomDream
+
+- type: job
+  id: KDTaverner
+  setPreference: true
+  name: kd-job-name-taverner
+  description: kd-job-desc-taverner
+  playTimeTracker: KDJobTaverner
+  startingGear: KDTavernerGear
+  icon: KDJobIconTaverner
+  canBeAntag: true
+  lateJoinAllowed: true
+  supervisors: ce-job-supervisors-empire
+  weight: 1
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: CESkillStorage
+      skillPoints:
+        Education:
+          max: 0
+        PeacefulMagic:
+          max: 1.5
+      availableSkillTrees:
+      - Athletic
+      - Craftsmanship
+      - Education
+      - Electromancy
+      - Healing
+      - Hydrosophistry
+      - Illusion
+      - Metamagic
+      - Pyrokinetic
+      freeLearnedSkills:
+      - KDReading
+      - KDWriting
+    - type: CESalaryCounter
+      salary: 30
+
+- type: startingGear
+  id: KDTavernerGear
+  equipment:
+    belt: KDKeyRingTaverner
+    pocket1: KDWalletFilledTaverner
+
+- type: entity
+  id: KDKeyRingTaverner
+  parent: CEBaseKeyRing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: KDKeyTaverner
+
+- type: entity
+  id: KDWalletFilledTaverner
+  parent: CEWallet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StorageFill
+    contents:
+    - id: CECoinSilver1
+    - id: CECoinSilver1
+    - id: CECoinCopper10
+    - id: CECoinCopper10
+    - id: CECoinCopper5
