@@ -1,0 +1,14 @@
+# Из Resources/Prototypes/_CE/Entities/Actions/zLevels.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4;
+# тот же прототип: CrystallEdge @ ea62c034c064343dd5b432e48cfa0ffef8c35202.
+- type: entity
+  id: CEActionToggleLookUp
+  name: Look up
+  description: You lift your head and look up at the sky.
+  components:
+  - type: Action
+    checkCanInteract: false
+    icon:
+      sprite: _CE/Actions/misc.rsi
+      state: eye
+  - type: InstantAction
+    event: !type:CEToggleZLevelLookUpAction

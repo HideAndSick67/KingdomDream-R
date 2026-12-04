@@ -17,6 +17,7 @@ mod pulling;
 mod safe_fall;
 mod vehicle;
 mod view_rules;
+mod viewer;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     air_caught::install(world, side);
@@ -25,6 +26,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     flight_control::install(world, side);
     flight_trail::install(world, side);
     vehicle::install(world, side);
+    viewer::install(world, side);
     movement::install(world, side);
     landing::install(world, side);
     chasm::install(world, side);
