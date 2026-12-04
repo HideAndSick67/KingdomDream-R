@@ -4,6 +4,7 @@ pub(crate) mod levels;
 mod levels_plan;
 mod floor_hatch;
 mod ground_despawn;
+pub(crate) mod player_placed_tiles;
 mod skill_tome;
 mod held_regeneration;
 mod magic_essence;
@@ -15,6 +16,7 @@ mod aperture_light;
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     floor_hatch::install(world, side);
     ground_despawn::install(world, side);
+    player_placed_tiles::install(world);
     crate::ce::skill_points::install(world);
     skill_tome::install(world, side);
     held_regeneration::install(world, side);

@@ -23,6 +23,7 @@ use bevy_ecs::world::World;
 use serde::{Deserialize, Serialize};
 
 use crate::Side;
+use crate::kd::player_placed_tiles;
 use crate::do_after::DoAfterDone;
 use crate::examine::loc;
 use crate::interaction::{AfterInteract, INTERACTION_RANGE, InteractionWorldExt};
@@ -149,13 +150,13 @@ fn pick_variant(world: &mut World, def: &TileDef) -> u8 {
     (def.placement_variants.len() - 1) as u8
 }
 
-fn set_tile_named(world: &mut World, grid: Entity, cell: TileCoord, id: &str, variant: u8) {
+fn set_tile_named(world: &mut World, grid: Entity, cell: TileCoord, id: &str, variant: u8) -> bool {
     let Some(type_id) = world
         .get_resource::<TileDefinitions>()
         .and_then(|d| d.by_id(id))
         .map(|d| d.type_id)
     else {
-        return;
+        return false;
     };
     let tile = Tile {
         type_id,
@@ -170,6 +171,7 @@ fn set_tile_named(world: &mut World, grid: Entity, cell: TileCoord, id: &str, va
         center - Vec2::splat(0.5),
         center + Vec2::splat(0.5),
     );
+    true
 }
 
 /// Положить тайл поверх текущего (`ReplaceTile`). `false` — слоёв уже предел.
@@ -195,8 +197,7 @@ pub fn replace_tile(
         world.entity_mut(grid).insert(history);
     }
     let variant = pick_variant(world, replacement);
-    set_tile_named(world, grid, cell, &replacement.id, variant);
-    true
+    set_tile_named(world, grid, cell, &replacement.id, variant)
 }
 
 /// Вскрыть тайл ломом (`TileSystem.PryTile`): только тайл, снимаемый ломом.
@@ -244,7 +245,7 @@ pub fn deconstruct_tile(
             (rng.next_f32() - 0.5, rng.next_f32() - 0.5, rng.next_f32())
         };
         let bounds = 1.0 - 0.1 * 2.0;
-        let at = EntityCoordinates::new(grid, cell.center() + Vec2::new(dx, dy) * bounds);
+        let at = EntityCoordinates::on_level(grid, cell.center() + Vec2::new(dx, dy) * bounds, cell.z);
         if let Ok(entity) = world.spawn_attached(&item, at) {
             let _ = world.set_coordinates(entity, at, Some(Angle(angle * std::f32::consts::TAU)));
         }
@@ -338,7 +339,7 @@ fn on_after_interact(world: &mut World, item: Entity, event: &mut AfterInteract)
         return;
     }
     // Центр клетки виден строителю — можно; иначе клетку не должна закрывать стена.
-    let center = world.to_map_coordinates(EntityCoordinates::new(grid, cell.center()));
+    let center = world.to_map_coordinates(EntityCoordinates::on_level(grid, cell.center(), cell.z));
     let can_access_center =
         center.is_some_and(|c| world.in_range_unobstructed_point(user, c, INTERACTION_RANGE));
     if !can_access_center && blocked_by_wall(world, grid, cell) {
@@ -364,7 +365,9 @@ fn on_after_interact(world: &mut World, item: Entity, event: &mut AfterInteract)
         if !world.try_use_stack(item, 1) {
             continue;
         }
-        replace_tile(world, grid, cell, &def);
+        if replace_tile(world, grid, cell, &def) {
+            player_placed_tiles::record(world, grid, cell);
+        }
         if let Some(sound) = &sound
             && let Some(at) = center
         {
@@ -456,11 +459,16 @@ fn on_tool_after_interact(world: &mut World, tool: Entity, event: &mut AfterInte
     if !def.deconstruct_tools.iter().any(|q| qualities.contains(q)) || def.base_turf.is_none() {
         return;
     }
+    if !player_placed_tiles::can_remove(world, tile.grid, tile.coord) {
+        let text = loc(world, "kd-tile-not-player-placed", &[]);
+        world.popup_entity_for(&text, event.user, event.user, PopupType::Small);
+        return;
+    }
     if component.requires_unobstructed && blocked_by_mobs(world, tile.grid, tile.coord) {
         return;
     }
     let Some(center) =
-        world.to_map_coordinates(EntityCoordinates::new(tile.grid, tile.coord.center()))
+        world.to_map_coordinates(EntityCoordinates::on_level(tile.grid, tile.coord.center(), tile.coord.z))
     else {
         return;
     };
@@ -488,7 +496,7 @@ pub(crate) fn blocked_by_mobs(world: &World, grid: Entity, cell: TileCoord) -> b
     if blocked_by_wall(world, grid, cell) {
         return true;
     }
-    let Some(center) = world.to_map_coordinates(EntityCoordinates::new(grid, cell.center())) else {
+    let Some(center) = world.to_map_coordinates(EntityCoordinates::on_level(grid, cell.center(), cell.z)) else {
         return false;
     };
     crate::entity_storage::entities_near(world, center, 0.45)
@@ -501,6 +509,9 @@ fn on_tool_done(world: &mut World, tool: Entity, event: &mut DoAfterDone<TileToo
         return;
     }
     let TileToolDoAfter { grid, cell } = event.event;
+    if !player_placed_tiles::can_remove(world, grid, cell) {
+        return;
+    }
     let Some(component) = world.get::<ToolTileCompatible>(tool).cloned() else {
         return;
     };

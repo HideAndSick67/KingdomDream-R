@@ -89,6 +89,9 @@ pub(crate) fn join_station(
     for &grid in extra {
         add_grid_to_station(world, station, grid, None);
     }
+    for grid in std::iter::once(base).chain(extra.iter().copied()) {
+        super::player_placed_tiles::protect(world, grid);
+    }
     crate::ce::z_levels::network::bind_station(world, base, extra);
     Ok(())
 }
