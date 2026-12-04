@@ -2,7 +2,7 @@
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Нет пока: контейнерных и ключевых машин, передачи урона и доступа водителя.
 
-use astrocore_ecs::{ComponentShutdown, EntityTerminating, EventWorldExt, MapInit, RegistryWorldExt};
+use astrocore_ecs::{ComponentShutdown, EntityTerminating, EventWorldExt, LifecycleWorldExt, MapInit, RegistryWorldExt};
 use astrocore_map::TransformWorldExt;
 use astrocore_movement::{bind_input_relay, unbind_input_relay};
 use astrocore_net::AppearanceWorldExt;
