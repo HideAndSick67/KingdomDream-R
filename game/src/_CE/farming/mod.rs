@@ -16,6 +16,7 @@ use bevy_ecs::{
 use crate::Side;
 
 mod additional;
+mod anchoring;
 mod examine;
 #[cfg(feature = "client")]
 mod fruit_visuals;
@@ -132,6 +133,7 @@ pub(super) fn install(world: &mut World, side: Side) {
         visuals::install(world);
     }
     if side.is_server() {
+        anchoring::install(world);
         world.subscribe::<Plant, MapInit>(|world, entity, _| init(world, entity));
         world.subscribe::<Plant, EntityUnpaused>(|world, entity, event| {
             if let Some(mut timer) = world.get_mut::<NextUpdate>(entity) {
