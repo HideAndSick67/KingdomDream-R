@@ -5,6 +5,8 @@ pub(crate) mod auto_tile_placement;
 pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
 pub(crate) mod drill;
+mod farming;
+pub(crate) mod roof;
 pub(crate) mod lock_key;
 pub(crate) mod magic_energy;
 pub(crate) mod ore_vein;
@@ -12,3 +14,8 @@ pub(crate) mod skill_points;
 pub(crate) mod thief;
 pub mod z_levels;
 pub(crate) mod z_mapping;
+
+pub(crate) fn install_farming(world: &mut bevy_ecs::world::World, side: crate::Side) {
+    roof::install(world);
+    farming::install(world, side);
+}

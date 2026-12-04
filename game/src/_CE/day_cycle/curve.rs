@@ -68,14 +68,18 @@ impl Cycle {
         (warped * period) as f32
     }
 
+    pub(super) fn intensity(&self, elapsed: f64) -> f32 {
+        wave(self.phase(elapsed), self.duration.max(1.0), self.max_light_level, self.min_light_level, 6)
+            .min(self.clip_light)
+    }
+
     pub(super) fn color_at(&self, base: Color, elapsed: f64) -> Color {
         if !self.enabled {
             return base;
         }
         let time = self.phase(elapsed);
         let period = self.duration.max(1.0);
-        let level = wave(time, period, self.max_light_level, self.min_light_level, 6)
-            .min(self.clip_light);
+        let level = self.intensity(elapsed);
         let red = wave(time, period, self.max_level.r, self.min_level.r, 4).min(self.clip_level.r);
         let green = wave(time, period, self.max_level.g, self.min_level.g, 10).min(self.clip_level.g);
         let blue = wave(time + period / 4.0, period / 2.0, self.max_level.b, self.min_level.b, 2)

@@ -56,6 +56,11 @@ pub(crate) fn attach(
     ));
 }
 
+/// Порог IsDayNow в исходном CEDayCycleSystem; крыши проверяются отдельно.
+pub(super) fn is_day(world: &World, map: Entity) -> bool {
+    world.get::<RunningCycle>(map).is_some_and(|cycle| cycle.settings.intensity(cycle.elapsed) >= 0.4)
+}
+
 fn tick(world: &mut World) {
     let Some(dt) = world.get_resource::<GameTime>().map(GameTime::frame_time)
         .filter(|dt| dt.is_finite() && *dt > 0.0) else { return; };

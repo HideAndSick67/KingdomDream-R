@@ -637,6 +637,7 @@ pub fn install_content(world: &mut World, side: Side) {
     lock::install(world, side);
     ce::lock_key::install(world, side);
     ce::day_cycle::install(world, side);
+    ce::install_farming(world, side);
     ce::door_popup::install(world, side);
     lights::install(world, side);
     gravity::install(world, side);
