@@ -1,7 +1,7 @@
 //! Серверный рост растений _CE: пассивная энергия, почва и расход при росте.
 //! Источник: Content.Server/_CE/Farming/CEFarmingSystem{,.Resourse}.cs и
 //! Content.Shared/_CE/Farming/Components @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: семена и проверка посадки.
+//! Нет пока: проверка растений, уже расставленных на карте.
 
 use astrocore_ecs::{
     EntityUnpaused, EventWorldExt, GameRng, GameTime, GameWorldExt, MapInit,
@@ -25,6 +25,7 @@ mod metabolism;
 mod network;
 mod plant_solution;
 mod produce;
+mod seeds;
 #[cfg(feature = "client")]
 mod visuals;
 use growth::{EnergyFromLight, Growing, Plant};
@@ -123,6 +124,7 @@ pub(super) fn install(world: &mut World, side: Side) {
     metabolism::install(world, side);
     gather::install(world, side);
     additional::install(world, side);
+    seeds::install(world, side);
     #[cfg(feature = "client")]
     if !side.is_server() {
         visuals::install(world);
