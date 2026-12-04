@@ -38,6 +38,7 @@ use crate::tools::{ToolWorldExt, register_tool_event};
 
 mod guided;
 mod guided_interaction;
+mod machine_board;
 
 /// Сущность в графе строительства (`ConstructionComponent`).
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -105,6 +106,7 @@ pub struct Edge {
 pub struct GraphNode {
     pub name: String,
     pub entity: Option<String>,
+    board_container: Option<String>,
     pub edges: Vec<Edge>,
     pub actions: Vec<DataNode>,
 }
@@ -191,7 +193,7 @@ impl Graph {
                 name.clone(),
                 GraphNode {
                     name,
-                    // `BoardNodeEntity` и подобные пока не переносятся: узел без смены сущности.
+                    board_container: item.get("entity").and_then(machine_board::container_name),
                     entity: item
                         .get("entity")
                         .and_then(DataNode::as_str)
@@ -840,10 +842,19 @@ pub fn change_node(
     let Some(target) = graph.nodes.get(node) else {
         return false;
     };
-    let previous = world
-        .get::<Construction>(entity)
-        .map(|c| c.node.clone())
-        .unwrap_or_default();
+    let Some(old_state) = world.get::<Construction>(entity) else {
+        return false;
+    };
+    let previous = old_state.node.clone();
+    let previous_target = old_state.target_node.clone();
+    let board_prototype = if let Some(container) = &target.board_container {
+        let Some(prototype) = machine_board::machine_prototype(world, entity, container) else {
+            return false;
+        };
+        Some(prototype.to_owned())
+    } else {
+        None
+    };
     if let Some(mut construction) = world.get_mut::<Construction>(entity) {
         construction.node = node.to_owned();
         if construction.target_node.as_deref() == Some(node) {
@@ -855,11 +866,18 @@ pub fn change_node(
         previous,
         current: node.to_owned(),
     };
-    if let Some(prototype) = &target.entity
-        && let Some(new) = change_entity(world, entity, user, prototype)
-    {
-        world.raise(new, &mut changed);
-        return true;
+    if let Some(prototype) = board_prototype.as_ref().or(target.entity.as_ref()) {
+        if let Some(new) = change_entity(world, entity, user, prototype) {
+            world.raise(new, &mut changed);
+            return true;
+        }
+        if board_prototype.is_some() {
+            if let Some(mut construction) = world.get_mut::<Construction>(entity) {
+                construction.node = changed.previous;
+                construction.target_node = previous_target;
+            }
+            return false;
+        }
     }
     if perform {
         perform_actions(world, entity, user, &target.actions);
@@ -1628,6 +1646,7 @@ pub fn audit(world: &mut World) -> Audit {
 
 pub fn install(world: &mut World, side: Side) {
     world.register_data_component::<Construction>();
+    machine_board::install(world);
     if !side.is_server() {
         world.register_net_event::<StartStructureConstruction>();
         return;

@@ -21,6 +21,7 @@ mod tests {
         GraphNode {
             name: name.into(),
             entity: None,
+            board_container: None,
             edges: edges
                 .iter()
                 .map(|to| Edge {
