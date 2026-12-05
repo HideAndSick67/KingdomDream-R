@@ -223,3 +223,50 @@ fn menu_builds_a_girder_from_steel_on_a_free_tile() {
     assert!(!start_structure_construction(&mut world, user, &request(3)));
     assert_eq!(world.get::<Stack>(steel).unwrap().count, 1);
 }
+
+#[test]
+fn construction_uses_the_local_floor_for_reach_and_spawn() {
+    use astrocore_map::{MapWorldExt, Tile};
+
+    let mut world = world_with(PROTOTYPES);
+    let grid = station(&mut world);
+    let floor = world
+        .resource::<astrocore_map::TileDefinitions>()
+        .tile("Plating")
+        .unwrap_or(Tile::new(1));
+    let level = -1;
+    let start = TileCoord::new(1, 1, level);
+    let target = TileCoord::new(2, 1, level);
+    world.set_tiles(grid, [(start, floor), (target, floor)]);
+    let user_at = EntityCoordinates::on_level(grid, start.center(), level);
+    let user = world.spawn_attached("Engineer", user_at).unwrap();
+    world.add_hand(user, "right", Hand::default());
+    let steel = world.spawn_attached("SheetSteel", user_at).unwrap();
+    assert!(world.try_pickup(user, steel, None, false));
+
+    // Та же клетка верхнего этажа занята и не должна мешать постройке внизу.
+    spawn_at(&mut world, "Blocker", grid, 2, 1);
+    let target_world = world
+        .to_map_coordinates(EntityCoordinates::on_level(grid, target.center(), level))
+        .unwrap();
+    let request = StartStructureConstruction {
+        prototype: "TestGirderRecipe".into(),
+        x: target_world.position.x,
+        y: target_world.position.y,
+        angle: 0.0,
+        ack: 7,
+    };
+    assert!(start_structure_construction(&mut world, user, &request));
+    world.run_tick();
+
+    let girder = world
+        .get::<astrocore_map::MapGrid>(grid)
+        .unwrap()
+        .anchored_at(target)
+        .iter()
+        .copied()
+        .find(|&entity| world.get::<Construction>(entity).is_some_and(|c| c.node == "girder"))
+        .expect("балка на нижнем этаже");
+    assert_eq!(world.map_coordinates(girder).unwrap().z, target_world.z);
+    assert!(at(&world, grid, 2, 1, "TestGirderEntity").is_none());
+}

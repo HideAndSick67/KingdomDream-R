@@ -1369,11 +1369,13 @@ pub fn start_structure_construction(
     let Some(grid) = astrocore_map::MapWorldExt::find_grid_at(world, point) else {
         return false;
     };
-    let local = world
-        .world_transform(grid)
-        .map_or(point.position, |t| t.to_local(point.position));
-    let level = world.world_transform(grid).map_or(0, |t| t.level);
-    let cell = TileCoord::containing(local, point.z - level);
+    let Some(grid_pose) = world.world_transform(grid) else {
+        return false;
+    };
+    let Some(local_z) = point.z.checked_sub(grid_pose.level) else {
+        return false;
+    };
+    let cell = TileCoord::containing(grid_pose.to_local(point.position), local_z);
     let placement = Placement {
         user,
         grid,
@@ -1390,7 +1392,7 @@ pub fn start_structure_construction(
     let Some(holding) = world.active_item(user) else {
         return false;
     };
-    let center = astrocore_map::EntityCoordinates::new(grid, cell.center());
+    let center = EntityCoordinates::on_level(grid, cell.center(), cell.z);
     let Some(target) = world.to_map_coordinates(center) else {
         return false;
     };
@@ -1497,7 +1499,7 @@ fn finish_build(world: &mut World, user: Entity, ack: u32, cancelled: bool) {
     }
     let prototype = graph(world, &build.recipe.graph)
         .and_then(|g| g.nodes.get(&build.edge.to).and_then(|n| n.entity.clone()));
-    let at = astrocore_map::EntityCoordinates::new(build.grid, build.cell.center());
+    let at = EntityCoordinates::on_level(build.grid, build.cell.center(), build.cell.z);
     let Some(entity) = prototype.and_then(|p| world.spawn_attached(&p, at).ok()) else {
         release_materials(world, &build.items);
         return;
