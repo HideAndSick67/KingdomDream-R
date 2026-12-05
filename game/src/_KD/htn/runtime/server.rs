@@ -16,7 +16,7 @@ use bevy_ecs::{
 use crate::htn::{Graph, Htn, plan, steering};
 use crate::mobs::{MobState, MobStateComponent};
 
-use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}, utility::Candidates, melee};
+use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}, utility::{Candidates, service}, melee};
 
 const PLANS_PER_FRAME: usize = 2;
 const MIN_COOLDOWN: f32 = 0.05;
@@ -133,14 +133,20 @@ fn update(world: &mut World) {
                     let root = htn.root_task.clone();
                     let initial = agent.board.clone();
                     let index = candidates.get_or_insert_with(|| Candidates::snapshot(world));
-                    if let Ok(Some(next)) = plan(graph, &root, &mut Planner(world, actor, index), initial.clone())
-                        && (agent.run.is_none() || better(&agent.branches, &next.branches))
-                    {
+                    let next = plan(graph, &root, &mut Planner(world, actor, index), initial.clone());
+                    let replacement = next.ok().flatten().filter(|next| {
+                        agent.run.is_none() || better(&agent.branches, &next.branches)
+                    });
+                    if let Some(next) = replacement {
                         let branches = next.branches.clone();
                         let run = Run::new(actor, &initial, next);
                         agent.stop(world, End::Replaced);
                         agent.branches = branches;
                         agent.run = Some(run);
+                    } else if let Some(run) = &agent.run {
+                        // HTNSystem выставляет CheckServices после перепланирования, когда
+                        // остаётся прежний план. Сервисы относятся только к текущему шагу.
+                        service::refresh(world, index, actor, &mut agent.board, run.active_services());
                     }
                 }
             }

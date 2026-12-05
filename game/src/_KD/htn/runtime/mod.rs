@@ -1,7 +1,7 @@
 //! Content.Server/NPC/HTN/{HTNSystem,HTNPlanState,PrimitiveTasks/HTNOperator}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Встраиваемый исполнитель. План и живая доска раздельны, на старте применяются только
-//! эффекты этой операции. Нет пока: обновления Utility-сервисов.
+//! эффекты этой операции. Utility-сервисы обновляют живую доску при сохранении текущего плана.
 
 mod blackboard;
 mod dispatch;
@@ -94,6 +94,14 @@ impl Run {
         }
         self.stop(host, board, End::Finished);
         self.terminal
+    }
+
+    pub(super) fn active_services(&self) -> &[astrocore_data::DataNode] {
+        if self.started && self.terminal.is_none() {
+            &self.steps[self.index].primitive.services
+        } else {
+            &[]
+        }
     }
 
     pub fn interrupt(&mut self, host: &mut impl OperatorHost, board: &mut Blackboard, end: End) {
