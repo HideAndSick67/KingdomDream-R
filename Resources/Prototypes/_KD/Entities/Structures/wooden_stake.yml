@@ -1,0 +1,49 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Entities/Structures/Specific/firepit.yml
+- type: entity
+  id: KDWoodenStake
+  parent: BaseStructure
+  name: wooden stake
+  description: A sturdy wooden post. A rope can secure someone to it.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Furniture/target.rsi
+    state: target_stake
+    noRot: true
+    drawdepth: Mobs
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        layer: [ MidImpassable, LowImpassable, BulletImpassable ]
+        mask: [ MobLayer ]
+  - type: Strap
+    position: Stand
+    size: 100
+    buckleOffset: 0, 0
+    buckleOnInteractHand: false
+    buckleSound:
+      path: /Audio/Items/Handcuffs/rope_end.ogg
+    unbuckleSound:
+      path: /Audio/Items/Handcuffs/rope_takeoff.ogg
+  - type: KDRopeStake
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: CEWood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+  - type: Construction
+    graph: KDWoodenStake
+    node: stake
