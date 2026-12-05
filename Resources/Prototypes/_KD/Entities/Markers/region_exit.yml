@@ -1,0 +1,36 @@
+# Источник: Resources/Prototypes/_KD/Entities/Markers/region_exit.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+# KD: Region exit marker
+# Invisible trigger zone that shows a popup when a player enters.
+# If player confirms, their character is removed and they appear as a ghost.
+- type: entity
+  parent: MarkerBase
+  id: KDRegionExitMarker
+  name: region exit marker
+  description: An invisible trigger that allows players to leave the region.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: KDRegionExit
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: Markers/cross.rsi
+    state: red
+  - type: Physics
+    bodyType: Static
+  - type: CollisionWake
+    enabled: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-1,-1,1,1"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+        hard: false
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.5
+    stepOn: true

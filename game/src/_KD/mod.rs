@@ -17,6 +17,7 @@ mod skill_tome;
 mod held_regeneration;
 mod enchantments;
 mod magic_essence;
+pub(crate) mod region_exit;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -40,6 +41,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     held_regeneration::install(world, side);
     enchantments::install(world, side);
     magic_essence::install(world, side);
+    region_exit::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);
