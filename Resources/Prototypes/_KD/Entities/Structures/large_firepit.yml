@@ -1,0 +1,77 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Entities/Structures/Specific/firepit.yml
+- type: entity
+  id: KDLargeFirepit
+  parent: BaseStructure
+  name: large firepit
+  description: A broad pile of wood, ready to be lit. A stake can be built in its centre.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/bonfire.rsi
+    noRot: true
+    scale: 1.5, 1.5
+    drawdepth: FloorObjects
+    layers:
+    - state: bonfire
+      map: [ fire ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        fire:
+          True: { state: burning }
+          False: { state: bonfire }
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.65
+        hard: false
+        layer: [ Impassable ]
+        mask: [ None ]
+  - type: KDFirepit
+  - type: Reactive
+    groups:
+      Extinguish: [ Touch ]
+  - type: PointLight
+    enabled: false
+    radius: 5
+    energy: 1.5
+    color: "#FFC90C"
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: IgnitionSource
+    ignited: false
+    temperature: 700
+  - type: KDHeatSource
+    range: 1.5
+    heatPower: 1350
+    isActive: false
+  - type: Tag
+    tags: [ Structure, Unstackable ]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: CEWood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Construction
+    graph: KDLargeFirepit
+    node: firepit
+
+- type: entity
+  id: KDLargeFirepitBurning
+  parent: KDLargeFirepit
+  suffix: Burning
+  components:
+  - type: KDFirepit
+    burning: true

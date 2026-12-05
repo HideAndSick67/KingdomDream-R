@@ -24,6 +24,7 @@ mod fermentation;
 mod water_stream;
 pub(crate) mod compass;
 mod rope_stake;
+mod firepit;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -54,6 +55,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     water_stream::install(world, side);
     compass::install(world, side);
     rope_stake::install(world, side);
+    firepit::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);

@@ -1,0 +1,29 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Recipes/Construction/firepit.yml
+- type: constructionGraph
+  id: KDLargeFirepit
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: firepit
+      completed:
+      - !type:SnapToGrid
+      steps:
+      - material: CEWood
+        amount: 10
+        doAfter: 14
+  - node: firepit
+    entity: KDLargeFirepit
+
+- type: construction
+  id: KDLargeFirepit
+  graph: KDLargeFirepit
+  startNode: start
+  targetNode: firepit
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  - !type:NoUnstackableInTile

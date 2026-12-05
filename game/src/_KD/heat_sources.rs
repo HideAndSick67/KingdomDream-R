@@ -121,6 +121,12 @@ fn update(world: &mut World) {
     }
 }
 
+pub(super) fn set_active(world: &mut World, entity: Entity, active: bool) {
+    if let Some(mut source) = world.get_mut::<HeatSource>(entity) && source.is_active != active {
+        source.is_active = active;
+    }
+}
+
 pub(super) fn install(world: &mut World, side: Side) {
     world.register_data_component_as::<HeatSource>("KDHeatSource");
     world.register_data_component_as::<CeTemperature>("CETemperature");
