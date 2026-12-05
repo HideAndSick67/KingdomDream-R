@@ -1,5 +1,5 @@
 # Источник: Resources/Prototypes/_CE/Recipes/Construction/Graphs/Pipes/pipe_big.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-# Пока только исходная ветка установки клапана.
+# Ветки стояков пока не подключены.
 - type: constructionGraph
   id: CEPipeBrassBig
   start: start
@@ -19,3 +19,6 @@
 
     - node: CEPipeBrassBigValve
       entity: CEPipeBrassBigValve
+
+    - node: CEPipeBrassBigBroken
+      entity: CEPipeBrassBigBroken

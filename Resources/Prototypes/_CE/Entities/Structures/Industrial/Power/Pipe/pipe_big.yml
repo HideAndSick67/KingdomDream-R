@@ -1,6 +1,6 @@
 # Источник: Resources/Prototypes/_CE/Entities/Structures/Industrial/Power/Pipe/pipe_big.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 # Клапан не наследует обходной CableNode. Исходная коллизия общая с трубой.
-# Пока без стояков, повреждения, залезания и скрытия под стеной.
+# Пока без стояков, залезания и скрытия под стеной.
 - type: entity
   id: CEPipeBrassBigBase
   parent:
@@ -54,6 +54,17 @@
   - type: Construction
     graph: CEPipeBrassBig
     node: CEPipeBrassBig
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: CEPipeBrassBigBroken
 
 - type: entity
   id: CEPipeBrassBigValve
@@ -112,6 +123,22 @@
   - type: Construction
     graph: CEPipeBrassBig
     node: CEPipeBrassBigValve
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          CEScrapIron1:
+            min: 1
+            max: 1
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: CEPipeBrassBigBroken
 
 - type: entity
   id: CEPipeBrassBigValveOn
@@ -153,3 +180,53 @@
         direction: West
         nodeGroupID: HVPower
 
+- type: entity
+  id: CEPipeBrassBigBroken
+  parent: CEPipeBrassBig
+  categories: [ ForkFiltered ]
+  description: Damaged brass pipe. The arcane energy flowing through them will flow here and may pose a serious danger to creatures susceptible to magic.
+  suffix: Broken
+  components:
+  - type: Sprite
+    layers:
+    - state: broken_pipe_15
+    - state: electrified
+      shader: unshaded
+      visible: false
+      map: [ sparkle ]
+  - type: GenericVisualizer
+    visuals:
+      enum.CEPowerConsumerVisuals.Active:
+        sparkle:
+          True: {visible: true}
+          False: {visible: false}
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 2
+  - type: RadiationSource
+    intensity: 0
+    enabled: false
+  - type: CEEnergyLeak
+  - type: PointLight
+    radius: 3.5
+    energy: 2
+    color: "#309fdf"
+    enabled: false
+  - type: Construction
+    graph: CEPipeBrassBig
+    node: CEPipeBrassBigBroken
+  - type: CableVisualizer
+    statePrefix: broken_pipe_
+  - type: Cable
+    cableDroppedOnCutPrototype: CEOverchargeSmallVFX

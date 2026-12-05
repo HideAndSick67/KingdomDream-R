@@ -1,6 +1,6 @@
 //! Content.Server/_CE/Power/{CEPowerSystem,CEPipeVisSystem}.cs и клиентский
 //! CEPipeVisualizerSystem, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: стояков, поломки с утечкой маны и прогнозирования клиентом.
+//! Нет пока: стояков и прогнозирования клиентом.
 
 use astrocore_audio::{AudioWorldExt, SoundSpecifier};
 use astrocore_ecs::{EventWorldExt, GameWorldExt, MapInit, RegistryWorldExt, Update};
