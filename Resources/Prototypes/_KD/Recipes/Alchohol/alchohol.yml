@@ -1,0 +1,372 @@
+# Источник: Resources/Prototypes/_KD/Recipes/Alchohol/alchohol.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+## Смотрите AlchoholmakingSystem.cs
+## Время указывается в минутах
+
+# Большая бочка 2х2
+- type: alchoholRecipe
+  id: KDBigBaseAlchoholRecipe
+  abstract: true
+  requiredWater: 1000
+  fermentationTime: 36m
+  resultAmount: 1000
+
+- type: alchoholRecipe
+  id: KDAleRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  resultReagent: KDAle
+  immatureReagent: KDImmatureAle
+
+
+- type: alchoholRecipe
+  id: KDDwarfBeerRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CEFoodBreadSlice
+  - CEStoneBlock1
+  - CEStoneBlock1
+  resultReagent: CP14DwarfBeer
+  immatureReagent: KDImmatureBeer
+
+
+- type: alchoholRecipe
+  id: KDBeerRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodBreadSlice
+  - CEFoodBreadSlice
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  resultReagent: CP14Beer
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDBeerGerbilRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14Dayflin
+  - CP14Dayflin
+  resultReagent: CP14BeerGerbil
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDBeerBreezeRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14AirLily
+  - CP14AirLily
+  resultReagent: CP14BeerBreeze
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDBeerBlowLawRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodBreadSlice
+  - CP14AirLily
+  - CP14BlueAmanita
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  resultReagent: CP14BeerBlowLaw
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDWineRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  resultReagent: CP14Wine
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDWineZellasianPleasureRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  resultReagent: CP14WineZellasianPleasure
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDWineLeeksRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CP14WildSage
+  - CP14WildSage
+  resultReagent: CP14WineLeeks
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDWineDurandateRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  resultReagent: CP14WineDurandate
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDDarkAleRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14BlueAmanita
+  - CP14BlueAmanita
+  resultReagent: CP14Ale
+  immatureReagent: KDImmatureAle
+
+- type: alchoholRecipe
+  id: KDAleBloodyTearRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14BloodFlower
+  - CP14BloodFlower
+  resultReagent: CP14AleBloodyTear
+  immatureReagent: KDImmatureAle
+
+- type: alchoholRecipe
+  id: KDAleBottomlessRecipe
+  parent: KDBigBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CEStoneBlock1
+  - CEStoneBlock1
+  resultReagent: CP14AleBottomless
+  immatureReagent: KDImmatureAle
+
+# Бочка русти
+
+- type: alchoholRecipe
+  id: KDSmallBaseAlchoholRecipe
+  abstract: true
+  requiredWater: 350
+  fermentationTime: 15m
+  resultAmount: 350
+
+- type: alchoholRecipe
+  id: KDSmallAleRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  resultReagent: KDAle
+  immatureReagent: KDImmatureAle
+
+
+- type: alchoholRecipe
+  id: KDSmallDwarfBeerRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CEFoodBreadSlice
+  - CEStoneBlock1
+  - CEStoneBlock1
+  resultReagent: CP14DwarfBeer
+  immatureReagent: KDImmatureBeer
+
+
+- type: alchoholRecipe
+  id: KDSmallBeerRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  resultReagent: CP14Beer
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDSmallBeerGerbilRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CP14WildSage
+  - CP14WildSage
+  - CP14WildSage
+  - CP14WildSage
+  resultReagent: CP14BeerGerbil
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDSmallBeerBreezeRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEWheat
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - KDMithrilOre1
+  resultReagent: CP14BeerBreeze
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDSmallBeerBlowLawRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodBreadSlice
+  - CP14AirLily
+  - CP14BlueAmanita
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  resultReagent: CP14BeerBlowLaw
+  immatureReagent: KDImmatureBeer
+
+- type: alchoholRecipe
+  id: KDSmallWineRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  resultReagent: CP14Wine
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDSmallWineZellasianPleasureRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  - CP14LumiMushroom
+  resultReagent: CP14WineZellasianPleasure
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDSmallWineLeeksRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CEFoodApple
+  - CP14WildSage
+  - CP14WildSage
+  resultReagent: CP14WineLeeks
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDSmallWineDurandateRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  - CP14BloodFlower
+  resultReagent: CP14WineDurandate
+  immatureReagent: KDImmatureWine
+
+- type: alchoholRecipe
+  id: KDSmallDarkAleRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14BlueAmanita
+  - CP14BlueAmanita
+  resultReagent: CP14Ale
+  immatureReagent: KDImmatureAle
+
+- type: alchoholRecipe
+  id: KDSmallAleBloodyTearRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CP14BloodFlower
+  - CP14BloodFlower
+  resultReagent: CP14AleBloodyTear
+  immatureReagent: KDImmatureAle
+
+- type: alchoholRecipe
+  id: KDSmallAleBottomlessRecipe
+  parent: KDSmallBaseAlchoholRecipe
+  requiredIngredients:
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CESeedWheat
+  - CEStoneBlock1
+  - CEStoneBlock1
+  resultReagent: CP14AleBottomless
+  immatureReagent: KDImmatureAle
