@@ -8,6 +8,7 @@ mod far_sound;
 mod floor_hatch;
 mod ground_despawn;
 mod heat_sources;
+pub(crate) mod solution_heat;
 mod mining_tool;
 mod shearing;
 pub(crate) mod player_placed_tiles;
@@ -28,6 +29,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     floor_hatch::install(world, side);
     ground_despawn::install(world, side);
     heat_sources::install(world, side);
+    solution_heat::install(world, side);
     mining_tool::install(world, side);
     shearing::install(world, side);
     player_placed_tiles::install(world);

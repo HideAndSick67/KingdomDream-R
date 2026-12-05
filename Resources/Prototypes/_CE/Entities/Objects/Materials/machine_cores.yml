@@ -87,3 +87,20 @@
       Magic: 3
       Cycle: 3
   # KD edit end
+
+- type: entity
+  id: CEMachineCoreHeater
+  parent: CEBaseMachineCore
+  name: heater machine core
+  components:
+  - type: Sprite
+    state: melting_furnace
+  - type: MachineBoard
+    prototype: CEHeater
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Fire: 3
+  # KD edit end

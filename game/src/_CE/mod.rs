@@ -27,3 +27,4 @@ pub(crate) fn install_farming(world: &mut bevy_ecs::world::World, side: crate::S
 pub(crate) mod recycler;
 pub(crate) mod charger;
 pub(crate) mod power_feedback;
+pub(crate) mod entity_heater;
