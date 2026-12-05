@@ -2,9 +2,10 @@
 //! KDWoundEvents,SharedKDWoundsSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Модель игрового ранения по уже определённой зоне: расчёт, флаги и события.
 //! Сервер применяет выбор зоны и броню после общих сопротивлений.
-//! Нет пока: специальной обработки взрыва, связи с кровью, отделения частей тела и интерфейса.
+//! Нет пока: распределения взрыва по реальным частям тела, связи с кровью, отделения частей тела и интерфейса.
 
 mod armor;
+mod blast;
 mod impact;
 mod state;
 mod targeting;
@@ -17,6 +18,7 @@ use bevy_ecs::{entity::Entity, world::World};
 
 use crate::damage::DamageSpecifier;
 
+pub(crate) use blast::apply_blast_health;
 pub(crate) use health_damage::modify_health_damage;
 pub use armor::{ArmorByKind, ArmorByZone, equipped_zone_protection};
 pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};

@@ -191,7 +191,9 @@ fn process_entity(
             r.damage_coefficient * r.modifiers.get(prototype_id).copied().unwrap_or(1.0)
         });
         let damage = scaled(damage, coefficient.max(0.0));
-        world.change_damage(entity, &damage, false, true, cause);
+        if !crate::wounds::apply_blast_health(world, entity, &damage) {
+            world.change_damage(entity, &damage, false, true, cause);
+        }
     }
     if throw_force <= 0.0 || is_destroyed(world, entity) {
         return;

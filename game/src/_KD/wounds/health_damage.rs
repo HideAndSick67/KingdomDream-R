@@ -25,9 +25,12 @@ pub(super) fn install_server(world: &mut World) {
     world.insert_resource(ServerWounds);
 }
 
+pub(super) fn has_server_wounds(world: &World, target: Entity) -> bool {
+    world.get_resource::<ServerWounds>().is_some() && world.get::<Wounds>(target).is_some()
+}
+
 pub(crate) fn modify_health_damage(world: &mut World, target: Entity, event: &mut DamageModify) {
-    if world.get_resource::<ServerWounds>().is_none()
-        || world.get::<Wounds>(target).is_none()
+    if !has_server_wounds(world, target)
         || event.damage.total() <= FixedPoint2::ZERO
     {
         return;
@@ -60,7 +63,7 @@ pub(crate) fn modify_health_damage(world: &mut World, target: Entity, event: &mu
     }
 }
 
-fn scale_health_damage(damage: &mut DamageSpecifier, armor: ZoneProtection, absent: bool) {
+pub(super) fn scale_health_damage(damage: &mut DamageSpecifier, armor: ZoneProtection, absent: bool) {
     damage.types.retain(|id, amount| {
         if *amount <= FixedPoint2::ZERO {
             return true;
