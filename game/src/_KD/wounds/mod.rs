@@ -7,6 +7,7 @@
 mod armor;
 mod blast;
 mod impact;
+mod healing;
 mod state;
 mod targeting;
 mod health_damage;
@@ -20,6 +21,7 @@ use crate::damage::DamageSpecifier;
 
 pub(crate) use blast::apply_blast_health;
 pub(crate) use health_damage::modify_health_damage;
+pub use healing::{WoundsHealed, heal_from_item, heal_wounds_over_time, healable_wound_types, has_healable_wounds};
 pub use armor::{ArmorByKind, ArmorByZone, equipped_zone_protection};
 pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};
 pub use targeting::{HitOutcome, HitRoll, Targeting, choose_hit, choose_target_for_damage, manual_zone};

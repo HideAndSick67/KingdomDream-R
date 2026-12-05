@@ -84,11 +84,25 @@ pub(crate) fn has_damage(world: &World, healing: &Healing, target: Entity) -> bo
     if wounded {
         return true;
     }
+    has_blood_damage(world, healing, target)
+}
+
+fn has_blood_damage(world: &World, healing: &Healing, target: Entity) -> bool {
     let Some(bloodstream) = world.get::<Bloodstream>(target) else {
         return false;
     };
     (healing.modify_blood_level > 0.0 && crate::bloodstream::blood_level(world, target) < 1.0)
         || (healing.bloodloss_modifier < 0.0 && bloodstream.bleed_amount > 0.0)
+}
+
+fn has_treatable_damage(world: &mut World, healing: &Healing, target: Entity, user: Entity) -> bool {
+    if world.get::<crate::wounds::Wounds>(target).is_some() {
+        let types = crate::wounds::healable_wound_types(&healing.damage);
+        crate::wounds::has_healable_wounds(world, target, user, types)
+            || has_blood_damage(world, healing, target)
+    } else {
+        has_damage(world, healing, target)
+    }
 }
 
 /// Себя лечить дольше: от 1 до множителя по доле урона до крита (`GetScaledHealingPenalty`).
@@ -122,13 +136,15 @@ pub fn try_heal(world: &mut World, item: Entity, target: Entity, user: Entity) -
     {
         return false;
     }
-    if !has_damage(world, &healing, target) {
-        let name = world.entity_arg(item);
-        let text = loc(
-            world,
-            "medical-item-cant-use",
-            &[("item", name.clone().into())],
-        );
+    if !has_treatable_damage(world, &healing, target, user) {
+        let blocked_zone = world.get::<crate::wounds::Wounds>(target).is_some()
+            && crate::wounds::healable_wound_types(&healing.damage) != crate::wounds::WoundTypes::default();
+        let text = if blocked_zone {
+            loc(world, "kd-heal-part-not-damaged", &[])
+        } else {
+            let name = world.entity_arg(item);
+            loc(world, "medical-item-cant-use", &[("item", name.into())])
+        };
         world.popup_entity_for(&text, item, user, PopupType::Small);
         return false;
     }
@@ -212,8 +228,12 @@ fn on_do_after(world: &mut World, target: Entity, event: &mut DoAfterDone<Healin
             FixedPoint2::from_f32(healing.modify_blood_level),
         );
     }
-    let healed = world.change_damage(target, &healing.damage, true, true, Some(event.user));
-    if healed.is_empty() && healing.bloodloss_modifier != 0.0 {
+    let healed = if world.get::<crate::wounds::Wounds>(target).is_some() {
+        crate::wounds::heal_from_item(world, target, event.user, &healing.damage) > 0.0
+    } else {
+        !world.change_damage(target, &healing.damage, true, true, Some(event.user)).is_empty()
+    };
+    if !healed && healing.bloodloss_modifier != 0.0 {
         return;
     }
     // Из стопки уходит один предмет; без стопки предмет тратится целиком.
@@ -230,7 +250,7 @@ fn on_do_after(world: &mut World, target: Entity, event: &mut DoAfterDone<Healin
     if let Some(sound) = &healing.healing_end_sound {
         world.play_entity(sound, target, None);
     }
-    event.repeat = has_damage(world, &healing, target) && !dont_repeat;
+    event.repeat = has_treatable_damage(world, &healing, target, event.user) && !dont_repeat;
     event.handled = true;
     if !event.repeat {
         return;
