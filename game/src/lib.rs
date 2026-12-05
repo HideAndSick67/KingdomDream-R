@@ -651,6 +651,7 @@ pub fn install_content(world: &mut World, side: Side) {
     ce::door_popup::install(world, side);
     ce::currency::install(world, side);
     ce::salary::install(world, side);
+    ce::slicing::install(world, side);
     ce::iron_gate_repair::install(world, side);
     lights::install(world, side);
     gravity::install(world, side);
