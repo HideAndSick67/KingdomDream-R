@@ -6,6 +6,7 @@
 //! движущейся цели, LOS, обхода динамики и перепланирования.
 
 mod follow;
+pub(super) mod juke;
 
 use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, Paused, Update};
 use astrocore_map::{InContainer, MapCoordinates, TileCoord, Transform, TransformWorldExt};
@@ -124,7 +125,7 @@ fn clear_order(world: &mut World, actor: Entity) {
 pub(super) fn update(world: &mut World) {
     let dt = world.resource::<GameTime>().frame_time();
     let actors: Vec<_> = world.query::<(Entity, &Steering)>().iter(world)
-        .filter_map(|(entity, state)| (state.status == Status::Moving).then_some(entity))
+        .filter_map(|(entity, state)| (state.status == Status::Moving || (state.status == Status::InRange && juke::is_active(world, entity))).then_some(entity))
         .collect();
     for actor in actors {
         if world.get::<Actor>(actor).is_some() {
@@ -150,6 +151,9 @@ pub(super) fn update(world: &mut World) {
 }
 
 pub(super) fn install(world: &mut World) {
-    world.subscribe_broadcast::<PlayerAttached>(|world, event| clear_order(world, event.entity));
+    world.subscribe_broadcast::<PlayerAttached>(|world, event| {
+        clear_order(world, event.entity);
+        juke::clear(world, event.entity);
+    });
     world.add_game_systems(Update, update.before(MovementSystems));
 }

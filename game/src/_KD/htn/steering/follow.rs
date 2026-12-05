@@ -6,7 +6,7 @@ use astrocore_math::Vec2;
 use astrocore_movement::{InputMover, MoveButtons, RELATIVE_MOVEMENT, relative};
 use bevy_ecs::{entity::Entity, world::World};
 
-use super::{Paused, Status, Steering, npc};
+use super::{Paused, Status, Steering, juke, npc};
 
 const POINT_RADIUS: f32 = 0.18;
 const STALL_TIME: f32 = 1.5;
@@ -80,15 +80,23 @@ pub(super) fn step(world: &mut World, actor: Entity, dt: f32) -> Option<MoveButt
     };
     let same_grid = world.get::<Transform>(actor).and_then(Transform::grid) == Some(grid);
     let local = grid_pose.to_local(position.position);
-    let mut order = world.get_mut::<Steering>(actor)?;
-    if !same_grid || !local.is_finite() || position.map != order.origin.map || position.z != order.origin.z {
-        order.status = Status::NoPath;
-        return None;
+    let origin = world.get::<Steering>(actor)?.origin;
+    if !same_grid || !local.is_finite() || position.map != origin.map || position.z != origin.z {
+        return finish(world, actor, Status::NoPath);
     }
+    if let Some(level) = position.z.checked_sub(grid_pose.level)
+        && let Some(offset) = juke::offset(world, actor, grid, level, local, dt)
+    {
+        let mut order = world.get_mut::<Steering>(actor)?;
+        order.progress = Progress::default();
+        return Some(buttons((-input_angle).rotate(grid_pose.rotation.rotate(offset)), false));
+    }
+    let mut order = world.get_mut::<Steering>(actor)?;
     if in_range(local, order.local_goal, order.range) {
         order.status = Status::InRange;
         return None;
     }
+    order.status = Status::Moving;
     while order.steps.get(order.index).is_some_and(|tile| local.distance(tile.center()) <= POINT_RADIUS) {
         order.index += 1;
         order.progress = Progress::default();

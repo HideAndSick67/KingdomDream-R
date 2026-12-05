@@ -7,7 +7,7 @@ use astrocore_map::TransformWorldExt;
 use bevy_ecs::{entity::Entity, world::World};
 
 use crate::entity_effects::{tag, text};
-use crate::htn::{PlanningHost, Primitive};
+use crate::htn::{PlanningHost, Primitive, steering::juke};
 
 use super::{Blackboard, End, OperatorHost, State, Value, melee, move_to, utility::{self, Candidates}};
 
@@ -35,6 +35,7 @@ impl PlanningHost for Planner<'_> {
             "UtilityOperator" => utility::plan(self.0, self.2, self.1, primitive, board),
             "MeleeOperator" => melee::plan(self.0, primitive, board),
             "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
+            "JukeOperator" if juke::config(&primitive.operator).is_some() => Some(board.clone()),
             "NoOperator" => Some(board.clone()),
             _ => None,
         }
@@ -78,6 +79,7 @@ impl OperatorHost for WorldHost<'_> {
             "MoveToOperator" => move_to::Host(&mut *self.0).startup(actor, op, board),
             "MeleeOperator" => melee::startup(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
+            "JukeOperator" => juke::start(self.0, actor, &op.operator),
             "NoOperator" | "UtilityOperator" => true,
             _ => false,
         }
@@ -88,7 +90,7 @@ impl OperatorHost for WorldHost<'_> {
             "MoveToOperator" => move_to::Host(&mut *self.0).update(actor, op, board, dt),
             "MeleeOperator" => melee::update_step(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
-            "NoOperator" | "UtilityOperator" => State::Finished,
+            "JukeOperator" | "NoOperator" | "UtilityOperator" => State::Finished,
             _ => State::Failed,
         }
     }
@@ -97,6 +99,7 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).task_shutdown(actor, op, board, end),
             "MeleeOperator" => melee::shutdown(self.0, actor, op, board),
+            "JukeOperator" => juke::shutdown(self.0, actor, &op.operator, false),
             "WaitOperator" if end != End::Replaced => {
                 if let Some(key) = text(&op.operator, "key") {
                     board.values.remove(&key);
@@ -108,8 +111,10 @@ impl OperatorHost for WorldHost<'_> {
     }
 
     fn plan_shutdown(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard) {
-        if tag(&op.operator) == "MoveToOperator" {
-            move_to::Host(&mut *self.0).plan_shutdown(actor, op, board);
+        match tag(&op.operator) {
+            "MoveToOperator" => move_to::Host(&mut *self.0).plan_shutdown(actor, op, board),
+            "JukeOperator" => juke::shutdown(self.0, actor, &op.operator, true),
+            _ => {}
         }
     }
 }
