@@ -136,10 +136,22 @@ fn write_charge(world: &mut World, entity: Entity, value: f32) -> f32 {
 /// Изменить заряд на `amount`, в пределах ёмкости; вернуть, на сколько изменился
 /// (`ChangeCharge`). Трата ставит паузу самозарядки.
 pub fn change_charge(world: &mut World, entity: Entity, amount: f32) -> f32 {
-    if amount == 0.0 {
+    change_charge_with_safety(world, entity, amount, false)
+}
+
+/// В режиме safe меняется только заряд; события перегруза и дефицита не поднимаются.
+pub fn change_charge_with_safety(
+    world: &mut World,
+    entity: Entity,
+    amount: f32,
+    safe: bool,
+) -> f32 {
+    if amount == 0.0 || !amount.is_finite() {
         return 0.0;
     }
-    crate::ce::magic_energy::before_add(world, entity, amount);
+    if !safe {
+        crate::ce::magic_energy::before_change(world, entity, amount);
+    }
     let old = charge(world, entity);
     let delta = write_charge(world, entity, old + amount);
     if delta != 0.0 {
