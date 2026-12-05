@@ -17,7 +17,7 @@ use bevy_ecs::{
 };
 
 use crate::mobs::{MobState, MobStateComponent};
-use super::{Htn, nav::{Options, SearchError, route_for_actor}};
+use super::{Htn, nav::{Options, Route, SearchError, route_for_actor}};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
@@ -53,6 +53,12 @@ pub fn status(world: &World, actor: Entity) -> Option<Status> {
 }
 
 pub fn start(world: &mut World, actor: Entity, goal: MapCoordinates, options: Options) -> Result<Status, SearchError> {
+    start_with_route(world, actor, goal, options, None)
+}
+
+pub(super) fn start_with_route(
+    world: &mut World, actor: Entity, goal: MapCoordinates, options: Options, route: Option<Route>,
+) -> Result<Status, SearchError> {
     cancel(world, actor);
     if !npc(world, actor) || !world.get::<InputMover>(actor).is_some_and(|mover| mover.held == MoveButtons::NONE)
         || !goal.position.is_finite() || !options.arrival_radius.is_finite() || options.arrival_radius < 0.0
@@ -68,7 +74,11 @@ pub fn start(world: &mut World, actor: Entity, goal: MapCoordinates, options: Op
     let at = world.world_transform(grid).ok_or(SearchError::InvalidEndpoint)?;
     let local_goal = at.to_local(goal.position);
     let in_range = follow::in_range(at.to_local(origin.position), local_goal, options.arrival_radius);
-    let steps = if in_range { Vec::new() } else { route_for_actor(world, actor, goal, options)?.steps };
+    let steps = match (in_range, route) {
+        (true, _) => Vec::new(),
+        (false, Some(route)) => route.steps,
+        (false, None) => route_for_actor(world, actor, goal, options)?.steps,
+    };
     let status = if in_range { Status::InRange } else { Status::Moving };
     world.entity_mut(actor).insert(Steering {
         grid, origin, local_goal, range: options.arrival_radius, steps, index: 0,

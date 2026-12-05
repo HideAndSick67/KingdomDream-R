@@ -17,7 +17,7 @@ impl Default for Options {
     }
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Route {
     /// От первого шага после старта до последней клетки, включительно.
     pub steps: Vec<TileCoord>,
