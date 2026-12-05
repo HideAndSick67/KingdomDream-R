@@ -1,0 +1,55 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Entities/Structures/Specific/floorWater.yml
+# Глубокий вариант уже в Imported/Local/1aee8913e6625254.yml.
+# Нет пока: отрисовки DirectionalArrowIndicator в маппере.
+
+- type: entity
+  parent: CP14FloorWater
+  id: CP14FloorWaterStream
+  name: dirty water with stream
+  suffix: Stream, Normal
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: WaterStream
+    streamSpeed: 1.5
+    range: 0.3
+    standingCharacterMultiplier: 1.0
+    lyingCharacterMultiplier: 1.5
+  - type: Sprite
+    sprite: _KD/Tiles/water.rsi
+    drawdepth: Puddles
+    color: "#ffffffee"
+    rate: 1.5
+  - type: DirectionalArrowIndicator
+    invertRotation: true
+    arrows:
+    - offset: 0, -1.35
+    - offset: 0, 0
+
+- type: entity
+  parent: CP14FloorWaterClean
+  id: CP14FloorWaterCleanStream
+  name: dirty water with stream
+  suffix: Stream, Clean
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: WaterStream
+    streamSpeed: 1.5
+    range: 0.3
+    standingCharacterMultiplier: 1.0
+    lyingCharacterMultiplier: 1.5
+  - type: Sprite
+    sprite: _KD/Tiles/water.rsi
+    drawdepth: Puddles
+    color: "#d4f1ff"
+    rate: 1.5
+  - type: DirectionalArrowIndicator
+    invertRotation: true
+    arrows:
+    - offset: 0, -1.35
+    - offset: 0, 0
