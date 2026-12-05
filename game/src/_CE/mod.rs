@@ -5,6 +5,7 @@ pub(crate) mod auto_tile_placement;
 pub(crate) mod conveyor;
 pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
+pub(crate) mod currency;
 pub(crate) mod iron_gate_repair;
 pub(crate) mod drill;
 pub(crate) mod funnel;

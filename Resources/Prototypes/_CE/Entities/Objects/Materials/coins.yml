@@ -1,0 +1,81 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Materials/coins.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CECoinCopper10
+  parent: CECoinCopper1
+  suffix: 10 coins
+  components:
+  - type: Sprite
+    state: coin1
+  - type: Stack
+    count: 10
+
+# Silver
+
+- type: entity
+  id: CECoinSilver10
+  parent: CECoinSilver1
+  suffix: 10 coins
+  components:
+  - type: Sprite
+    state: coin1
+  - type: Stack
+    count: 10
+
+# Gold
+
+- type: entity
+  id: CECoinGold10
+  parent: CECoinGold1
+  suffix: 10 coins
+  components:
+  - type: Sprite
+    state: coin1
+  - type: Stack
+    count: 10
+
+# Platinum
+
+- type: entity
+  id: CECoinPlatinum1
+  parent: CECoinBase
+  name: platinum coin
+  description: A platinum coin? It's so rare. Ten gold pieces is the price of one.
+  suffix: 1 coin
+  components:
+  - type: Sprite
+    sprite: /Textures/_CE/Objects/Materials/Currency/coin_pp.rsi
+    layers:
+    - state: coin10
+      map: ["base"]
+  - type: Stack
+    stackType: CECoinPlatinum
+    count: 1
+  - type: StackPrice
+    price: 1000
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 4
+      Cycle: 4
+      Earth: 4
+  # KD edit end
+
+- type: entity
+  id: CECoinPlatinum5
+  parent: CECoinPlatinum1
+  suffix: 5 coins
+  components:
+  - type: Sprite
+    state: coin5
+  - type: Stack
+    count: 5
+
+- type: entity
+  id: CECoinPlatinum10
+  parent: CECoinPlatinum1
+  suffix: 10 coins
+  components:
+  - type: Sprite
+    state: coin1
+  - type: Stack
+    count: 10
