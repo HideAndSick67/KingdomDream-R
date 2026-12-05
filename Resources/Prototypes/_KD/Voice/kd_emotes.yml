@@ -1,0 +1,18 @@
+# Совместимость с KDJump/KDHop из KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: emote
+  id: KDJump
+  category: General
+  name: chat-emote-name-kd-jump
+  whitelist: { components: [KDJumpAnimation] }
+  icon: { sprite: Interface/Actions/jump.rsi, state: icon }
+  chatMessages: [chat-emote-msg-kd-jump]
+  chatTriggers: [jump, jumps, jumping, jumped, прыгает, прыгаю, прыгаешь, прыгнул, прыгнула, прыгала]
+
+- type: emote
+  id: KDHop
+  category: General
+  name: chat-emote-name-kd-hop
+  whitelist: { components: [KDJumpAnimation] }
+  icon: { sprite: Interface/Actions/jump.rsi, state: icon }
+  chatMessages: [chat-emote-msg-kd-hop]
+  chatTriggers: [hop, hops, hopping, hopped, подпрыгивает, подпрыгиваю, подпрыгнул, подпрыгнула, подпрыгивала]
