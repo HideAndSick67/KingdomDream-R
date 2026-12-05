@@ -1,0 +1,46 @@
+//! Content.Shared/_KD/Wounds/{KDWoundsComponent,KDZoneWounds,KDWoundType,KDWoundsCVars,
+//! KDWoundEvents,SharedKDWoundsSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+//! Модель игрового ранения по уже определённой зоне: расчёт, флаги и события.
+//! Нет пока: выбора зоны, промаха/грейза, применения защиты к общему урону,
+//! подписки на DamageModify, связи с кровью, отделения частей тела и интерфейса.
+
+mod impact;
+mod state;
+
+use astrocore_console::{CVarDef, CVarFlags, ConfigWorldExt};
+use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
+use astrocore_math::Vec2;
+use bevy_ecs::{entity::Entity, world::World};
+
+use crate::damage::DamageSpecifier;
+
+pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};
+pub use state::{BodyZone, Integrity, WoundKind, WoundTypes, Wounds, ZoneWounds};
+
+const SEVERITY_PER_DAMAGE: CVarDef<f32> = CVarDef::new(
+    "kd.wounds.severity_per_damage",
+    0.02 / 1.5,
+    CVarFlags::SERVER.union(CVarFlags::REPLICATED),
+    "Прирост тяжести игровой раны на единицу урона.",
+);
+
+pub(crate) fn install(world: &mut World) {
+    world.register_data_component_as::<Wounds>("KDWounds");
+    world.register_cvar(&SEVERITY_PER_DAMAGE);
+}
+
+/// Удар уже привязан внешней системой к конкретной зоне. Не меняет запас здоровья:
+/// вызывающая система отдельно применяет урон и решает, удалось ли отделить часть тела.
+pub fn apply_zoned_impact(
+    world: &mut World, target: Entity, zone: BodyZone, damage: &DamageSpecifier,
+    armor: ZoneProtection, direction: Option<Vec2>, blast: bool,
+) -> Option<Impact> {
+    let scale = world.cvar(&SEVERITY_PER_DAMAGE);
+    let event = {
+        let mut wounds = world.get_mut::<Wounds>(target)?;
+        record(&mut wounds, zone, damage, armor, scale, direction, blast)?
+    };
+    let mut delivered = event;
+    world.raise(target, &mut delivered);
+    Some(event)
+}

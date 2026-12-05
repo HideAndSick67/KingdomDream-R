@@ -171,6 +171,8 @@ pub mod ce;
 mod kd;
 #[path = "_KD/htn/mod.rs"]
 pub mod htn;
+#[path = "_KD/wounds/mod.rs"]
+pub mod wounds;
 #[cfg(feature = "client")]
 pub use kd::weather::WeatherViewPlugin;
 #[cfg(feature = "client")]
