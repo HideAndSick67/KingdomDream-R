@@ -31,3 +31,4 @@ pub(crate) mod entity_heater;
 pub(crate) mod transfer_glove;
 pub(crate) mod power_pipe;
 pub(crate) mod energy_leak;
+pub(crate) mod smes_display;

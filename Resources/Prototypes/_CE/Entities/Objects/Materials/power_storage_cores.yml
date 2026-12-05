@@ -1,0 +1,38 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Materials/machine_cores.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEMachineCoreDistributionUnit
+  parent: CEBaseMachineCore
+  name: distribution unit machine core
+  components:
+  - type: Sprite
+    state: power
+  - type: MachineBoard
+    prototype: CEDistributionUnitBasic
+  - type: StaticPrice
+    price: 150
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Order: 3
+  # KD edit end
+
+- type: entity
+  id: CEMachineCoreAccumulatorVessel
+  parent: CEBaseMachineCore
+  name: accumulator vessel machine core
+  components:
+  - type: Sprite
+    state: power
+  - type: MachineBoard
+    prototype: CEAccumulatorVesselEmpty
+  - type: StaticPrice
+    price: 350
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 6
+      Cycle: 3
+      Order: 3
+  # KD edit end
