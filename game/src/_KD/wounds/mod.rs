@@ -1,15 +1,14 @@
 //! Content.Shared/_KD/Wounds/{KDWoundsComponent,KDZoneWounds,KDWoundType,KDWoundsCVars,
 //! KDWoundEvents,SharedKDWoundsSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Модель игрового ранения по уже определённой зоне: расчёт, флаги и события.
-//! Выбор зоны и исходы попаданий доступны отдельно от обработки урона.
-//! Броня по зонам считается отдельно от общих сопротивлений.
-//! Нет пока: применения зональной защиты к общему урону,
-//! подписки на DamageModify, связи с кровью, отделения частей тела и интерфейса.
+//! Сервер применяет выбор зоны и броню после общих сопротивлений.
+//! Нет пока: специальной обработки взрыва, связи с кровью, отделения частей тела и интерфейса.
 
 mod armor;
 mod impact;
 mod state;
 mod targeting;
+mod health_damage;
 
 use astrocore_console::{CVarDef, CVarFlags, ConfigWorldExt};
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
@@ -18,6 +17,7 @@ use bevy_ecs::{entity::Entity, world::World};
 
 use crate::damage::DamageSpecifier;
 
+pub(crate) use health_damage::modify_health_damage;
 pub use armor::{ArmorByKind, ArmorByZone, equipped_zone_protection};
 pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};
 pub use targeting::{HitOutcome, HitRoll, Targeting, choose_hit, choose_target_for_damage, manual_zone};
@@ -30,10 +30,13 @@ const SEVERITY_PER_DAMAGE: CVarDef<f32> = CVarDef::new(
     "Прирост тяжести игровой раны на единицу урона.",
 );
 
-pub(crate) fn install(world: &mut World) {
+pub(crate) fn install(world: &mut World, side: crate::Side) {
     world.register_data_component_as::<Wounds>("KDWounds");
     world.register_cvar(&SEVERITY_PER_DAMAGE);
     targeting::install(world);
+    if side.is_server() {
+        health_damage::install_server(world);
+    }
 }
 
 /// Удар уже привязан внешней системой к конкретной зоне. Не меняет запас здоровья:

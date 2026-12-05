@@ -512,6 +512,7 @@ impl DamageableWorldExt for World {
                 origin,
             };
             self.raise(target, &mut modify);
+            crate::wounds::modify_health_damage(self, target, &mut modify);
             damage = modify.damage;
             if damage.is_empty() {
                 return DamageSpecifier::default();

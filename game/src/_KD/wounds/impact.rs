@@ -16,7 +16,7 @@ pub struct ZoneProtection {
 }
 
 impl ZoneProtection {
-    fn for_kind(self, kind: WoundKind) -> f32 {
+    pub(super) fn for_kind(self, kind: WoundKind) -> f32 {
         let amount = match kind {
             WoundKind::Blunt => self.blunt, WoundKind::Slash => self.slash,
             WoundKind::Puncture => self.puncture, WoundKind::Burn => self.burn,
