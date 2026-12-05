@@ -71,3 +71,19 @@
       Magic: 1
       Cycle: 6
   # KD edit end
+
+- type: entity
+  id: CEMachineCoreCharger
+  parent: CEBaseMachineCore
+  name: charger machine core
+  components:
+  - type: MachineBoard
+    prototype: CECharger
+  - type: StaticPrice
+    price: 150
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 3
+      Cycle: 3
+  # KD edit end

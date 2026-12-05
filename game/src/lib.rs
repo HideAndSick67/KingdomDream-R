@@ -660,6 +660,8 @@ pub fn install_content(world: &mut World, side: Side) {
     singularity::install(world, side);
     ce::drill::install(world, side);
     ce::recycler::install(world, side);
+    ce::charger::install(world, side);
+    ce::power_feedback::install(world, side);
     ce::funnel::install(world, side);
     ce::ore_vein::install(world, side);
     destructible::install(world, side);
