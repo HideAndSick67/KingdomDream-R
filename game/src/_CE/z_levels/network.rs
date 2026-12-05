@@ -35,6 +35,7 @@ pub(crate) fn bind_station(world: &mut World, base: Entity, extra: &[Entity]) {
 pub(crate) fn bind_mapping(world: &mut World, map: Entity, levels: BTreeSet<i16>) {
     let apertures = super::view_rules::apertures(world, levels.clone());
     world.entity_mut(map).insert((LevelNetwork(levels), apertures));
+    crate::node_container::mark_dirty(world);
 }
 
 pub(super) fn contains(world: &World, position: MapCoordinates) -> bool {
@@ -44,7 +45,7 @@ pub(super) fn contains(world: &World, position: MapCoordinates) -> bool {
         .is_some_and(|network| network.0.contains(&position.z))
 }
 
-pub(super) fn offset(
+pub(crate) fn offset(
     world: &World,
     from: MapCoordinates,
     delta: i16,

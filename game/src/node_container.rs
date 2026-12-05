@@ -40,6 +40,7 @@ pub enum NodeKind {
     Cable,
     CeConnectorCenter,
     CeConnectorEdge(Direction),
+    CeVerticalCable { up: bool, down: bool },
     /// Устройство на кабеле: кабели своей клетки.
     CableDevice,
     /// Клемма СМЭС или подстанции: как устройство, плюс порт в клетке по направлению.
@@ -161,6 +162,10 @@ fn opposite_pipe(bit: u8) -> u8 {
 /// Узел по записи данных: `None` — вид узла не перенесён.
 pub fn node_info(node: &DataNode) -> Option<NodeInfo> {
     let kind = match node.type_tag()? {
+        "CECableVerticalNode" => NodeKind::CeVerticalCable {
+            up: ce_vertical::flag(node, "up"),
+            down: ce_vertical::flag(node, "down"),
+        },
         "CEConnectorEdgeNode" => NodeKind::CeConnectorEdge(match node.get("direction")?.as_str()? {
             "North" => Direction::North,
             "South" => Direction::South,
@@ -379,6 +384,9 @@ pub(crate) fn reachable(
                 found.push(node);
             }
         }
+        NodeKind::CeVerticalCable { up, down } => {
+            found.extend(ce_vertical::reachable(world, entity, grid, cell, up, down));
+        }
         NodeKind::CeConnectorCenter | NodeKind::CeConnectorEdge(_) => {
             found.extend(ce_connector::reachable(world, grid, cell, info.kind));
         }
@@ -560,6 +568,7 @@ pub fn install(world: &mut World, side: Side) {
 }
 
 mod ce_connector;
+mod ce_vertical;
 
 #[cfg(test)]
 mod tests;

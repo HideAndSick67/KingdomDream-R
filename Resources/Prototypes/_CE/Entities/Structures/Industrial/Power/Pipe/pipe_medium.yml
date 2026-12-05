@@ -1,6 +1,5 @@
 # Источник: Resources/Prototypes/_CE/Entities/Structures/Industrial/Power/Pipe/pipe_medium.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 # Клапан наследует базу без обходного узла CableNode; слой pipe_N обновляет CableVisualizer.
-# Стояки пока не подключены.
 - type: entity
   id: CEPipeBrassMediumBase
   parent: CEPipeBase
@@ -227,3 +226,47 @@
     statePrefix: broken_pipe_
   - type: Cable
     cableDroppedOnCutPrototype: CEOverchargeSmallVFX
+
+- type: entity
+  parent: CEPipeBrassMedium
+  id: CEPipeBrassMediumVerticalUp
+  name: small brass pipe up
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Pipes/medium_up.rsi
+  - type: Icon
+    sprite: _CE/Structures/Industrial/Power/Pipes/medium_up.rsi
+  - type: NodeContainer
+    nodes:
+      power:
+        !type:CableNode
+        nodeGroupID: Apc
+      power_vertical:
+        !type:CECableVerticalNode
+        up: true
+        nodeGroupID: Apc
+  - type: Construction
+    graph: CEPipeBrassMedium
+    node: CEPipeBrassMediumVerticalUp
+
+- type: entity
+  parent: CEPipeBrassMedium
+  id: CEPipeBrassMediumVerticalDown
+  name: small brass pipe down
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Pipes/medium_down.rsi
+  - type: Icon
+    sprite: _CE/Structures/Industrial/Power/Pipes/medium_down.rsi
+  - type: NodeContainer
+    nodes:
+      power:
+        !type:CableNode
+        nodeGroupID: Apc
+      power_vertical:
+        !type:CECableVerticalNode
+        down: true
+        nodeGroupID: Apc
+  - type: Construction
+    graph: CEPipeBrassMedium
+    node: CEPipeBrassMediumVerticalDown

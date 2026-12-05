@@ -1,5 +1,4 @@
 # Источник: Resources/Prototypes/_CE/Recipes/Construction/Graphs/Pipes/pipe_big.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-# Ветки стояков пока не подключены.
 - type: constructionGraph
   id: CEPipeBrassBig
   start: start
@@ -11,10 +10,30 @@
     - node: CEPipeBrassBig
       entity: CEPipeBrassBig
       edges:
+        - to: CEPipeBrassBigVerticalDown
+          steps:
+            - tool: Anchoring
+              doAfter: 1
         - to: CEPipeBrassBigValve
           steps:
             - material: CEPipeValve
               amount: 1
+              doAfter: 1
+
+    - node: CEPipeBrassBigVerticalDown
+      entity: CEPipeBrassBigVerticalDown
+      edges:
+        - to: CEPipeBrassBigVerticalUp
+          steps:
+            - tool: Anchoring
+              doAfter: 1
+
+    - node: CEPipeBrassBigVerticalUp
+      entity: CEPipeBrassBigVerticalUp
+      edges:
+        - to: CEPipeBrassBig
+          steps:
+            - tool: Anchoring
               doAfter: 1
 
     - node: CEPipeBrassBigValve

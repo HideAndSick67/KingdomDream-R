@@ -1,6 +1,6 @@
 # Источник: Resources/Prototypes/_CE/Entities/Structures/Industrial/Power/Pipe/pipe_big.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 # Клапан не наследует обходной CableNode. Исходная коллизия общая с трубой.
-# Пока без стояков, залезания и скрытия под стеной.
+# Пока без залезания и скрытия под стеной.
 - type: entity
   id: CEPipeBrassBigBase
   parent:
@@ -230,3 +230,49 @@
     statePrefix: broken_pipe_
   - type: Cable
     cableDroppedOnCutPrototype: CEOverchargeSmallVFX
+
+- type: entity
+  parent: CEPipeBrassBig
+  id: CEPipeBrassBigVerticalUp
+  name: brass pipe up
+  components:
+  - type: Icon
+    sprite: _CE/Structures/Industrial/Power/Pipes/big_up.rsi
+    state: pipe_0
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Pipes/big_up.rsi
+  - type: NodeContainer
+    nodes:
+      power:
+        !type:CableNode
+        nodeGroupID: HVPower
+      power_vertical:
+        !type:CECableVerticalNode
+        up: true
+        nodeGroupID: HVPower
+  - type: Construction
+    graph: CEPipeBrassBig
+    node: CEPipeBrassBigVerticalUp
+
+- type: entity
+  parent: CEPipeBrassBig
+  id: CEPipeBrassBigVerticalDown
+  name: brass pipe down
+  components:
+  - type: Icon
+    sprite: _CE/Structures/Industrial/Power/Pipes/big_down.rsi
+    state: pipe_0
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Pipes/big_down.rsi
+  - type: NodeContainer
+    nodes:
+      power:
+        !type:CableNode
+        nodeGroupID: HVPower
+      power_vertical:
+        !type:CECableVerticalNode
+        down: true
+        nodeGroupID: HVPower
+  - type: Construction
+    graph: CEPipeBrassBig
+    node: CEPipeBrassBigVerticalDown
