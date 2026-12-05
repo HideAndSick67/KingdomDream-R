@@ -995,6 +995,7 @@ fn run() -> Result<(), String> {
     .add_plugins(astrocore_game::library_view::LibraryViewPlugin)
     .add_plugins(astrocore_game::ghost_ui::GhostUiPlugin)
     .add_plugins(astrocore_game::RegionExitUiPlugin)
+    .add_plugins(astrocore_game::CompassUiPlugin)
     .add_plugins(astrocore_game::LocationTriggerUiPlugin)
     .add_plugins(astrocore_game::decal_visuals::DecalVisualsPlugin)
     .add_plugins(astrocore_game::power_ui::PowerUiPlugin)

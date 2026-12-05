@@ -22,6 +22,7 @@
       shader: unshaded
       visible: false
   - type: KDCompass
+  - type: Appearance
   - type: UserInterface
     interfaces:
       enum.KDCompassUiKey.Key:
