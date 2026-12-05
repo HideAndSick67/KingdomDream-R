@@ -29,6 +29,7 @@ mod directional_arrows;
 mod jump_emotes;
 mod periodic_ignite;
 mod damage_status;
+mod stamina_effects;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -64,6 +65,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     jump_emotes::install(world, side);
     periodic_ignite::install(world, side);
     damage_status::install(world, side);
+    stamina_effects::install(world);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);

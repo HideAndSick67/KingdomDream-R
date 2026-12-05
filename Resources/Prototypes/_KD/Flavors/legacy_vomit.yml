@@ -1,0 +1,6 @@
+# CP14Vomit, Resources/Prototypes/_CP14/Flavors/flavor.yml,
+# crystallpunk-14/crystall-punk-14 @ 5b6108377e40235c768be3ac6ffadb37a085f441.
+- type: flavor
+  id: CP14Vomit
+  flavorType: Complex
+  description: cp14-flavor-complex-vomit
