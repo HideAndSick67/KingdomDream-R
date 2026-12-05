@@ -247,6 +247,7 @@ impl Plugin for ItemStatusPlugin {
         for kind in [gps, stack, charges, welder, injector, timer] as [ItemStatusFn; 6] {
             kinds.register(kind);
         }
+        kinds.register(crate::ce::transfer_glove::item_status);
         app.add_systems(Update, sync_panel);
     }
 }

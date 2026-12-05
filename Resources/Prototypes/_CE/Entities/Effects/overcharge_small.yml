@@ -1,0 +1,30 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_CE/Entities/Effects/misc.yml
+# Неизменные параметры CEOverchargeVFX развёрнуты; единственный исходный вариант слоя.
+- type: entity
+  id: CEOverchargeSmallVFX
+  categories: [ ForkFiltered ]
+  save: false
+  suffix: VFX
+  name: smol magic overcharge
+  components:
+  - type: Sprite
+    sprite: _CE/Structures/Industrial/Power/Pipes/medium_flat.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: electrified
+      shader: unshaded
+  - type: Physics
+    canCollide: false
+  - type: Tag
+    tags: [HideContextMenu]
+  - type: PointLight
+    color: "#00ddff"
+    enabled: true
+    radius: 2
+    energy: 4
+    netsync: false
+  - type: LightFade
+    duration: 1
+  - type: TimedDespawn
+    lifetime: 1
