@@ -3,10 +3,11 @@
 //! Образец — `SolutionRegenerationComponent`, `SolutionRegenerationSystem`,
 //! `SolutionPurgeComponent`, `SolutionPurgeSystem` SS14 @ 2f4a2aad.
 //!
-//! Как в SS14: работает только у сущности, которая сама держит раствор (`Solution` на ней),
-//! а счёт идёт ровным шагом, даже когда раствор полон или пуст.
+//! Именованные растворы владельца: Content.Shared/Chemistry/{Components/SolutionRegenerationComponent,
+//! EntitySystems/SolutionRegenerationSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+//! Старые прототипы без имени сохраняют прямой доступ к собственному Solution.
 
-use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, MapInit, RegistryWorldExt, Update};
+use astrocore_ecs::{EntityUnpaused, EventWorldExt, Paused, GameTime, GameWorldExt, MapInit, RegistryWorldExt, Update};
 use bevy_ecs::component::Component;
 use bevy_ecs::entity::Entity;
 use bevy_ecs::world::World;
@@ -25,6 +26,8 @@ fn one_second() -> f64 {
 #[derive(Component, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SolutionRegeneration {
+    #[serde(default)]
+    pub solution: Option<String>,
     pub generated: Solution,
     #[serde(default = "one_second")]
     pub duration: f64,
@@ -52,17 +55,23 @@ fn now(world: &World) -> f64 {
 fn update(world: &mut World) {
     let time = now(world);
     let due: Vec<(Entity, SolutionRegeneration)> = world
-        .query::<(Entity, &SolutionRegeneration, &SolutionComponent)>()
+        .query::<(Entity, &SolutionRegeneration)>()
         .iter(world)
-        .filter(|(_, regen, _)| time >= regen.next_regen_time)
-        .map(|(e, regen, _)| (e, regen.clone()))
+        .filter(|(entity, regen)| time >= regen.next_regen_time
+            && (regen.solution.is_none() || world.get::<Paused>(*entity).is_none()))
+        .map(|(e, regen)| (e, regen.clone()))
         .collect();
     for (uid, regen) in due {
         // Шаг ровный, даже если полон.
         if let Some(mut stored) = world.get_mut::<SolutionRegeneration>(uid) {
             stored.next_regen_time += regen.duration;
         }
-        let Some(available) = containers::solution(world, uid).map(Solution::available_volume)
+        let destination = match regen.solution.as_deref() {
+            Some(name) => containers::try_get_solution(world, uid, name),
+            None => Some(uid),
+        };
+        let Some(destination) = destination else { continue };
+        let Some(available) = containers::solution(world, destination).map(Solution::available_volume)
         else {
             continue;
         };
@@ -75,7 +84,7 @@ fn update(world: &mut World) {
         } else {
             regen.generated.clone().split(amount)
         };
-        containers::try_add_solution(world, uid, &generated);
+        containers::try_add_solution(world, destination, &generated);
     }
 
     let due: Vec<(Entity, SolutionPurge)> = world
@@ -105,6 +114,13 @@ pub fn install(world: &mut World, side: Side) {
             regen.next_regen_time = next + regen.duration;
         }
     });
+    world.subscribe::<SolutionRegeneration, EntityUnpaused>(|world, entity, event| {
+        if let Some(mut regen) = world.get_mut::<SolutionRegeneration>(entity)
+            && regen.solution.is_some()
+        {
+            regen.next_regen_time += event.paused_for.as_secs_f64();
+        }
+    });
     world.subscribe::<SolutionPurge, MapInit>(|world, entity, _| {
         let next = now(world);
         if let Some(mut purge) = world.get_mut::<SolutionPurge>(entity) {
@@ -116,3 +132,6 @@ pub fn install(world: &mut World, side: Side) {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod named_tests;
