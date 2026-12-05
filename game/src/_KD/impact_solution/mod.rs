@@ -1,7 +1,9 @@
 //! Content.Server/Chemistry/{Components/BaseSolutionInjectOnEventComponent,
 //! EntitySystems/SolutionInjectOnEventSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Переносит раствор в кровоток при попадании, застревании или успешном ударе.
-//! Нет пока: периодической подачи раствора, пока предмет остаётся в цели.
+//! Периодическая подача из застрявшего предмета находится в модуле while_embedded.
+
+mod while_embedded;
 
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
 use astrocore_loc::{EntityNameWorldExt, LocArg};
@@ -102,6 +104,7 @@ fn inject(world: &mut World, item: Entity, settings: Settings, targets: &[Entity
 }
 
 pub(super) fn install(world: &mut World, side: Side) {
+    while_embedded::install(world, side);
     world.register_data_component::<SolutionInjectOnEmbed>();
     world.register_data_component::<SolutionInjectOnProjectileHit>();
     world.register_data_component::<MeleeChemicalInjector>();
