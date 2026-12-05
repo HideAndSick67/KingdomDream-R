@@ -7,6 +7,7 @@ mod blackboard;
 mod dispatch;
 pub mod move_to;
 mod server;
+mod utility;
 
 pub use server::{blackboard, bind_value};
 pub(super) use server::install;

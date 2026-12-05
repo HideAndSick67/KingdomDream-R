@@ -16,7 +16,7 @@ use bevy_ecs::{
 use crate::htn::{Graph, Htn, plan, steering};
 use crate::mobs::{MobState, MobStateComponent};
 
-use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}};
+use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}, utility::Candidates};
 
 const PLANS_PER_FRAME: usize = 2;
 const MIN_COOLDOWN: f32 = 0.05;
@@ -108,6 +108,7 @@ fn update(world: &mut World) {
         actors.rotate_left(runtime.cursor % len);
         runtime.cursor = (runtime.cursor % len + PLANS_PER_FRAME) % len;
         let mut quota = PLANS_PER_FRAME;
+        let mut candidates = None;
 
         for actor in actors {
             if !eligible(world, actor) || world.get::<Paused>(actor).is_some() { continue; }
@@ -129,8 +130,10 @@ fn update(world: &mut World) {
                 let htn = world.get::<Htn>(actor).expect("сущность отобрана");
                 if graph.compounds.contains_key(&htn.root_task.task) {
                     quota -= 1;
+                    let root = htn.root_task.clone();
                     let initial = agent.board.clone();
-                    if let Ok(Some(next)) = plan(graph, &htn.root_task, &mut Planner(world, actor), initial.clone())
+                    let index = candidates.get_or_insert_with(|| Candidates::snapshot(world));
+                    if let Ok(Some(next)) = plan(graph, &root, &mut Planner(world, actor, index), initial.clone())
                         && (agent.run.is_none() || better(&agent.branches, &next.branches))
                     {
                         let branches = next.branches.clone();

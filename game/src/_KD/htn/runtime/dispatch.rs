@@ -3,14 +3,15 @@
 //! отклоняют подветку, а не превращаются в успешное пустое действие.
 
 use astrocore_data::DataNode;
+use astrocore_map::TransformWorldExt;
 use bevy_ecs::{entity::Entity, world::World};
 
 use crate::entity_effects::{tag, text};
 use crate::htn::{PlanningHost, Primitive};
 
-use super::{Blackboard, End, OperatorHost, State, Value, move_to};
+use super::{Blackboard, End, OperatorHost, State, Value, move_to, utility::{self, Candidates}};
 
-pub(super) struct Planner<'w>(pub &'w World, pub Entity);
+pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates);
 
 fn present(board: &Blackboard, key: &str) -> bool {
     board.values.contains_key(key) || board.data.contains_key(key)
@@ -20,10 +21,10 @@ impl PlanningHost for Planner<'_> {
     type Blackboard = Blackboard;
 
     fn precondition(&mut self, condition: &DataNode, board: &Blackboard) -> bool {
-        let Some(key) = text(condition, "key") else { return false };
         match tag(condition) {
-            "KeyExistsPrecondition" => present(board, &key),
-            "KeyNotExistsPrecondition" => !present(board, &key),
+            "KeyExistsPrecondition" => text(condition, "key").is_some_and(|key| present(board, &key)),
+            "KeyNotExistsPrecondition" => text(condition, "key").is_some_and(|key| !present(board, &key)),
+            "TargetInRangePrecondition" => target_in_range(self.0, self.1, condition, board),
             _ => false,
         }
     }
@@ -31,11 +32,29 @@ impl PlanningHost for Planner<'_> {
     fn plan_operator(&mut self, primitive: &Primitive, board: &Blackboard) -> Option<Blackboard> {
         match tag(&primitive.operator) {
             "MoveToOperator" => move_to::plan(self.0, self.1, primitive, board),
+            "UtilityOperator" => utility::plan(self.0, self.2, self.1, primitive, board),
             "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
             "NoOperator" => Some(board.clone()),
             _ => None,
         }
     }
+}
+
+fn target_in_range(world: &World, actor: Entity, condition: &DataNode, board: &Blackboard) -> bool {
+    let Some(key) = text(condition, "targetKey") else { return false };
+    let Some(Value::Entity(target)) = board.values.get(&key) else { return false };
+    let Some(to) = world.map_coordinates(*target) else { return false };
+    let from = match board.values.get("OwnerCoordinates") {
+        Some(Value::Coordinates(at)) => Some(*at),
+        Some(Value::ParentCoordinates(at)) => world.to_map_coordinates(*at),
+        Some(_) => None,
+        None => world.map_coordinates(actor),
+    };
+    let Some(key) = text(condition, "rangeKey") else { return false };
+    let range = board.number(&key).unwrap_or(match key.as_str() {
+        "MovementRange" => 1.5, "MovementRangeClose" => 0.2, "MeleeRange" => 1.0, _ => 0.0,
+    });
+    range.is_finite() && range >= 0.0 && from.is_some_and(|from| from.in_range(&to, range))
 }
 
 pub(super) struct WorldHost<'w>(pub &'w mut World);
@@ -57,7 +76,7 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).startup(actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
-            "NoOperator" => true,
+            "NoOperator" | "UtilityOperator" => true,
             _ => false,
         }
     }
@@ -66,7 +85,7 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).update(actor, op, board, dt),
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
-            "NoOperator" => State::Finished,
+            "NoOperator" | "UtilityOperator" => State::Finished,
             _ => State::Failed,
         }
     }

@@ -35,6 +35,14 @@ pub struct Blackboard {
 pub(super) type Effect = (String, Option<Value>);
 
 impl Blackboard {
+    pub(super) fn number(&self, key: &str) -> Option<f32> {
+        match self.values.get(key) {
+            Some(Value::Range(value)) => Some(*value),
+            Some(_) => None,
+            None => self.data.get(key)?.as_str()?.trim().parse().ok(),
+        }
+    }
+
     pub(super) fn effects_to(&self, after: &Self) -> Vec<Effect> {
         let changed = after.values.iter().filter(|(key, value)| self.values.get(*key) != Some(*value))
             .map(|(key, value)| (key.clone(), Some(value.clone())));
