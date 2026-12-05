@@ -1,0 +1,14 @@
+# Источник: Resources/Prototypes/_CE/Stacks/materials.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: stack
+  id: CEWood
+  name: ce-stack-wood-planks
+  spawn: CEWoodenPlanks1
+  icon: { sprite: _CE/Objects/Materials/wood.rsi, state: planks_2 }
+  maxCount: 20
+
+- type: stack
+  id: CECoal
+  name: ce-stack-coal
+  icon: { sprite: "_CE/Objects/Materials/coal.rsi", state: ore1 }
+  spawn: CECoal1
+  maxCount: 30

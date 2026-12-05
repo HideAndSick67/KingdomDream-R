@@ -1,0 +1,54 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Materials/Metals/ore.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CECoal1
+  parent: BaseItem
+  name: coal
+  suffix: 1
+  description: "A chunk of coal. Can be used as fuel or in crafting."
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _CE/Objects/Materials/coal.rsi
+    layers:
+      - state: ore1
+        map: ["base"]
+  - type: Appearance
+  - type: Stack
+    stackType: CECoal
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ore1
+    - ore2
+    - ore3
+  - type: StackPrice
+    price: 2
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      CECoal: 100
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Earth: 1
+      Cycle: 1
+      Fire: 1
+  # KD edit end
+
+- type: entity
+  id: CECoal10
+  parent: CECoal1
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  id: CECoal30
+  parent: CECoal1
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30

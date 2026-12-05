@@ -10,6 +10,7 @@ mod ground_despawn;
 mod heat_sources;
 pub(crate) mod solution_heat;
 mod mining_tool;
+mod split_log;
 mod shearing;
 pub(crate) mod player_placed_tiles;
 mod skill_tome;
@@ -31,6 +32,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     heat_sources::install(world, side);
     solution_heat::install(world, side);
     mining_tool::install(world, side);
+    split_log::install(world, side);
     shearing::install(world, side);
     player_placed_tiles::install(world);
     crate::ce::skill_points::install(world);

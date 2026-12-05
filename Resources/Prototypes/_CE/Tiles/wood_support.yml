@@ -1,0 +1,21 @@
+# Источник: Resources/Prototypes/_CE/Tiles/rods.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: tile
+  editorHidden: false
+  id: CEPlanks
+  name: ce-tiles-planks
+  sprite: /Textures/_CE/Tiles/planks.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Space
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepWood
+  heatCapacity: 10000
+  deconstructTools: [ Prying ]
+  itemDrop: CEWoodenPlanks1
+  transparent: true
+  weather: true

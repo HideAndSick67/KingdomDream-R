@@ -1,0 +1,18 @@
+# Источник: Resources/Prototypes/_CE/Materials/simple.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: material
+  id: CEWood
+  stackEntity: CEWoodenPlanks1
+  name: ce-material-wooden-planks
+  unit: materials-unit-plank
+  icon: { sprite: _CE/Objects/Materials/wood.rsi, state: planks_2 }
+  color: "#874d3a"
+  price: 0.1
+
+- type: material
+  id: CECoal
+  stackEntity: CECoal1
+  name: ce-material-coal
+  unit: materials-unit-piece
+  icon: { sprite: _CE/Objects/Materials/coal.rsi, state: ore1 }
+  color: "#404040"
+  price: 0.1
