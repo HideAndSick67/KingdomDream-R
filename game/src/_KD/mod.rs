@@ -21,6 +21,7 @@ pub(crate) mod region_exit;
 pub(crate) mod location_trigger;
 mod mode_solution;
 mod fermentation;
+mod water_stream;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -48,6 +49,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     location_trigger::install(world, side);
     mode_solution::install(world, side);
     fermentation::install(world, side);
+    water_stream::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);
