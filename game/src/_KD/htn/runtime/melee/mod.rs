@@ -13,7 +13,7 @@ use bevy_ecs::{component::Component, entity::Entity, world::World};
 
 use crate::{
     combat::{CombatMode, CombatWorldExt, MeleeWeapon}, entity_effects::text,
-    htn::{Htn, Primitive, steering}, mobs::{MobState, MobStateWorldExt},
+    htn::{Htn, Primitive, steering::{self, juke}}, mobs::{MobState, MobStateWorldExt},
 };
 
 use super::{Blackboard, State, Value};
@@ -144,6 +144,7 @@ pub(super) fn tick(world: &mut World) {
             continue;
         }
         if world.get::<Paused>(actor).is_some() { continue; }
+        juke::forget_melee(world, actor);
         order.status = attack(world, actor, &mut order, now);
         if let Some(mut current) = world.get_mut::<Order>(actor) {
             *current = order;
@@ -163,18 +164,23 @@ fn attack(world: &mut World, actor: Entity, order: &mut Order, now: f64) -> Comb
     }
     if !from.in_range(&target, range) {
         return if chase::pursue(world, actor, target, range, &mut order.next_route, now) {
+            juke::sample_melee(world, actor, order.target, weapon, now);
             CombatStatus::OutOfRange
         } else {
             CombatStatus::Unreachable
         };
     }
-    if !ready { return CombatStatus::Normal; }
+    if !ready {
+        juke::sample_melee(world, actor, order.target, weapon, now);
+        return CombatStatus::Normal;
+    }
     let target_moving = world.get::<Physics>(order.target)
         .is_some_and(|physics| physics.linear_velocity.length_squared() > 0.0);
     let miss = target_moving && world.get_resource_mut::<GameRng>()
         .is_some_and(|mut rng| rng.prob(order.miss_chance));
     let victim = (!miss).then_some(order.target);
     world.attempt_light_attack(actor, weapon, victim, target);
+    juke::sample_melee(world, actor, order.target, weapon, now);
     CombatStatus::Normal
 }
 

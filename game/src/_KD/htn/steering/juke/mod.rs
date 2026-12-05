@@ -1,8 +1,9 @@
 //! Content.Server/NPC/{HTN/PrimitiveTasks/Operators/Combat/JukeOperator,Components/NPCJukeComponent,
 //! Systems/NPCJukeSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! AdjacentTile временно подменяет направление, не отменяя маршрут. Нет пока режима Away,
-//! контекстной смеси danger/interest и проверки состояния дальнего боя.
+//! AdjacentTile и Away временно подменяют направление, не отменяя маршрут. Нет пока
+//! контекстной смеси danger/interest и поддержки дальнего боя.
 
+mod away;
 mod tiles;
 
 use astrocore_data::DataNode;
@@ -17,19 +18,28 @@ use crate::entity_effects::text;
 const DURATION: f32 = 0.5;
 
 #[derive(Clone, Copy)]
-pub(in crate::htn) struct Config { task_end: bool, plan_end: bool }
+enum Mode { AdjacentTile, Away }
+
+#[derive(Clone, Copy)]
+pub(in crate::htn) struct Config { mode: Mode, task_end: bool, plan_end: bool }
 
 #[derive(Clone, Copy, Component)]
 struct Juke {
+    mode: Mode,
+    melee: Option<away::Sample>,
     elapsed: f32,
     delay: f32,
     target: Option<TileCoord>,
 }
 
 pub(in crate::htn) fn config(node: &DataNode) -> Option<Config> {
-    if text(node, "jukeType").is_some_and(|kind| kind != "AdjacentTile") { return None; }
+    let mode = match text(node, "jukeType").as_deref() {
+        None | Some("AdjacentTile") => Mode::AdjacentTile,
+        Some("Away") => Mode::Away,
+        _ => return None,
+    };
     let modes = text(node, "shutdownState").unwrap_or_else(|| "PlanFinished".to_owned());
-    let mut result = Config { task_end: false, plan_end: false };
+    let mut result = Config { mode, task_end: false, plan_end: false };
     for mode in modes.split(',').map(str::trim) {
         match mode {
             "TaskFinished" => result.task_end = true,
@@ -41,12 +51,17 @@ pub(in crate::htn) fn config(node: &DataNode) -> Option<Config> {
 }
 
 pub(in crate::htn) fn start(world: &mut World, actor: Entity, node: &DataNode) -> bool {
-    if config(node).is_none() || world.get::<Actor>(actor).is_some() { return false; }
-    if world.get::<Juke>(actor).is_some() { return true; }
+    let Some(config) = config(node) else { return false };
+    if world.get::<Actor>(actor).is_some() { return false; }
+    if let Some(mut juke) = world.get_mut::<Juke>(actor) {
+        juke.mode = config.mode;
+        juke.melee = None;
+        return true;
+    }
     let elapsed = world.resource::<GameTime>().cur_time().as_secs_f32();
     let Ok(mut entity) = world.get_entity_mut(actor) else { return false };
     // В Robust NextJuke изначально равен нулю, а не текущему времени.
-    entity.insert(Juke { elapsed, delay: 0.0, target: None });
+    entity.insert(Juke { mode: config.mode, melee: None, elapsed, delay: 0.0, target: None });
     true
 }
 
@@ -64,6 +79,22 @@ pub(super) fn clear(world: &mut World, actor: Entity) {
 
 pub(super) fn is_active(world: &World, actor: Entity) -> bool { world.get::<Juke>(actor).is_some() }
 
+pub(in crate::htn) fn forget_melee(world: &mut World, actor: Entity) {
+    if let Some(mut juke) = world.get_mut::<Juke>(actor) {
+        juke.melee = None;
+    }
+}
+
+pub(in crate::htn) fn sample_melee(world: &mut World, actor: Entity, target: Entity, weapon: Entity, now: f64) {
+    if !world.get::<Juke>(actor).is_some_and(|juke| matches!(juke.mode, Mode::Away)) {
+        return;
+    }
+    let sample = away::sample(world, actor, target, weapon, now);
+    if let Some(mut juke) = world.get_mut::<Juke>(actor) {
+        juke.melee = sample;
+    }
+}
+
 fn pause(juke: &mut Juke) {
     juke.elapsed = 0.0;
     juke.delay = DURATION;
@@ -79,6 +110,11 @@ pub(super) fn offset(
     world: &mut World, actor: Entity, grid: Entity, level: i16, local: Vec2, dt: f32,
 ) -> Option<Vec2> {
     let mut juke = *world.get::<Juke>(actor)?;
+    if matches!(juke.mode, Mode::Away) {
+        let slice = juke.melee.take();
+        *world.get_mut::<Juke>(actor)? = juke;
+        return away::offset(world, grid, level, local, slice?);
+    }
     let tile = TileCoord::containing(local, level);
     let delta = if juke.delay > dt {
         juke.delay -= dt;
