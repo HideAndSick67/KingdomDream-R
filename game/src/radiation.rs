@@ -89,7 +89,7 @@ pub struct RadiationBlocker {
 /// Сопротивление клеток гридов (`RadiationGridResistanceComponent`). Ресурс сервера.
 #[derive(Resource, Debug, Default)]
 pub struct RadiationResistance {
-    pub per_tile: HashMap<(Entity, i32, i32), f32>,
+    pub per_tile: HashMap<(Entity, TileCoord), f32>,
 }
 
 /// Коллектор излучения (`RadiationCollectorComponent`).
@@ -189,7 +189,7 @@ fn remove_tile(world: &mut World, entity: Entity) {
         return;
     };
     let mut map = world.get_resource_or_insert_with(RadiationResistance::default);
-    let key = (grid, cell.x, cell.y);
+    let key = (grid, cell);
     if let Some(value) = map.per_tile.get_mut(&key) {
         *value -= blocker.rad_resistance;
         if *value <= 0.0 {
@@ -215,7 +215,7 @@ fn add_tile(world: &mut World, entity: Entity) {
     *world
         .get_resource_or_insert_with(RadiationResistance::default)
         .per_tile
-        .entry((grid, cell.x, cell.y))
+        .entry((grid, cell))
         .or_default() += blocker.rad_resistance;
     if let Some(mut blocker) = world.get_mut::<RadiationBlocker>(entity) {
         blocker.current_position = Some((grid, cell));
@@ -270,6 +270,7 @@ fn irradiate(
     source: (Entity, f32, f32, Vec2),
     destination: Entity,
     destination_at: Vec2,
+    world_z: i16,
     min: f32,
     max_distance: f32,
 ) -> f32 {
@@ -298,12 +299,13 @@ fn irradiate(
         let Some(placement) = world.world_transform(grid) else {
             continue;
         };
+        let Some(z) = world_z.checked_sub(placement.level) else { continue; };
         let a = placement.to_local(source_at);
         let b = placement.to_local(destination_at);
         let from = (a.x.floor() as i32, a.y.floor() as i32);
         let to = (b.x.floor() as i32, b.y.floor() as i32);
         for (x, y) in grid_line(from, to) {
-            if let Some(value) = resistance.per_tile.get(&(grid, x, y)) {
+            if let Some(value) = resistance.per_tile.get(&(grid, TileCoord::new(x, y, z))) {
                 rads -= value;
                 if rads <= min {
                     return 0.0;
@@ -352,13 +354,14 @@ fn update(world: &mut World, mut accumulator: bevy_ecs::system::Local<f32>) {
         };
         let rads: f32 = sources
             .iter()
-            .filter(|(e, _, _, s)| *e != receiver && s.map == at.map)
+            .filter(|(e, _, _, s)| *e != receiver && s.map == at.map && s.z == at.z)
             .map(|(e, intensity, slope, s)| {
                 irradiate(
                     world,
                     (*e, *intensity, *slope, s.position),
                     receiver,
                     at.position,
+                    at.z,
                     min,
                     max_distance,
                 )
@@ -597,3 +600,7 @@ pub fn install(world: &mut World, side: Side) {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "radiation/level_tests.rs"]
+mod level_tests;
