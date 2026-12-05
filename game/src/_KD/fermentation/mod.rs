@@ -68,7 +68,7 @@ fn set_storage(world: &mut World, barrel: Entity, open: bool) {
 }
 
 fn ingredients(world: &World, barrel: Entity) -> Vec<Entity> {
-    world.container(barrel, STORAGE_CONTAINER).map(|c| c.entities.clone()).unwrap_or_default()
+    world.container(barrel, STORAGE_CONTAINER).map(|c| c.entities().to_vec()).unwrap_or_default()
 }
 
 fn start(world: &mut World, barrel: Entity) {
@@ -107,7 +107,7 @@ fn finish(world: &mut World, barrel: Entity, batch: &Batch, mature: bool) {
         solution_container::modify(world, solution, |liquid, _| {
             let water = ReagentId::new("Water");
             let amount = liquid.reagent_quantity(&water);
-            liquid.remove_reagent(&water, amount);
+            liquid.remove_reagent(&water, amount, false);
             liquid.add_reagent(ReagentId::new(product.as_str()), batch.recipe.amount);
         });
     }
