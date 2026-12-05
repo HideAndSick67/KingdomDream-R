@@ -1,0 +1,17 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Materials/machine_cores.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEMachineCoreSalaryPlatform
+  parent: CEBaseMachineCore
+  name: salary platform machine core
+  components:
+  - type: Sprite
+    state: dimensional
+  - type: MachineBoard
+    prototype: CESalaryPlatform
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 1
+      Cycle: 3
+      Order: 4
+  # KD edit end

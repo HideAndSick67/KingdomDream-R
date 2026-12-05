@@ -1,6 +1,9 @@
 //! Content.{Shared,Server}/_CE/Currency @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Имперские номиналы, оценка монет и обменник.
-//! Нет пока: общего GenerateMoney для обмена через другие системы и выброса при разрушении.
+//! Нет пока: выброса при разрушении.
+
+mod payout;
+pub(super) use payout::generate_money;
 
 use astrocore_audio::{AudioParams, AudioWorldExt, SoundSpecifier};
 use astrocore_ecs::{EventWorldExt, LifecycleWorldExt, RegistryWorldExt};
@@ -58,7 +61,7 @@ fn display_values(amount: i32) -> [(Coin, i32); 3] {
      (COPPER, amount % SILVER.value)]
 }
 
-fn format_amount(world: &World, amount: i32) -> String {
+pub(super) fn format_amount(world: &World, amount: i32) -> String {
     let values = display_values(amount);
     if values.iter().all(|(_, count)| *count == 0) {
         return format!(" {}", loc(world, "ce-trading-empty-price", &[]));
