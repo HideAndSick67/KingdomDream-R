@@ -27,6 +27,7 @@ mod rope_stake;
 mod firepit;
 mod directional_arrows;
 mod jump_emotes;
+mod periodic_ignite;
 
 mod aperture_ambience;
 mod aperture_audio;
@@ -60,6 +61,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     firepit::install(world, side);
     directional_arrows::install(world, side);
     jump_emotes::install(world, side);
+    periodic_ignite::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);
