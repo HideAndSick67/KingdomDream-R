@@ -79,13 +79,17 @@ pub(super) fn plan(world: &World, primitive: &Primitive, board: &Blackboard) -> 
 pub(super) fn startup(world: &mut World, actor: Entity, primitive: &Primitive, board: &Blackboard) -> bool {
     let Some(config) = Config::read(primitive) else { return false };
     let Some(target) = config.target(board) else { return false };
+    begin(world, actor, target, config.threshold, board)
+}
+
+pub(super) fn begin(world: &mut World, actor: Entity, target: Entity, threshold: MobState, board: &Blackboard) -> bool {
     if actor == target || world.get::<Actor>(actor).is_some() || world.get::<CombatMode>(actor).is_none() {
         return false;
     }
     let miss_chance = board.number("MeleeMissChance").filter(|value| value.is_finite())
         .unwrap_or(MISS_CHANCE).clamp(0.0, 1.0);
     world.entity_mut(actor).insert(Order {
-        target, threshold: config.threshold, miss_chance, status: CombatStatus::Normal, next_route: 0.0,
+        target, threshold, miss_chance, status: CombatStatus::Normal, next_route: 0.0,
     });
     world.set_in_combat_mode(actor, true);
     true
@@ -118,7 +122,11 @@ pub(super) fn shutdown(world: &mut World, actor: Entity, primitive: &Primitive, 
     clear(world, actor);
 }
 
-fn clear(world: &mut World, actor: Entity) {
+pub(super) fn can_continue(world: &World, actor: Entity) -> bool {
+    world.get::<Order>(actor).is_some_and(|order| matches!(order.status, CombatStatus::Normal | CombatStatus::OutOfRange))
+}
+
+pub(super) fn clear(world: &mut World, actor: Entity) {
     if world.get::<Order>(actor).is_none() { return; }
     world.entity_mut(actor).remove::<Order>();
     world.set_in_combat_mode(actor, false);

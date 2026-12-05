@@ -5,6 +5,7 @@
 
 mod blackboard;
 mod dispatch;
+mod escape;
 mod melee;
 pub mod move_to;
 mod server;

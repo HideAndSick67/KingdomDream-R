@@ -9,7 +9,7 @@ use bevy_ecs::{entity::Entity, world::World};
 use crate::entity_effects::{tag, text};
 use crate::htn::{PlanningHost, Primitive, steering::juke};
 
-use super::{Blackboard, End, OperatorHost, State, Value, melee, move_to, utility::{self, Candidates}};
+use super::{Blackboard, End, OperatorHost, State, Value, escape, melee, move_to, utility::{self, Candidates}};
 
 pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates);
 
@@ -25,7 +25,7 @@ impl PlanningHost for Planner<'_> {
             "KeyExistsPrecondition" => text(condition, "key").is_some_and(|key| present(board, &key)),
             "KeyNotExistsPrecondition" => text(condition, "key").is_some_and(|key| !present(board, &key)),
             "TargetInRangePrecondition" => target_in_range(self.0, self.1, condition, board),
-            _ => false,
+            _ => escape::precondition(self.0, self.1, condition).unwrap_or(false),
         }
     }
 
@@ -34,6 +34,8 @@ impl PlanningHost for Planner<'_> {
             "MoveToOperator" => move_to::plan(self.0, self.1, primitive, board),
             "UtilityOperator" => utility::plan(self.0, self.2, self.1, primitive, board),
             "MeleeOperator" => melee::plan(self.0, primitive, board),
+            "UnbuckleOperator" | "UnPullOperator" | "ContainerOperator" | "EscapeOperator" =>
+                escape::plan(self.0, self.1, primitive, board),
             "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
             "JukeOperator" if juke::config(&primitive.operator).is_some() => Some(board.clone()),
             "NoOperator" => Some(board.clone()),
@@ -78,6 +80,8 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).startup(actor, op, board),
             "MeleeOperator" => melee::startup(self.0, actor, op, board),
+            "UnbuckleOperator" | "UnPullOperator" | "ContainerOperator" | "EscapeOperator" =>
+                escape::startup(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
             "JukeOperator" => juke::start(self.0, actor, &op.operator),
             "NoOperator" | "UtilityOperator" => true,
@@ -89,6 +93,8 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).update(actor, op, board, dt),
             "MeleeOperator" => melee::update_step(self.0, actor, op, board),
+            "EscapeOperator" => escape::update(self.0, actor, op, board),
+            "UnbuckleOperator" | "UnPullOperator" | "ContainerOperator" => State::Finished,
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
             "JukeOperator" | "NoOperator" | "UtilityOperator" => State::Finished,
             _ => State::Failed,
@@ -99,6 +105,7 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).task_shutdown(actor, op, board, end),
             "MeleeOperator" => melee::shutdown(self.0, actor, op, board),
+            "EscapeOperator" => escape::shutdown(self.0, actor, op, board),
             "JukeOperator" => juke::shutdown(self.0, actor, &op.operator, false),
             "WaitOperator" if end != End::Replaced => {
                 if let Some(key) = text(&op.operator, "key") {
@@ -114,6 +121,7 @@ impl OperatorHost for WorldHost<'_> {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).plan_shutdown(actor, op, board),
             "JukeOperator" => juke::shutdown(self.0, actor, &op.operator, true),
+            "EscapeOperator" => escape::shutdown(self.0, actor, op, board),
             _ => {}
         }
     }
