@@ -1,6 +1,5 @@
 # KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Entities/Structures/Specific/floorWater.yml
 # Глубокий вариант уже в Imported/Local/1aee8913e6625254.yml.
-# Нет пока: отрисовки DirectionalArrowIndicator в маппере.
 
 - type: entity
   parent: CP14FloorWater

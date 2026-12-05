@@ -1,7 +1,7 @@
 //! Течение: Content.Server/_KD/Water/WaterStreamSystem.cs и
 //! Content.Shared/_KD/Water/Components/WaterStreamComponent.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Нет пока: стрелок маппинга и предсказания течения на клиенте.
+//! Нет пока: предсказания течения на клиенте.
 
 use std::collections::HashMap;
 
