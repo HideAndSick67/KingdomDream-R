@@ -32,3 +32,4 @@ pub(crate) mod transfer_glove;
 pub(crate) mod power_pipe;
 pub(crate) mod energy_leak;
 pub(crate) mod smes_display;
+pub(crate) mod radiation_energy;

@@ -36,3 +36,22 @@
       Cycle: 3
       Order: 3
   # KD edit end
+
+- type: entity
+  id: CEMachineCoreGeneratorMagicCapacitor
+  parent: CEBaseMachineCore
+  name: magic capacitor machine core
+  components:
+  - type: Sprite
+    state: power
+  - type: MachineBoard
+    prototype: CEGeneratorMagicCapacitor
+  - type: StaticPrice
+    price: 200
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Magic: 3
+      Cycle: 1
+      Order: 3
+  # KD edit end
