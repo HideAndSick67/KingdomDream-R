@@ -70,6 +70,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     stamina_effects::install(world);
     impact_solution::install(world, side);
     sprite_movement::install(world, side);
+    crate::htn::install(world);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);

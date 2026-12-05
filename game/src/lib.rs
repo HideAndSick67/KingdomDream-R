@@ -169,6 +169,8 @@ pub mod job_specials;
 pub mod ce;
 #[path = "_KD/mod.rs"]
 mod kd;
+#[path = "_KD/htn/mod.rs"]
+pub mod htn;
 #[cfg(feature = "client")]
 pub use kd::weather::WeatherViewPlugin;
 #[cfg(feature = "client")]
