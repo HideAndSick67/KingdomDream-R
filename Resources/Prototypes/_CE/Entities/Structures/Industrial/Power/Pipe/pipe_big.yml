@@ -218,6 +218,7 @@
     intensity: 0
     enabled: false
   - type: CEEnergyLeak
+  - type: CEPowerSparkFlicker
   - type: PointLight
     radius: 3.5
     energy: 2

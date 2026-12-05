@@ -1,5 +1,4 @@
 # Источник: Resources/Prototypes/_CE/Entities/Effects/misc.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-# Случайное мерцание PointLight пока не подключено.
 - type: entity
   id: CERadiationSourceVFX
   categories: [ HideSpawnMenu ]
@@ -24,6 +23,8 @@
     energy: 3
     color: "#309fdf"
     enabled: false
+  - type: CEPowerSparkFlicker
+    automatic: true
   - type: RadiationSource
     intensity: 3
   - type: TimedDespawn

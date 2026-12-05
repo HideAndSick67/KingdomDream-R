@@ -1,6 +1,6 @@
 //! Content.Shared/_CE/Power/CESharedPowerSystem.cs и CEIrradiateOnDestroyComponent.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Как в исходнике, коэффициент из YAML
-//! читается, но выброс использует LastCharge целиком. Световое мерцание пока не портировано.
+//! читается, но выброс использует LastCharge целиком.
 
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
 use astrocore_map::{SpawnWorldExt, TransformWorldExt};

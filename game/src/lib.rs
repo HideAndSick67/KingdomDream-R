@@ -665,6 +665,7 @@ pub fn install_content(world: &mut World, side: Side) {
     ce::power_feedback::install(world, side);
     ce::power_pipe::install(world, side);
     ce::energy_leak::install(world, side);
+    ce::spark_flicker::install(world);
     ce::smes_display::install(world, side);
     ce::radiation_energy::install(world, side);
     ce::irradiate_on_destroy::install(world, side);

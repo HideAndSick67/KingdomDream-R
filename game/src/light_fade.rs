@@ -96,7 +96,7 @@ mod view {
 
     impl Plugin for LightFadeViewPlugin {
         fn build(&self, app: &mut App) {
-            app.add_systems(Update, animate);
+            app.add_systems(Update, (animate, crate::ce::spark_flicker::animate));
         }
     }
 }

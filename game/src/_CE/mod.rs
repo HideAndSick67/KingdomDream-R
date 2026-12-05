@@ -34,3 +34,4 @@ pub(crate) mod energy_leak;
 pub(crate) mod smes_display;
 pub(crate) mod radiation_energy;
 pub(crate) mod irradiate_on_destroy;
+pub(crate) mod spark_flicker;

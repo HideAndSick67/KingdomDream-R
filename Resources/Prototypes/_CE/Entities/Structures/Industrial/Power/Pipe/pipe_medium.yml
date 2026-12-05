@@ -214,6 +214,7 @@
     enabled: false
   - type: CEEnergyLeak
     leakPercentage: 1
+  - type: CEPowerSparkFlicker
   - type: PointLight
     radius: 2
     energy: 2
