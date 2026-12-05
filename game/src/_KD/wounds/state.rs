@@ -42,7 +42,7 @@ impl WoundTypes {
     pub(super) fn add(&mut self, kind: WoundKind) { self.0 |= 1 << kind.index(); }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub enum Integrity {
     Healthy, LightlyWounded, SomewhatWounded, ModeratelyWounded, HeavilyWounded,
     CriticallyWounded, Severed, Dead, Disabled,
