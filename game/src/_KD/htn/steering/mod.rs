@@ -3,7 +3,7 @@
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Как в референсе: начало, движение, достижение дистанции/нет пути и явная отмена.
 //! Здесь Astrocore следует к центрам тайлов штатным вводом движения. Нет пока:
-//! автоматического запуска из HTN, движущейся цели, LOS, обхода динамики и перепланирования.
+//! движущейся цели, LOS, обхода динамики и перепланирования.
 
 mod follow;
 
@@ -112,7 +112,7 @@ fn clear_order(world: &mut World, actor: Entity) {
     }
 }
 
-fn update(world: &mut World) {
+pub(super) fn update(world: &mut World) {
     let dt = world.resource::<GameTime>().frame_time();
     let actors: Vec<_> = world.query::<(Entity, &Steering)>().iter(world)
         .filter_map(|(entity, state)| (state.status == Status::Moving).then_some(entity))

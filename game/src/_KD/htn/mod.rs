@@ -1,7 +1,7 @@
 //! Content.Server/NPC/HTN/{HTNComponent,HTNCompoundPrototype,HTNBranch,HTNPlanJob}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
-//! Чтение исходного YAML, планирование и запуск отдельных операторов. Нет пока автоматического
-//! управления мобами, периодического перепланирования и полного набора операторов.
+//! Чтение исходного YAML, планирование и запуск отдельных операторов. Сервер запускает поддержанные операции по исходному графу.
+//! Нет пока: полной боевой ветки, Utility и всех операторов.
 
 mod graph;
 pub mod nav;
@@ -51,5 +51,6 @@ pub(crate) fn install(world: &mut World, side: crate::Side) {
     world.register_data_component_as::<Htn>("HTN");
     if side.is_server() {
         steering::install(world);
+        runtime::install(world);
     }
 }

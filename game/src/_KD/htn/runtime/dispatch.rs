@@ -1,0 +1,96 @@
+//! Content.Server/NPC/HTN/{Preconditions/Key*ExistsPrecondition,PrimitiveTasks/Operators/{WaitOperator,NoOperator}}.cs,
+//! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Неизвестные обработчики
+//! отклоняют подветку, а не превращаются в успешное пустое действие.
+
+use astrocore_data::DataNode;
+use bevy_ecs::{entity::Entity, world::World};
+
+use crate::entity_effects::{tag, text};
+use crate::htn::{PlanningHost, Primitive};
+
+use super::{Blackboard, End, OperatorHost, State, Value, move_to};
+
+pub(super) struct Planner<'w>(pub &'w World, pub Entity);
+
+fn present(board: &Blackboard, key: &str) -> bool {
+    board.values.contains_key(key) || board.data.contains_key(key)
+}
+
+impl PlanningHost for Planner<'_> {
+    type Blackboard = Blackboard;
+
+    fn precondition(&mut self, condition: &DataNode, board: &Blackboard) -> bool {
+        let Some(key) = text(condition, "key") else { return false };
+        match tag(condition) {
+            "KeyExistsPrecondition" => present(board, &key),
+            "KeyNotExistsPrecondition" => !present(board, &key),
+            _ => false,
+        }
+    }
+
+    fn plan_operator(&mut self, primitive: &Primitive, board: &Blackboard) -> Option<Blackboard> {
+        match tag(&primitive.operator) {
+            "MoveToOperator" => move_to::plan(self.0, self.1, primitive, board),
+            "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
+            "NoOperator" => Some(board.clone()),
+            _ => None,
+        }
+    }
+}
+
+pub(super) struct WorldHost<'w>(pub &'w mut World);
+
+fn wait(board: &mut Blackboard, key: String, dt: f32) -> State {
+    let time = match board.values.get(&key) {
+        Some(Value::Range(time)) => Some(*time),
+        Some(_) => None,
+        None => board.data.get(&key).and_then(DataNode::as_str).and_then(|time| time.parse::<f32>().ok()),
+    };
+    let Some(time) = time.filter(|time| time.is_finite()) else { return State::Finished };
+    let next = time - dt;
+    board.values.insert(key, Value::Range(next));
+    if next <= 0.0 { State::Finished } else { State::Moving }
+}
+
+impl OperatorHost for WorldHost<'_> {
+    fn startup(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard) -> bool {
+        match tag(&op.operator) {
+            "MoveToOperator" => move_to::Host(&mut *self.0).startup(actor, op, board),
+            "WaitOperator" => text(&op.operator, "key").is_some(),
+            "NoOperator" => true,
+            _ => false,
+        }
+    }
+
+    fn update(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard, dt: f32) -> State {
+        match tag(&op.operator) {
+            "MoveToOperator" => move_to::Host(&mut *self.0).update(actor, op, board, dt),
+            "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
+            "NoOperator" => State::Finished,
+            _ => State::Failed,
+        }
+    }
+
+    fn task_shutdown(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard, end: End) {
+        match tag(&op.operator) {
+            "MoveToOperator" => move_to::Host(&mut *self.0).task_shutdown(actor, op, board, end),
+            "WaitOperator" if end != End::Replaced => {
+                if let Some(key) = text(&op.operator, "key") {
+                    board.values.remove(&key);
+                    board.data.remove(&key);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn plan_shutdown(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard) {
+        if tag(&op.operator) == "MoveToOperator" {
+            move_to::Host(&mut *self.0).plan_shutdown(actor, op, board);
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "dispatch_tests.rs"]
+mod tests;

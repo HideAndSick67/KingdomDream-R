@@ -1,10 +1,15 @@
 //! Content.Server/NPC/HTN/{HTNSystem,HTNPlanState,PrimitiveTasks/HTNOperator}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Встраиваемый исполнитель. План и живая доска раздельны, на старте применяются только
-//! эффекты этой операции. Нет пока: автоматического запуска у NPC и обновления Utility-сервисов.
+//! эффекты этой операции. Нет пока: обновления Utility-сервисов.
 
 mod blackboard;
+mod dispatch;
 pub mod move_to;
+mod server;
+
+pub use server::{blackboard, bind_value};
+pub(super) use server::install;
 
 use bevy_ecs::{entity::Entity, world::World};
 
@@ -107,9 +112,9 @@ impl Run {
         self.terminal = Some(end);
     }
 
-    /// Точка входа для вызова из будущего серверного планировщика. Сейчас только MoveTo.
+    /// Запуск поддерживаемых серверных операторов.
     pub fn tick_movement(&mut self, world: &mut World, board: &mut Blackboard, dt: f32) -> Option<End> {
-        self.tick(&mut move_to::Host(world), board, dt)
+        self.tick(&mut dispatch::WorldHost(world), board, dt)
     }
 
     pub fn interrupt_movement(&mut self, world: &mut World, board: &mut Blackboard) {
