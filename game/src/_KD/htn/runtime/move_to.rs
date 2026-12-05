@@ -99,7 +99,12 @@ pub fn plan(world: &World, actor: Entity, primitive: &Primitive, board: &Blackbo
     }
     let range = config.range(board)?;
     let mut after = board.clone();
-    after.values.remove(&config.path);
+    let reusable = matches!(board.values.get(&config.path), Some(Value::Route(path))
+        if path.origin == origin && path.goal == target && path.grid == grid
+            && (path.range == 0.0 || path.range == range));
+    if config.pathfind_in_planning || !reusable {
+        after.values.remove(&config.path);
+    }
     if simulated.in_range(&target, range) {
         after.values.insert(OWNER_COORDINATES.to_owned(), Value::Coordinates(simulated));
     } else {
@@ -133,7 +138,7 @@ impl OperatorHost for Host<'_> {
         let grid = self.0.get::<Transform>(actor).and_then(Transform::grid);
         let route = match board.values.get(&config.path) {
             Some(Value::Route(route)) if Some(route.origin) == origin && Some(route.grid) == grid
-                && route.goal == target && route.range == range => Some(route.route.clone()),
+                && route.goal == target && (route.range == 0.0 || route.range == range) => Some(route.route.clone()),
             _ => None,
         };
         steering::start_with_route(self.0, actor, target, Options { arrival_radius: range, ..Options::default() }, route).is_ok()

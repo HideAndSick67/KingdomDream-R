@@ -30,5 +30,5 @@ fn unknown_operator_does_not_become_a_successful_noop() {
         operator: parse_yaml("!type:UnknownOperator {}").unwrap(),
         preconditions: Vec::new(), services: Vec::new(), apply_effects_on_startup: true,
     };
-    assert!(Planner(&world, Entity::PLACEHOLDER, &Candidates::default()).plan_operator(&primitive, &Blackboard::default()).is_none());
+    assert!(Planner(&world, Entity::PLACEHOLDER, &Candidates::default(), GameRng::seeded(0)).plan_operator(&primitive, &Blackboard::default()).is_none());
 }

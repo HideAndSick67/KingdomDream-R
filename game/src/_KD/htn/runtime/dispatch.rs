@@ -3,15 +3,16 @@
 //! отклоняют подветку, а не превращаются в успешное пустое действие.
 
 use astrocore_data::DataNode;
+use astrocore_ecs::GameRng;
 use astrocore_map::TransformWorldExt;
 use bevy_ecs::{entity::Entity, world::World};
 
 use crate::entity_effects::{tag, text};
 use crate::htn::{PlanningHost, Primitive, steering::juke};
 
-use super::{Blackboard, End, OperatorHost, State, Value, escape, melee, move_to, utility::{self, Candidates}};
+use super::{Blackboard, End, OperatorHost, State, Value, escape, idle, melee, move_to, utility::{self, Candidates}};
 
-pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates);
+pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates, pub GameRng);
 
 fn present(board: &Blackboard, key: &str) -> bool {
     board.values.contains_key(key) || board.data.contains_key(key)
@@ -38,6 +39,8 @@ impl PlanningHost for Planner<'_> {
                 escape::plan(self.0, self.1, primitive, board),
             "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
             "JukeOperator" if juke::config(&primitive.operator).is_some() => Some(board.clone()),
+            "PickAccessibleOperator" => idle::pick(self.0, self.1, primitive, board, &mut self.3),
+            "RandomOperator" => idle::random(primitive, board, &mut self.3),
             "NoOperator" => Some(board.clone()),
             _ => None,
         }
@@ -84,7 +87,7 @@ impl OperatorHost for WorldHost<'_> {
                 escape::startup(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
             "JukeOperator" => juke::start(self.0, actor, &op.operator),
-            "NoOperator" | "UtilityOperator" => true,
+            "NoOperator" | "UtilityOperator" | "PickAccessibleOperator" | "RandomOperator" => true,
             _ => false,
         }
     }
@@ -96,7 +99,7 @@ impl OperatorHost for WorldHost<'_> {
             "EscapeOperator" => escape::update(self.0, actor, op, board),
             "UnbuckleOperator" | "UnPullOperator" | "ContainerOperator" => State::Finished,
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
-            "JukeOperator" | "NoOperator" | "UtilityOperator" => State::Finished,
+            "JukeOperator" | "NoOperator" | "UtilityOperator" | "PickAccessibleOperator" | "RandomOperator" => State::Finished,
             _ => State::Failed,
         }
     }

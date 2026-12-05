@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 
-use astrocore_ecs::{EventWorldExt, GameTime, GameWorldExt, Paused, Update};
+use astrocore_ecs::{EventWorldExt, GameRng, GameTime, GameWorldExt, Paused, Update};
 use astrocore_net::{Actor, PlayerAttached};
 use astrocore_prototypes::Prototypes;
 use bevy_ecs::{
@@ -80,7 +80,9 @@ fn better(old: &[(String, usize)], new: &[(String, usize)]) -> bool {
 }
 
 fn update(world: &mut World) {
-    let dt = world.resource::<GameTime>().frame_time();
+    let time = world.resource::<GameTime>();
+    let dt = time.frame_time();
+    let now_seed = time.cur_time().as_nanos() as u64;
     if !dt.is_finite() || dt <= 0.0 { return; }
     world.resource_scope(|world, mut runtime: bevy_ecs::change_detection::Mut<Runtime>| {
         let runtime = &mut *runtime;
@@ -133,7 +135,10 @@ fn update(world: &mut World) {
                     let root = htn.root_task.clone();
                     let initial = agent.board.clone();
                     let index = candidates.get_or_insert_with(|| Candidates::snapshot(world));
-                    let next = plan(graph, &root, &mut Planner(world, actor, index), initial.clone());
+                    let seed = world.get_resource_mut::<GameRng>().map_or_else(
+                        || actor.to_bits() ^ now_seed, |mut rng| rng.next_u64(),
+                    );
+                    let next = plan(graph, &root, &mut Planner(world, actor, index, GameRng::seeded(seed)), initial.clone());
                     let replacement = next.ok().flatten().filter(|next| {
                         agent.run.is_none() || better(&agent.branches, &next.branches)
                     });

@@ -33,11 +33,11 @@ pub enum SearchError {
     Unreachable,
 }
 
-const NEIGHBORS: [(i32, i32); 8] = [
+pub(super) const NEIGHBORS: [(i32, i32); 8] = [
     (1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, 1), (-1, -1), (1, -1),
 ];
 
-fn offset(cell: TileCoord, x: i32, y: i32) -> Option<TileCoord> {
+pub(super) fn offset(cell: TileCoord, x: i32, y: i32) -> Option<TileCoord> {
     Some(TileCoord::new(cell.x.checked_add(x)?, cell.y.checked_add(y)?, cell.z))
 }
 
