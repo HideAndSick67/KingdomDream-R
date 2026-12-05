@@ -1,9 +1,10 @@
 //! Content.Server/NPC/HTN/{HTNComponent,HTNCompoundPrototype,HTNBranch,HTNPlanJob}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Чтение исходного YAML и ядро планирования. Здесь нет игрового исполнения операторов,
-//! поиска пути, планирования по кадрам и обновления текущего плана NPC.
+//! планирования по кадрам и обновления текущего плана NPC. Сеточная навигация в nav.
 
 mod graph;
+pub mod nav;
 mod planner;
 
 pub use graph::{Branch, Compound, Graph, GraphError, Primitive, Task};
