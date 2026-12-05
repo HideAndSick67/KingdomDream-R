@@ -1,0 +1,7 @@
+# Источник: Resources/Prototypes/_CE/Stacks/seeds.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: stack
+  id: CESeedCorn
+  name: ce-stack-corn-seeds
+  spawn: CESeedCorn
+  icon: { sprite: _CE/Objects/Consumable/Food/corn.rsi, state: seeds }
+  maxCount: 30

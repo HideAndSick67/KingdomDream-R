@@ -1,0 +1,84 @@
+# Источник: Resources/Prototypes/_CE/Entities/Objects/Consumable/Food/produce.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEFoodCorn
+  parent: FoodInjectableBase
+  categories: [ ForkFiltered ]
+  name: ear of corn
+  description: Needs some butter! And some cooking...
+  components:
+  - type: Item
+    storedRotation: 45
+  - type: FlavorProfile
+    flavors:
+      - corn
+  - type: SliceableFood
+    count: 3
+    sliceTime: 1.5
+    slice: CEFoodCornKernel
+  - type: CEAdditionalSliceableDrop
+    loot:
+      CESeedCorn: 1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/corn.rsi
+    layers:
+      - state: base1
+        map: [ "random" ]
+  - type: RandomSprite
+    available:
+      - random:
+          base1: ""
+          base2: ""
+          base3: ""
+  - type: CEFoodTag
+    tags:
+    - CEVegetable
+    - CECorn
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1
+      Life: 1
+      Earth: 2
+  # KD edit end
+
+- type: entity
+  id: CEFoodCornKernel
+  parent: FoodInjectableBase
+  categories: [ ForkFiltered ]
+  name: corn kernel
+  description: A single kernel of corn.
+  components:
+  - type: Item
+    size: Tiny
+  - type: FlavorProfile
+    flavors:
+      - corn
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/corn.rsi
+    layers:
+      - state: slice1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: CEFoodTag
+    tags:
+    - CEVegetable
+    - CECorn
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Life: 1
+      Earth: 1
+  # KD edit end
