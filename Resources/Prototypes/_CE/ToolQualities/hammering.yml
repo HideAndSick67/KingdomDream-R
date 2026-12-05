@@ -1,0 +1,7 @@
+# Источник: Resources/Prototypes/_CE/tools.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: tool
+  id: CEHammering
+  name: ce-tool-quality-hammering-name
+  toolName: ce-tool-quality-hammering-tool-name
+  spawn: CEBaseWeaponHammer
+  icon: { sprite: _CE/Objects/Tools/Weapons/Melee/Hammer/iron.rsi, state: icon}
