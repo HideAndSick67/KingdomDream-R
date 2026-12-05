@@ -1,0 +1,59 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/SoundCollections/location_ambient.yml
+# Ambient collections used by KD location triggers.
+# Only tracks added from Raw/audio are kept here.
+# Each trigger picks one random track from its collection and loops it with a fade.
+
+# Catacombs music added from Raw/audio/ambient/catacombs.
+- type: soundCollection
+  id: KDLocationCatacombs
+  files:
+  - /Audio/_KD/Ambience/Catacombs/Myst_on_the_Moor.ogg
+  - /Audio/_KD/Ambience/Catacombs/Division.ogg
+  - /Audio/_KD/Ambience/Catacombs/Alone_Prehevil.ogg
+
+# Natural caves: dripping water, rock and lava rather than crypt atmosphere.
+- type: soundCollection
+  id: KDLocationCaves
+  files:
+  - /Audio/_CE/Ambience/Loops/cave.ogg
+  - /Audio/_CE/Ambience/Loops/water.ogg
+  - /Audio/Ambience/ambicave.ogg
+  - /Audio/_CE/Ambience/ambicave1.ogg
+  - /Audio/Ambience/ambilava3.ogg
+  - /Audio/Ambience/ambimine.ogg
+  - /Audio/_KD/Ambience/Catacombs/Alone_Prehevil.ogg
+
+# Wild territories, day: tracks from Raw/audio/ambient/wild plus the general day bed.
+- type: soundCollection
+  id: KDLocationWild
+  files:
+  - /Audio/_KD/Ambience/General_Ambient3.ogg
+  - /Audio/_KD/Ambience/Wild/Magic-Forest.ogg
+  - /Audio/_KD/Ambience/Wild/Lost-Time.ogg
+
+# Wild territories, night: Secunda, general night bed and Raw night-forest tracks.
+- type: soundCollection
+  id: KDLocationWildNight
+  files:
+  - /Audio/_KD/Announce/Secunda.ogg
+  - /Audio/_KD/Ambience/General_Ambient2.ogg
+  - /Audio/_KD/Ambience/Wild/Night/Vanishing.ogg
+  - /Audio/_KD/Ambience/Wild/Night/Past-the-Edge.ogg
+
+# Streets of Grad, day: Raw town track plus the general day bed.
+- type: soundCollection
+  id: KDLocationStreets
+  files:
+  - /Audio/_KD/Ambience/General_Ambient3.ogg
+  - /Audio/_KD/Ambience/Town/Man-Down.ogg
+  - /Audio/_KD/Ambience/Town/Blessing_Of_Vivec.ogg
+  - /Audio/_KD/Ambience/Town/Dungeon_1.ogg
+  - /Audio/_KD/Ambience/Town/Watchmans_Ease.ogg
+
+# Streets of Grad, night: Raw night-town tracks plus the general night bed.
+- type: soundCollection
+  id: KDLocationStreetsNight
+  files:
+  - /Audio/_KD/Ambience/General_Ambient2.ogg
+  - /Audio/_KD/Ambience/Town/Night/Reign-Supreme.ogg
+  - /Audio/_KD/Ambience/Town/Night/Plaint.ogg

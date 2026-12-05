@@ -173,6 +173,8 @@ mod kd;
 pub use kd::weather::WeatherViewPlugin;
 #[cfg(feature = "client")]
 pub use kd::region_exit::RegionExitUiPlugin;
+#[cfg(feature = "client")]
+pub use kd::location_trigger::LocationTriggerUiPlugin;
 pub mod kitchen_spike;
 pub mod labels;
 pub mod lathe;

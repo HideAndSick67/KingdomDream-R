@@ -61,6 +61,10 @@ pub(super) fn is_day(world: &World, map: Entity) -> bool {
     world.get::<RunningCycle>(map).is_some_and(|cycle| cycle.settings.intensity(cycle.elapsed) >= 0.4)
 }
 
+pub(crate) fn is_night_with_cycle(world: &World, map: Entity) -> bool {
+    world.get::<RunningCycle>(map).is_some() && !is_day(world, map)
+}
+
 fn tick(world: &mut World) {
     let Some(dt) = world.get_resource::<GameTime>().map(GameTime::frame_time)
         .filter(|dt| dt.is_finite() && *dt > 0.0) else { return; };

@@ -1,0 +1,179 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4: Resources/Prototypes/_KD/Entities/Markers/location_trigger.yml
+# KD: Location entry trigger marker
+# Invisible trigger point that announces a location when a player enters it.
+# Shows optional text and/or plays an optional sound, but only when transitioning
+# into this location (tracked per entity), so it won't retrigger repeatedly.
+#
+# By default `name` is shown as a regular popup above the character.
+# Set `screenPopup: true` to show a full-screen CE title popup instead (like "День 1" announcements).
+# Full-screen popups are short (screenFadeDuration: 0.35 + screenHoldDuration: 1.5 by default)
+# and a new location trigger interrupts any current one instead of queueing behind it.
+# By default `soundDuration: 0` plays the whole sound file to its natural end — the sound is
+# never stopped by a timer. Its real length is only used to fade the full-screen text out
+# together with the end of the file. A new trigger still fades out the previous sound.
+# Set soundDuration to a positive number of seconds to keep the sound at full volume for
+# that long before fading it out (the text stays visible for the same time).
+# To only clear the dedupe state silently (no text, no sound), use KDLocationResetMarker.
+#
+# Example (regular popup above character):
+# - type: entity
+#   parent: KDLocationTriggerMarker
+#   id: KDLocationTriggerCatacombs
+#   suffix: Catacombs
+#   components:
+#   - type: KDLocationTrigger
+#     location: catacombs
+#     name: "Катакомбы"
+#     sound: /Audio/Ambience/ambicave.ogg
+#     popupType: Large
+#
+# Example (full-screen title popup):
+# - type: entity
+#   parent: KDLocationTriggerMarker
+#   id: KDLocationTriggerCatacombsScreen
+#   suffix: Catacombs (screen)
+#   components:
+#   - type: KDLocationTrigger
+#     location: catacombs
+#     name: "Катакомбы"
+#     description: "Древние подземелья"
+#     sound: /Audio/Ambience/ambicave.ogg
+#     screenPopup: true
+- type: entity
+  parent: MarkerBase
+  id: KDLocationTriggerMarker
+  name: location trigger
+  description: An invisible trigger that announces a location on entry.
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: KDLocationTrigger
+    location: ""
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: Markers/cross.rsi
+    state: blue
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: CollisionWake
+    enabled: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.1
+    stepOn: true
+
+# Silent location reset marker.
+# Stepping on it only resets the visited-location dedupe state (and smoothly fades out
+# any sound started by the previous location) — no popup text and no new sound.
+# Use it at exits so the next real location trigger can fire again, even when it is
+# the same location the player has just left.
+# The location id below is a dedicated sentinel and is not used by any real announcement.
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationResetMarker
+  name: location reset trigger
+  description: An invisible trigger that silently resets the visited location on entry.
+  components:
+  - type: KDLocationTrigger
+    location: kd_location_reset
+
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationTriggerCatacombsScreen
+  suffix: Catacombs (Триггер)
+  components:
+  - type: KDLocationTrigger
+    location: catacombs
+    name: "Катакомбы"
+    description: ""
+    sound: /Audio/Ambience/ambicave.ogg
+    screenPopup: true
+    soundDuration: 30
+    soundFadeDuration: 5
+    ambientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationCatacombs
+    ambientVolume: 0
+    ambientFadeIn: 3
+    ambientFadeOut: 4
+
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationTriggerCavesScreen
+  suffix: Caves (Триггер)
+  components:
+  - type: KDLocationTrigger
+    location: caves
+    name: "Пещеры"
+    description: ""
+    sound: /Audio/_CE/Ambience/ambicreepy3.ogg
+    screenPopup: true
+    soundFadeDuration: 5
+    ambientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationCaves
+    ambientVolume: 0
+    ambientFadeIn: 3
+    ambientFadeOut: 4
+
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationTriggerGradScreen
+  suffix: Grad (Триггер)
+  components:
+  - type: KDLocationTrigger
+    location: grad_streets
+    name: "Улицы"
+    description: ""
+    sound: /Audio/Ambience/ambireebe3.ogg
+    screenPopup: true
+    soundDuration: 37
+    ambientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationStreets
+    nightAmbientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationStreetsNight
+    ambientVolume: 0
+    ambientFadeIn: 3
+    ambientFadeOut: 4
+
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationTriggerWildScreen
+  suffix: wild (Триггер)
+  components:
+  - type: KDLocationTrigger
+    location: wild
+    name: "Дикие территории"
+    description: ""
+    sound: /Audio/Ambience/ambiholy.ogg
+    screenPopup: true
+    ambientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationWild
+    nightAmbientMusic: !type:SoundCollectionSpecifier
+      collection: KDLocationWildNight
+    ambientVolume: 0
+    ambientFadeIn: 3
+    ambientFadeOut: 4
+
+- type: entity
+  parent: KDLocationTriggerMarker
+  id: KDLocationTriggerChurchScreen
+  suffix: church (Триггер)
+  components:
+  - type: KDLocationTrigger
+    location: church
+    name: "Церковь"
+    description: ""
+    sound: /Audio/Ambience/ambicha1.ogg
+    screenPopup: true
