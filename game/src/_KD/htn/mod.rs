@@ -6,6 +6,7 @@
 mod graph;
 pub mod nav;
 mod planner;
+pub mod steering;
 
 pub use graph::{Branch, Compound, Graph, GraphError, Primitive, Task};
 pub use planner::{Plan, PlanError, PlannedStep, PlanningHost, plan};
@@ -45,6 +46,9 @@ pub struct Htn {
     pub enabled: bool,
 }
 
-pub(crate) fn install(world: &mut World) {
+pub(crate) fn install(world: &mut World, side: crate::Side) {
     world.register_data_component_as::<Htn>("HTN");
+    if side.is_server() {
+        steering::install(world);
+    }
 }
