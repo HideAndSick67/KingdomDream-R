@@ -1,7 +1,7 @@
 //! Content.Shared/{_KD/Wounds/{SharedKDWoundsSystem,KDZoneWounds},Medical/Healing/HealingSystem}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Предмет лечит только одну зону, не запас здоровья. Авто ищет максимум лечимой тяжести.
-//! Нет пока: синхронизации кровотечения, опыта и коэффициента UniversalTopicalsHealModifier.
+//! Нет пока: опыта и коэффициента UniversalTopicalsHealModifier.
 
 use astrocore_console::ConfigWorldExt;
 use astrocore_ecs::{EventWorldExt, GameRng};
@@ -96,6 +96,9 @@ pub fn heal_from_item(world: &mut World, target: Entity, user: Entity, damage: &
         (part, apply_zone(&mut wounds, part, damage, scale))
     };
     if healed > 0.0 {
+        if types.has(WoundKind::Slash) || types.has(WoundKind::Puncture) {
+            super::bleeding::refresh(world, target);
+        }
         world.raise(target, &mut WoundsHealed { zone: Some(part) });
     }
     healed
@@ -113,7 +116,10 @@ pub fn heal_wounds_over_time(world: &mut World, target: Entity, severity: f32) {
             changed = true;
         }
     }
-    if changed { world.raise(target, &mut WoundsHealed { zone: None }); }
+    if changed {
+        super::bleeding::refresh(world, target);
+        world.raise(target, &mut WoundsHealed { zone: None });
+    }
 }
 
 #[cfg(test)]

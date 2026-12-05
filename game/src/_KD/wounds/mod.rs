@@ -2,10 +2,11 @@
 //! KDWoundEvents,SharedKDWoundsSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Модель игрового ранения по уже определённой зоне: расчёт, флаги и события.
 //! Сервер применяет выбор зоны и броню после общих сопротивлений.
-//! Нет пока: распределения взрыва по реальным частям тела, связи с кровью, отделения частей тела и интерфейса.
+//! Нет пока: распределения взрыва по реальным частям тела, эффектов крови при попадании, отделения частей тела и интерфейса.
 
 mod armor;
 mod blast;
+mod bleeding;
 mod impact;
 mod healing;
 mod state;
@@ -21,6 +22,7 @@ use crate::damage::DamageSpecifier;
 
 pub(crate) use blast::apply_blast_health;
 pub(crate) use health_damage::modify_health_damage;
+pub use bleeding::{WoundsSutured, has_bleeding_wounds, try_suture_bleeding};
 pub use healing::{WoundsHealed, heal_from_item, heal_wounds_over_time, healable_wound_types, has_healable_wounds};
 pub use armor::{ArmorByKind, ArmorByZone, equipped_zone_protection};
 pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};
@@ -56,5 +58,8 @@ pub fn apply_zoned_impact(
     };
     let mut delivered = event;
     world.raise(target, &mut delivered);
+    if event.types.has(WoundKind::Slash) || event.types.has(WoundKind::Puncture) {
+        bleeding::refresh(world, target);
+    }
     Some(event)
 }
