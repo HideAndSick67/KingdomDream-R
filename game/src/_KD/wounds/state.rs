@@ -12,7 +12,7 @@ pub enum BodyZone {
     LeftLeg, LeftFoot, RightLeg, RightFoot,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Ord, PartialOrd, Deserialize, Serialize)]
 pub enum WoundKind { Blunt, Slash, Puncture, Burn }
 
 impl WoundKind {

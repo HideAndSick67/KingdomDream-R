@@ -2,9 +2,11 @@
 //! KDWoundEvents,SharedKDWoundsSystem}.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Модель игрового ранения по уже определённой зоне: расчёт, флаги и события.
 //! Выбор зоны и исходы попаданий доступны отдельно от обработки урона.
-//! Нет пока: применения защиты к общему урону,
+//! Броня по зонам считается отдельно от общих сопротивлений.
+//! Нет пока: применения зональной защиты к общему урону,
 //! подписки на DamageModify, связи с кровью, отделения частей тела и интерфейса.
 
+mod armor;
 mod impact;
 mod state;
 mod targeting;
@@ -16,6 +18,7 @@ use bevy_ecs::{entity::Entity, world::World};
 
 use crate::damage::DamageSpecifier;
 
+pub use armor::{ArmorByKind, ArmorByZone, equipped_zone_protection};
 pub use impact::{Impact, RemovalAssessment, ZoneProtection, record};
 pub use targeting::{HitOutcome, HitRoll, Targeting, choose_hit, choose_target_for_damage, manual_zone};
 pub use state::{BodyZone, Integrity, WoundKind, WoundTypes, Wounds, ZoneWounds};

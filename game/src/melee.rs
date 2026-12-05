@@ -212,6 +212,10 @@ pub fn update_hit_power_cost(world: &mut World, uid: Entity) {
 #[serde(rename_all = "camelCase")]
 pub struct Armor {
     pub modifiers: DamageModifierSet,
+    #[serde(default)]
+    pub zone_protection: crate::wounds::ArmorByZone,
+    #[serde(default)]
+    pub type_zone_protection: crate::wounds::ArmorByKind,
     #[serde(default = "one")]
     pub price_multiplier: f32,
     #[serde(default = "yes")]
