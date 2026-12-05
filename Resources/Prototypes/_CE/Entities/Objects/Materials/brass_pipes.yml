@@ -117,3 +117,57 @@
   components:
   - type: Stack
     count: 10
+
+- type: entity
+  id: CEBigBrassPipe1
+  parent: CEBrassPipeStackBase
+  name: big brass pipe
+  suffix: 1
+  description: A large pipe for transferring mana energy. The brass casing insulates accidental spills, but if damaged, the flow can harm surrounding entities.
+  components:
+  - type: Sprite
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    layers:
+    - state: pipe
+      map: ["base"]
+  - type: Item
+    sprite: _CE/Objects/Materials/brass_pipes.rsi
+    size: Normal
+  - type: Stack
+    count: 1
+    stackType: CEBigBrassPipe
+    baseLayer: base
+    layerStates:
+    - pipe
+    - pipe_2
+    - pipe_3
+  - type: PhysicalComposition
+    materialComposition:
+      CEBrass: 4
+  - type: CablePlacer
+    overTile: true
+    cablePrototypeID: CEPipeBrassBig
+    blockingWireType: HighVoltage
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Order: 1
+      Earth: 3
+      Cycle: 1
+  # KD edit end
+
+- type: entity
+  parent: CEBigBrassPipe1
+  id: CEBigBrassPipe15
+  suffix: 15
+  components:
+  - type: Stack
+    count: 15
+
+- type: entity
+  parent: CEBigBrassPipe1
+  id: CEBigBrassPipe30
+  suffix: 30
+  components:
+  - type: Stack
+    count: 30
