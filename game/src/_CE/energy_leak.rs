@@ -1,7 +1,7 @@
 //! Content.Server/_CE/Power/CEPowerSystem.cs и Content.Shared/_CE/Power/Components/
 //! CEEnergyLeakComponent.cs, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Полученная мощность даёт излучение по исходному множителю, а искры видны при ненулевой утечке.
-//! Нет пока: случайного клиентского мерцания PointLight и выброса при разрушении аккумуляторов.
+//! Нет пока: случайного клиентского мерцания PointLight.
 
 use astrocore_ecs::{EventWorldExt, RegistryWorldExt};
 use astrocore_light::PointLight;

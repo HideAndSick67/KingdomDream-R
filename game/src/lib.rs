@@ -667,6 +667,7 @@ pub fn install_content(world: &mut World, side: Side) {
     ce::energy_leak::install(world, side);
     ce::smes_display::install(world, side);
     ce::radiation_energy::install(world, side);
+    ce::irradiate_on_destroy::install(world, side);
     ce::transfer_glove::install(world, side);
     ce::funnel::install(world, side);
     ce::ore_vein::install(world, side);

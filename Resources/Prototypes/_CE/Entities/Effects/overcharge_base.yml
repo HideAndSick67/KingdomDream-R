@@ -1,0 +1,32 @@
+# Источник: Resources/Prototypes/_CE/Entities/Effects/misc.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEOverchargeVFX
+  categories: [ ForkFiltered ]
+  save: false
+  suffix: VFX
+  name: magic overcharge
+  components:
+  - type: Sprite
+    sprite: _CE/Effects/energy_overcharge.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: electrified
+      shader: unshaded
+      map: ["random"]
+  - type: CEMagicSparkVariant
+  - type: Physics
+    canCollide: false
+  - type: Tag
+    tags:
+      - HideContextMenu
+  - type: PointLight
+    color: "#00ddff"
+    enabled: true
+    radius: 2
+    energy: 4
+    netsync: false
+  - type: LightFade
+    duration: 1
+  - type: TimedDespawn
+    lifetime: 1
