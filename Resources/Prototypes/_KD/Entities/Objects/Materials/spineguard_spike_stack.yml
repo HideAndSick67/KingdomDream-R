@@ -1,0 +1,10 @@
+# Resources/Prototypes/_KD/Entities/Objects/Materials/spineguard_spike.yml,
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+# База, одиночный предмет и определение стака уже перенесены.
+- type: entity
+  id: KDSpineguardSpike5
+  parent: KDSpineguardSpike1
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
