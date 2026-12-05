@@ -222,10 +222,13 @@ fn place_cable(world: &mut World, placer: Entity, event: &mut AfterInteract) {
     let Some(grid) = world.find_grid_at(event.click) else {
         return;
     };
-    let local = world
-        .world_transform(grid)
-        .map_or(event.click.position, |t| t.to_local(event.click.position));
-    let cell = TileCoord::containing(local, 0);
+    let Some(transform) = world.world_transform(grid) else {
+        return;
+    };
+    let Some(z) = event.click.z.checked_sub(transform.level) else {
+        return;
+    };
+    let cell = TileCoord::containing(transform.to_local(event.click.position), z);
     let Some(name) = tile_name(world, grid, cell) else {
         return;
     };
@@ -263,7 +266,7 @@ fn place_cable(world: &mut World, placer: Entity, event: &mut AfterInteract) {
     }
     let _ = world.spawn_attached(
         &component.cable_prototype_id,
-        EntityCoordinates::new(grid, cell.center()),
+        EntityCoordinates::on_level(grid, cell.center(), cell.z),
     );
     event.handled = true;
 }

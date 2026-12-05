@@ -29,3 +29,4 @@ pub(crate) mod charger;
 pub(crate) mod power_feedback;
 pub(crate) mod entity_heater;
 pub(crate) mod transfer_glove;
+pub(crate) mod power_pipe;

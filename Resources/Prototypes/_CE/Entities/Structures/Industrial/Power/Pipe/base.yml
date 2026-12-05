@@ -1,0 +1,18 @@
+# Источник: Resources/Prototypes/_CE/Entities/Structures/Industrial/Power/Pipe/base.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: entity
+  id: CEPipeBase
+  categories: [ ForkFiltered ]
+  abstract: true
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+    noRot: true
+    # TODO: Remove both of these, same with CollideOnAnchor
+  - type: Physics
+    bodyType: Static
+  - type: Appearance
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: CEPipeVis

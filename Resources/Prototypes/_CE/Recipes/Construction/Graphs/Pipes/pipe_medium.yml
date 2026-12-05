@@ -1,0 +1,21 @@
+# Источник: Resources/Prototypes/_CE/Recipes/Construction/Graphs/Pipes/pipe_medium.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+# Пока только исходная ветка установки клапана.
+- type: constructionGraph
+  id: CEPipeBrassMedium
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+
+    - node: CEPipeBrassMedium
+      entity: CEPipeBrassMedium
+      edges:
+        - to: CEPipeBrassMediumValve
+          steps:
+            - material: CEPipeValve
+              amount: 1
+              doAfter: 1
+
+    - node: CEPipeBrassMediumValve
+      entity: CEPipeBrassMediumValve

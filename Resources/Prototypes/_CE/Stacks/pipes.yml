@@ -1,0 +1,14 @@
+# Источник: Resources/Prototypes/_CE/Stacks/pipes.yml, KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+- type: stack
+  id: CEMediumBrassPipe
+  name: ce-stack-medium-brass-pipe
+  spawn: CEMediumBrassPipe1
+  icon: { sprite: _CE/Objects/Materials/brass_pipes.rsi, state: smol_pipe_3 }
+  maxCount: 30
+
+- type: stack
+  id: CEPipeValve
+  name: ce-stack-pipe-valve
+  spawn: CEPipeValve1
+  icon: { sprite: _CE/Objects/Materials/brass_pipes.rsi, state: valve_2 }
+  maxCount: 10

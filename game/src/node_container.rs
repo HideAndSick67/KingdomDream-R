@@ -38,6 +38,8 @@ pub struct NodeContainer {
 pub enum NodeKind {
     /// Кабель: кабели соседних по сторонам клеток и устройства своей клетки.
     Cable,
+    CeConnectorCenter,
+    CeConnectorEdge(Direction),
     /// Устройство на кабеле: кабели своей клетки.
     CableDevice,
     /// Клемма СМЭС или подстанции: как устройство, плюс порт в клетке по направлению.
@@ -58,6 +60,7 @@ impl NodeKind {
     fn parse(tag: &str) -> Option<Self> {
         Some(match tag {
             "CableNode" => Self::Cable,
+            "CEConnectorCenterNode" => Self::CeConnectorCenter,
             "CableDeviceNode" => Self::CableDevice,
             "CableTerminalNode" => Self::CableTerminal,
             "CableTerminalPortNode" => Self::CableTerminalPort,
@@ -157,7 +160,16 @@ fn opposite_pipe(bit: u8) -> u8 {
 
 /// Узел по записи данных: `None` — вид узла не перенесён.
 pub fn node_info(node: &DataNode) -> Option<NodeInfo> {
-    let kind = NodeKind::parse(node.type_tag()?)?;
+    let kind = match node.type_tag()? {
+        "CEConnectorEdgeNode" => NodeKind::CeConnectorEdge(match node.get("direction")?.as_str()? {
+            "North" => Direction::North,
+            "South" => Direction::South,
+            "East" => Direction::East,
+            "West" => Direction::West,
+            _ => return None,
+        }),
+        tag => NodeKind::parse(tag)?,
+    };
     let group = node.get("nodeGroupID")?.as_str()?.to_owned();
     let enabled = node
         .get("enabled")
@@ -255,7 +267,7 @@ impl NodeGroups {
 type CellNode = (Entity, String, NodeInfo);
 
 /// Клетка привязанной к гриду сущности.
-fn anchored_cell(world: &World, entity: Entity) -> Option<(Entity, TileCoord)> {
+pub(crate) fn anchored_cell(world: &World, entity: Entity) -> Option<(Entity, TileCoord)> {
     let transform = world.get::<Transform>(entity)?;
     if !transform.anchored() {
         return None;
@@ -341,6 +353,9 @@ pub(crate) fn reachable(
                                 candidates.push((dir, (other, name)));
                             }
                         }
+                        NodeKind::CeConnectorEdge(face) if dir.is_some_and(|d| face == d.opposite()) => {
+                            candidates.push((dir, (other, name)));
+                        }
                         NodeKind::CableDevice | NodeKind::CableTerminal if dir.is_none() => {
                             candidates.push((None, (other, name.clone())));
                             if other_info.kind == NodeKind::CableTerminal {
@@ -363,6 +378,9 @@ pub(crate) fn reachable(
                 }
                 found.push(node);
             }
+        }
+        NodeKind::CeConnectorCenter | NodeKind::CeConnectorEdge(_) => {
+            found.extend(ce_connector::reachable(world, grid, cell, info.kind));
         }
         NodeKind::CableDevice | NodeKind::CableTerminal => {
             if info.kind == NodeKind::CableTerminal {
@@ -456,7 +474,7 @@ pub fn rebuild(world: &mut World) {
                 .iter()
                 .filter_map(move |(name, node)| Some((entity, name.clone(), node_info(node)?)))
         })
-        .filter(|(_, _, info)| info.enabled)
+        .filter(|(entity, name, info)| info.enabled && ce_connector::enabled(world, *entity, name, info.kind))
         .collect();
     nodes.sort_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
     let index: HashMap<NodeRef, usize> = nodes
@@ -540,6 +558,8 @@ pub fn install(world: &mut World, side: Side) {
     world.subscribe::<NodeContainer, EntityTerminating>(|world, _, _| mark_dirty(world));
     world.add_game_systems(Update, update_system);
 }
+
+mod ce_connector;
 
 #[cfg(test)]
 mod tests;
