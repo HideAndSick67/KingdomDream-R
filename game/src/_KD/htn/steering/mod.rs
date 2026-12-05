@@ -48,6 +48,15 @@ fn npc(world: &World, actor: Entity) -> bool {
         && world.get::<InContainer>(actor).is_none()
 }
 
+pub(super) fn moving_to(world: &World, actor: Entity, goal: MapCoordinates, tolerance: f32) -> bool {
+    world.get::<Steering>(actor).is_some_and(|order| {
+        order.status == Status::Moving && order.origin.map == goal.map && order.origin.z == goal.z
+            && world.world_transform(order.grid).is_some_and(|frame| {
+                frame.to_world(order.local_goal).distance(goal.position) <= tolerance
+            })
+    })
+}
+
 pub fn status(world: &World, actor: Entity) -> Option<Status> {
     world.get::<Steering>(actor).map(|state| state.status)
 }

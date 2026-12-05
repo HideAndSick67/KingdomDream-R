@@ -9,7 +9,7 @@ use bevy_ecs::{entity::Entity, world::World};
 use crate::entity_effects::{tag, text};
 use crate::htn::{PlanningHost, Primitive};
 
-use super::{Blackboard, End, OperatorHost, State, Value, move_to, utility::{self, Candidates}};
+use super::{Blackboard, End, OperatorHost, State, Value, melee, move_to, utility::{self, Candidates}};
 
 pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates);
 
@@ -33,6 +33,7 @@ impl PlanningHost for Planner<'_> {
         match tag(&primitive.operator) {
             "MoveToOperator" => move_to::plan(self.0, self.1, primitive, board),
             "UtilityOperator" => utility::plan(self.0, self.2, self.1, primitive, board),
+            "MeleeOperator" => melee::plan(self.0, primitive, board),
             "WaitOperator" if text(&primitive.operator, "key").is_some() => Some(board.clone()),
             "NoOperator" => Some(board.clone()),
             _ => None,
@@ -75,6 +76,7 @@ impl OperatorHost for WorldHost<'_> {
     fn startup(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard) -> bool {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).startup(actor, op, board),
+            "MeleeOperator" => melee::startup(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
             "NoOperator" | "UtilityOperator" => true,
             _ => false,
@@ -84,6 +86,7 @@ impl OperatorHost for WorldHost<'_> {
     fn update(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard, dt: f32) -> State {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).update(actor, op, board, dt),
+            "MeleeOperator" => melee::update_step(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
             "NoOperator" | "UtilityOperator" => State::Finished,
             _ => State::Failed,
@@ -93,6 +96,7 @@ impl OperatorHost for WorldHost<'_> {
     fn task_shutdown(&mut self, actor: Entity, op: &Primitive, board: &mut Blackboard, end: End) {
         match tag(&op.operator) {
             "MoveToOperator" => move_to::Host(&mut *self.0).task_shutdown(actor, op, board, end),
+            "MeleeOperator" => melee::shutdown(self.0, actor, op, board),
             "WaitOperator" if end != End::Replaced => {
                 if let Some(key) = text(&op.operator, "key") {
                     board.values.remove(&key);

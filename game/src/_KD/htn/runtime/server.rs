@@ -16,7 +16,7 @@ use bevy_ecs::{
 use crate::htn::{Graph, Htn, plan, steering};
 use crate::mobs::{MobState, MobStateComponent};
 
-use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}, utility::Candidates};
+use super::{Blackboard, End, Run, Value, dispatch::{Planner, WorldHost}, utility::Candidates, melee};
 
 const PLANS_PER_FRAME: usize = 2;
 const MIN_COOLDOWN: f32 = 0.05;
@@ -163,5 +163,5 @@ pub(in crate::htn) fn install(world: &mut World) {
             agent.stop(world, End::Failed);
         }
     });
-    world.add_game_systems(Update, update.before(steering::update));
+    world.add_game_systems(Update, (update, melee::tick).chain().before(steering::update));
 }
