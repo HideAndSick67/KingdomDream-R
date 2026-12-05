@@ -10,6 +10,7 @@ mod idle;
 mod melee;
 pub mod move_to;
 mod server;
+mod spin;
 mod utility;
 
 pub use server::{blackboard, bind_value};

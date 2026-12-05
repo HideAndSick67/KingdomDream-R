@@ -1,6 +1,6 @@
 //! Content.Server/NPC/HTN/PrimitiveTasks/Operators/{PickAccessibleOperator,RandomOperator}.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4. Поддерживает обход IdleCompound;
-//! нет пока IdleSpinCompound (операторы поворота), флагов навмеша и маршрутов между этажами.
+//! нет пока флагов навмеша и маршрутов между этажами.
 
 use astrocore_ecs::GameRng;
 use bevy_ecs::{entity::Entity, world::World};

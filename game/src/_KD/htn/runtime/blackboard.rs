@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 
 use astrocore_data::DataNode;
 use astrocore_map::{EntityCoordinates, MapCoordinates};
+use astrocore_math::Angle;
 use bevy_ecs::entity::Entity;
 
 use crate::htn::nav::Route;
@@ -23,6 +24,7 @@ pub enum Value {
     ParentCoordinates(EntityCoordinates),
     Coordinates(MapCoordinates),
     Range(f32),
+    Rotation(Angle),
     Route(PreparedRoute),
 }
 

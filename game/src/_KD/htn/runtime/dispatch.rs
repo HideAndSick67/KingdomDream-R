@@ -10,7 +10,7 @@ use bevy_ecs::{entity::Entity, world::World};
 use crate::entity_effects::{tag, text};
 use crate::htn::{PlanningHost, Primitive, steering::juke};
 
-use super::{Blackboard, End, OperatorHost, State, Value, escape, idle, melee, move_to, utility::{self, Candidates}};
+use super::{Blackboard, End, OperatorHost, State, Value, escape, idle, melee, move_to, spin, utility::{self, Candidates}};
 
 pub(super) struct Planner<'w>(pub &'w World, pub Entity, pub &'w Candidates, pub GameRng);
 
@@ -41,6 +41,8 @@ impl PlanningHost for Planner<'_> {
             "JukeOperator" if juke::config(&primitive.operator).is_some() => Some(board.clone()),
             "PickAccessibleOperator" => idle::pick(self.0, self.1, primitive, board, &mut self.3),
             "RandomOperator" => idle::random(primitive, board, &mut self.3),
+            "PickRandomRotationOperator" => Some(spin::pick(primitive, board, &mut self.3)),
+            "RotateToTargetOperator" if spin::can_plan(primitive, board) => Some(board.clone()),
             "NoOperator" => Some(board.clone()),
             _ => None,
         }
@@ -87,7 +89,8 @@ impl OperatorHost for WorldHost<'_> {
                 escape::startup(self.0, actor, op, board),
             "WaitOperator" => text(&op.operator, "key").is_some(),
             "JukeOperator" => juke::start(self.0, actor, &op.operator),
-            "NoOperator" | "UtilityOperator" | "PickAccessibleOperator" | "RandomOperator" => true,
+            "NoOperator" | "UtilityOperator" | "PickAccessibleOperator" | "RandomOperator"
+                | "PickRandomRotationOperator" | "RotateToTargetOperator" => true,
             _ => false,
         }
     }
@@ -99,7 +102,9 @@ impl OperatorHost for WorldHost<'_> {
             "EscapeOperator" => escape::update(self.0, actor, op, board),
             "UnbuckleOperator" | "UnPullOperator" | "ContainerOperator" => State::Finished,
             "WaitOperator" => text(&op.operator, "key").map_or(State::Failed, |key| wait(board, key, dt)),
-            "JukeOperator" | "NoOperator" | "UtilityOperator" | "PickAccessibleOperator" | "RandomOperator" => State::Finished,
+            "RotateToTargetOperator" => spin::update(self.0, actor, op, board, dt),
+            "JukeOperator" | "NoOperator" | "UtilityOperator" | "PickAccessibleOperator"
+                | "RandomOperator" | "PickRandomRotationOperator" => State::Finished,
             _ => State::Failed,
         }
     }
@@ -110,6 +115,7 @@ impl OperatorHost for WorldHost<'_> {
             "MeleeOperator" => melee::shutdown(self.0, actor, op, board),
             "EscapeOperator" => escape::shutdown(self.0, actor, op, board),
             "JukeOperator" => juke::shutdown(self.0, actor, &op.operator, false),
+            "RotateToTargetOperator" => spin::shutdown(op, board),
             "WaitOperator" if end != End::Replaced => {
                 if let Some(key) = text(&op.operator, "key") {
                     board.values.remove(&key);
