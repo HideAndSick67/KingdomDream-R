@@ -33,6 +33,15 @@
         - MobMask
         layer:
         - MobLayer
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          MeatBulletImpact
+    soundTypes:
+      Heat:
+        collection:
+          MeatLaserImpact
   - type: Reactive
     groups:
       Flammable: [ Touch ]
@@ -58,6 +67,7 @@
     - Adrenaline
   - type: Hands
   - type: Inventory
+  - type: Cuffable
   - type: KDJumpAnimation
   - type: Buckle
   - type: CombatMode
