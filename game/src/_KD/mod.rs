@@ -34,6 +34,7 @@ mod jump_emotes;
 mod periodic_ignite;
 mod damage_status;
 mod stamina_effects;
+mod entity_effects;
 mod legacy_hunger;
 mod legacy_thirst;
 mod slow_on_damage;
@@ -84,6 +85,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     energy_alert::install(world, side);
     high_speed_impact::install(world, side);
     if side.is_server() {
+        entity_effects::install(world);
         mana_change::install(world);
     }
     impact_solution::install(world, side);
