@@ -194,15 +194,19 @@ fn update(world: &mut World) {
     }
 }
 
-fn on_ingested(world: &mut World, food: Entity, event: &mut Ingested) {
-    let Some(amount) = world.get::<LegacyThirst>(food).map(|s| s.thirst).filter(|v| *v > 0.0) else { return; };
-    let Some(name) = world.get::<Edible>(food).map(|e| e.solution.clone()) else { return; };
-    let Some(solution) = solution_container::try_get_solution(world, food, &name) else { return; };
-    let Some(remaining) = solution_container::solution(world, solution).map(|s| s.volume.float()) else { return; };
+pub(super) fn ingested_fraction(world: &mut World, food: Entity, event: &Ingested) -> Option<f32> {
+    let name = world.get::<Edible>(food)?.solution.clone();
+    let solution = solution_container::try_get_solution(world, food, &name)?;
+    let remaining = solution_container::solution(world, solution)?.volume.float();
     let split = event.split.volume.float();
     let total = remaining + split;
-    if total > 0.0 {
-        adjust(world, event.target, amount * split / total);
+    (total > 0.0).then(|| split / total)
+}
+
+fn on_ingested(world: &mut World, food: Entity, event: &mut Ingested) {
+    let Some(amount) = world.get::<LegacyThirst>(food).map(|s| s.thirst).filter(|v| *v > 0.0) else { return; };
+    if let Some(fraction) = ingested_fraction(world, food, event) {
+        adjust(world, event.target, amount * fraction);
     }
 }
 
