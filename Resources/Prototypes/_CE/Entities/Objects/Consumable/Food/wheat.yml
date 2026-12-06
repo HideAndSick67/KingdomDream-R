@@ -1,0 +1,56 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Objects/Consumable/Food/produce.yml
+# Hunger оригинала подключён к KDLegacyHunger; CEFoodTag сохранён для переноса кухни.
+
+- type: entity
+  id: CEWheat
+  parent: FoodInjectableBase
+  name: wheat bushel
+  description: You have the choice of either planting the grains again or grinding them into flour.
+  categories: [ ForkFiltered ]
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/wheat.rsi
+    layers:
+      - state: base1
+        map: ["random"]
+  - type: RandomSprite
+    available:
+    - random:
+        base1: ""
+        base2: ""
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Flour
+          Quantity: 5
+  - type: SliceableFood
+    count: 2
+    sliceTime: 1.5
+    slice: CESeedWheat
+  - type: StaticPrice
+    price: 1
+  - type: CEFoodTag
+    tags:
+    - CEWheat
+  - type: KDLegacyHunger
+    hunger: 5
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Flour
+        Quantity: 3
+  - type: Tag
+    tags:
+    - CP14FitInMortar
+    - CP14AlchemicalHerbals
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1
+      Life: 1
+      Earth: 2
+  # KD edit end

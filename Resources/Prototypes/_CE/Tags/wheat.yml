@@ -1,0 +1,5 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Tags/food_tags.yml
+
+- type: CEFoodTag
+  id: CEWheat
+  name: ce-cooking-tag-wheat
