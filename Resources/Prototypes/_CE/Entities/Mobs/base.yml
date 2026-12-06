@@ -1,6 +1,7 @@
 # Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/base.yml
 # Damageable.damageContainer из оригинала читается в Astrocore через Injurable.
-# Нет пока: осмотр здоровья и пороги разрушения с неперенесёнными Gib/BurnBody.
+# Нет пока: отдельная панель ран КД и пороги разрушения с неперенесёнными Gib/BurnBody.
+# До переноса панели для этих существ доступна стандартная краткая сводка здоровья.
 
 - type: entity
   save: false
@@ -26,6 +27,15 @@
       - ActionCritFakeDeath
       - ActionCritLastWords
   - type: Deathgasp
+  - type: HealthExaminable
+    examinableTypes:
+    - Blunt
+    - Slash
+    - Piercing
+    - Heat
+    - Shock
+    - Cold
+    - Caustic
   - type: KDDamageOnHighSpeedImpact
     damage:
       types:
