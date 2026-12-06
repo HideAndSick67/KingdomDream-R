@@ -1,7 +1,6 @@
 # Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/base.yml
 # Damageable.damageContainer из оригинала читается в Astrocore через Injurable.
-# Нет пока: действия при критическом состоянии, предсмертное сообщение, осмотр
-# здоровья и пороги разрушения с неперенесёнными Gib/BurnBody.
+# Нет пока: осмотр здоровья и пороги разрушения с неперенесёнными Gib/BurnBody.
 
 - type: entity
   save: false
@@ -20,6 +19,13 @@
       0: Alive
       100: Critical
       200: Dead
+  - type: MobStateActions
+    actions:
+      Critical:
+      - ActionCritSuccumb
+      - ActionCritFakeDeath
+      - ActionCritLastWords
+  - type: Deathgasp
   - type: KDDamageOnHighSpeedImpact
     damage:
       types:

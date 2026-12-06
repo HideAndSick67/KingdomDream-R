@@ -77,6 +77,8 @@
   - type: StandingState
   - type: MindContainer
   - type: Puller
+  - type: Speech
+    speechSounds: Alto
   - type: Tag
     tags:
     - FootstepSound
