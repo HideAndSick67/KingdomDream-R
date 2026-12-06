@@ -94,6 +94,9 @@
     - Illusion
     - Metamagic
     - Education
+  - type: NpcFactionMember
+    factions:
+    - CEImperial
   - type: KDLegacyHunger
   - type: KDLegacyThirst
 
@@ -137,3 +140,17 @@
     sprite: _CE/Mobs/Effects/onfire.rsi
     normalState: Small_burning
     alternateState: Humanoid_burning
+
+# Слои и InitialBody подключает CEHumanBody; у манекена нет физиологии персонажа.
+- type: entity
+  save: false
+  id: CEBaseSpeciesDummy
+  abstract: true
+  components:
+  - type: Hands
+  - type: Inventory
+    templateId: CEHuman
+  - type: Icon
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: full
+  - type: Appearance

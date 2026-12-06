@@ -1,0 +1,6 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/Player/human.yml
+# Прототип переносится отдельно от выбора вида при старте раунда.
+- type: entity
+  save: false
+  parent: CEBaseMobHuman
+  id: CEMobHuman

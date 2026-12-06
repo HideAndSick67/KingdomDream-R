@@ -1,0 +1,13 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Species/human.yml
+# В выбор раунда пока не включён: часть механик и женский набор ещё не перенесены.
+# Визуальные слои берутся из CEHumanBody, а не из speciesBaseSprites C#.
+- type: species
+  id: CEHuman
+  name: ce-species-name-human
+  roundStart: false
+  prototype: CEMobHuman
+  dollPrototype: CEMobHumanDummy
+  skinColoration: HumanToned
+  maleFirstNames: CE_Names_Human_Male_First
+  femaleFirstNames: CE_Names_Human_Female_First
+  lastNames: CE_Names_Human_Last
