@@ -97,6 +97,11 @@
   - type: NpcFactionMember
     factions:
     - CEImperial
+  - type: KDSlowOnDamage
+    speedModifierThresholds:
+      60: 0.7
+      70: 0.6
+      80: 0.5
   - type: KDLegacyHunger
   - type: KDLegacyThirst
 
