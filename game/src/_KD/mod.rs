@@ -14,6 +14,7 @@ mod split_log;
 mod shearing;
 pub(crate) mod player_placed_tiles;
 mod skill_tome;
+mod surgical_thread;
 mod held_regeneration;
 mod enchantments;
 mod magic_essence;
@@ -72,6 +73,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     sprite_movement::install(world, side);
     crate::htn::install(world, side);
     crate::wounds::install(world, side);
+    surgical_thread::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
     aperture_ambience::install(world, side);
