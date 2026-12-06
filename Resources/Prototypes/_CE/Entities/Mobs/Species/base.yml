@@ -76,6 +76,7 @@
         Blunt: 3
   - type: StandingState
   - type: MindContainer
+  - type: CEHugInteraction
   - type: Puller
   - type: Speech
     speechSounds: Alto

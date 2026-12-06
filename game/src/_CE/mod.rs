@@ -5,6 +5,7 @@ pub(crate) mod auto_tile_placement;
 pub(crate) mod conveyor;
 pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
+pub(crate) mod hug_interaction;
 pub(crate) mod currency;
 pub(crate) mod salary;
 pub(crate) mod satiation;

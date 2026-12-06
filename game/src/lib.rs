@@ -655,6 +655,7 @@ pub fn install_content(world: &mut World, side: Side) {
     ce::day_cycle::install(world, side);
     ce::install_farming(world, side);
     ce::door_popup::install(world, side);
+    ce::hug_interaction::install(world, side);
     ce::currency::install(world, side);
     ce::salary::install(world, side);
     ce::satiation::install(world, side);
