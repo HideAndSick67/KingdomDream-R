@@ -1,4 +1,5 @@
 # Оригинальные записи KingdomDream
+# Урон от глубокой воды подключён как KDDamageContacts: Resources/Prototypes/_KD/Entities/Structures/Specific/floorWater.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 
 - type: entity
   parent: CP14FloorWaterOptimized
@@ -198,7 +199,7 @@
   - type: SpeedModifierContacts
     walkSpeedModifier: 0.2
     sprintSpeedModifier: 0.2
-  - type: DamageContacts
+  - type: KDDamageContacts
     damage:
       types:
         Asphyxiation: 2.5

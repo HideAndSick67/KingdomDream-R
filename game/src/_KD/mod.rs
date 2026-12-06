@@ -27,6 +27,7 @@ pub(crate) mod location_trigger;
 mod mode_solution;
 mod fermentation;
 mod water_stream;
+mod damage_contacts;
 pub(crate) mod compass;
 mod rope_stake;
 mod firepit;
@@ -73,6 +74,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     mode_solution::install(world, side);
     fermentation::install(world, side);
     water_stream::install(world, side);
+    damage_contacts::install(world, side);
     compass::install(world, side);
     rope_stake::install(world, side);
     firepit::install(world, side);
