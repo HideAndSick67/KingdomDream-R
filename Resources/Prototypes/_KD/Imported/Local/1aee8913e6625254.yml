@@ -1,4 +1,5 @@
 # Оригинал: Resources/Prototypes/_KD/Entities/Structures/Specific/floorWater.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
+# Нативные компоненты: Solution с id pool; KDLegacyThirst только у питьевых вариантов.
 # Урон от глубокой воды подключён как KDDamageContacts: Resources/Prototypes/_KD/Entities/Structures/Specific/floorWater.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 
 - type: entity
@@ -10,13 +11,13 @@
     solution: pool
   - type: PlacementReplacement
     key: walls
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
-        reagents:
-        - ReagentId: DirtyWater
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999 #.inf seems to break the whole yaml file, but would definitely be preferable.
+      reagents:
+      - ReagentId: DirtyWater
+        Quantity: 9999999
   - type: SolutionRegeneration
     solution: pool
     generated:
@@ -26,7 +27,7 @@
   - type: Edible
     solution: pool
     edible: Drink
-  - type: Thirst
+  - type: KDLegacyThirst
     thirst: 30
 
 - type: entity
@@ -40,13 +41,13 @@
     solution: pool
   - type: PlacementReplacement
     key: walls
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999
-        reagents:
-        - ReagentId: Water
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999
+      reagents:
+      - ReagentId: Water
+        Quantity: 9999999
   - type: SolutionRegeneration
     solution: pool
     generated:
@@ -56,7 +57,7 @@
   - type: Edible
     solution: pool
     edible: Drink
-  - type: Thirst
+  - type: KDLegacyThirst
     thirst: 30
   - type: Sprite
     color: "#d4f1ff"
@@ -152,13 +153,13 @@
         - HighImpassable
         density: 1000
         hard: false
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999
-        reagents:
-        - ReagentId: DirtyWater
-          Quantity: 9999999
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999
+      reagents:
+      - ReagentId: DirtyWater
+        Quantity: 9999999
   - type: SolutionRegeneration
     solution: tank
     generated:
