@@ -1,0 +1,43 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Objects/Consumable/Food/produce.yml
+# temperature — имя поля Astrocore. Нет пока: InternalTemperature (thickness 0.006, area 0.006).
+
+- type: entity
+  id: CEFoodChanterelle
+  parent: FoodInjectableBase
+  categories: [ ForkFiltered ]
+  name: chanterelle
+  description: A delicious mushroom.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/chanterelle.rsi
+    layers:
+      - state: base1
+        map: [ "random" ]
+  - type: RandomSprite
+    available:
+      - random:
+          base1: ""
+          base2: ""
+          base3: ""
+          base4: ""
+          base5: ""
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 11
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3.47
+  - type: CESeed
+    plantProto: CEPlantChanterelle
+  - type: Temperature
+    temperature: 290
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1
+      Life: 1
+      Earth: 2
+  # KD edit end
