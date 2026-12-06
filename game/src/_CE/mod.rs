@@ -7,6 +7,7 @@ pub(crate) mod day_cycle;
 pub(crate) mod door_popup;
 pub(crate) mod currency;
 pub(crate) mod salary;
+pub(crate) mod satiation;
 pub(crate) mod slicing;
 pub(crate) mod iron_gate_repair;
 pub(crate) mod drill;
