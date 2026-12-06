@@ -4,6 +4,7 @@ pub(crate) mod levels;
 mod levels_plan;
 pub(crate) mod resource_paths;
 mod expendable_light;
+pub(crate) mod eye_injury;
 mod far_sound;
 mod floor_hatch;
 mod ground_despawn;
@@ -73,6 +74,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     sprite_movement::install(world, side);
     crate::htn::install(world, side);
     crate::wounds::install(world, side);
+    eye_injury::install(world, side);
     surgical_thread::install(world, side);
     aperture_audio::install(world, side);
     aperture_speech::install(world, side);
