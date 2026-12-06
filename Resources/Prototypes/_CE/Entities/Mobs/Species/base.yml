@@ -1,0 +1,139 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/Species/base.yml
+# Перенесены поля и компоненты, уже поддержанные нативно. Слои спрайта
+# тела находятся в CEHumanBody, а Hunger/Thirst подключены как KDLegacy*.
+# Нет пока: магического и полиморфного родителей, KD температурного переопределения,
+# родных HUD/голоса/боли/амбиций, ряда взаимодействий, части визуализаторов и важной
+# логики разрушения. heatEnergyPerStack не поддержан Flammable; Heat 0.5 сохранён.
+# CEBaseSpeciesDummy будет подключён отдельно; это не игровой персонаж.
+
+- type: entity
+  save: false
+  parent:
+  - BaseMob
+  - MobCombat
+  - CEMobDamageable
+  - CEMobTemperature
+  id: CEBaseMobSpecies
+  categories: [ ForkFiltered ]
+  abstract: true
+  components:
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: Fixtures
+    fixtures: # TODO: This needs a second fixture just for mob collisions.
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 185
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+      Acidic: [Touch, Ingestion]
+  - type: Flammable
+    fireSpread: true
+    canResistFire: true
+    damage:
+      types:
+        Heat: 0.5  # vanilla 1.5, reduced 3x
+  - type: StatusEffects
+    allowed:
+    - Electrocution
+    - RatvarianLanguage
+    - PressureImmunity
+    - Muted
+    - TemporaryBlindness
+    - Pacified
+    - StaminaModifier
+    - Flashed
+    - RadiationProtection
+    - Adrenaline
+  - type: Hands
+  - type: Inventory
+  - type: KDJumpAnimation
+  - type: Buckle
+  - type: CombatMode
+    canDisarm: true
+  - type: Targeting
+  - type: KDWounds
+  - type: KDEyes
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 1.3
+    damage:
+      types:
+        Blunt: 3
+  - type: StandingState
+  - type: MindContainer
+  - type: Puller
+  - type: Tag
+    tags:
+    - FootstepSound
+  - type: CESkillStorage
+    skillPoints:
+      Memory:
+        max: 5
+      Athletic:
+        max: 4
+    availableSkillTrees:
+    - Athletic
+    - Craftsmanship
+    - Electromancy
+    - Healing
+    - Hydrosophistry
+    - Illusion
+    - Metamagic
+    - Education
+  - type: KDLegacyHunger
+  - type: KDLegacyThirst
+
+- type: entity
+  parent:
+  - MobBloodstream
+  - MobFlammable
+  - CEBaseMobSpecies
+  - CEMobRespirator
+  id: CEBaseMobSpeciesOrganic
+  save: false
+  abstract: true
+  components:
+  - type: StatusEffects
+    allowed:
+    - Stun
+    - KnockedDown
+    - SlowedDown
+    - Stutter
+    - SeeingRainbows
+    - Electrocution
+    - ForcedSleep
+    - TemporaryBlindness
+    - Drunk
+    - SlurredSpeech
+    - RatvarianLanguage
+    - PressureImmunity
+    - Muted
+    - Pacified
+    - StaminaModifier
+    - Flashed
+    - RadiationProtection
+    - Drowsiness
+    - Adrenaline
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: CEBlood
+        Quantity: 600
+  - type: FireVisuals
+    sprite: _CE/Mobs/Effects/onfire.rsi
+    normalState: Small_burning
+    alternateState: Humanoid_burning
