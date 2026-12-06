@@ -4,6 +4,7 @@ pub(crate) mod levels;
 mod levels_plan;
 pub(crate) mod resource_paths;
 mod expendable_light;
+mod extinguish_on_interact;
 pub(crate) mod eye_injury;
 pub(crate) mod viewcone;
 mod far_sound;
@@ -52,6 +53,7 @@ pub(crate) mod weather;
 
 pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     expendable_light::install(world, side);
+    extinguish_on_interact::install(world, side);
     far_sound::install(world, side);
     floor_hatch::install(world, side);
     ground_despawn::install(world, side);

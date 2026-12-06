@@ -1,4 +1,6 @@
 # Оригинальные записи KingdomDream
+# CETorch: Resources/Prototypes/_CE/Entities/Objects/Tools/torch.yml @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4
+# Тушение подключено изолированным KDExtinguishOnInteract.
 
 - type: entity
   id: CETorch
@@ -43,7 +45,7 @@
       types:
         Blunt: 4
   - type: UseDelay
-  - type: ExtinguishOnInteract
+  - type: KDExtinguishOnInteract
     extinguishAttemptSound:
       path: /Audio/Items/candle_blowing.ogg
       params:
