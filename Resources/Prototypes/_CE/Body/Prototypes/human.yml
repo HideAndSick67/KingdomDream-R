@@ -1,0 +1,83 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Body/Prototypes/human.yml
+# Порядок слоёв: Resources/Prototypes/_CE/Entities/Mobs/Species/base.yml той же ревизии.
+# Адаптация CEHuman под InitialBody движка. Это основа тела, не игровой персонаж.
+# InitialBody сохраняет связи исходной анатомии в данных, но текущий Astrocore
+# размещает органы в плоском контейнере; отделение по цепочке ещё не поддержано.
+
+- type: entity
+  id: CEHumanBody
+  abstract: true
+  save: false
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+    - map: [ "enum.HumanoidVisualLayers.Belly" ]
+      visible: false
+    - map: [ "enum.HumanoidVisualLayers.Breast" ]
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.RArm" ]
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+    - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "crause" ]
+    - map: [ "pants" ]
+    - map: [ "shoes" ]
+    - map: [ "shirt" ]
+    - map: [ "enum.HumanoidVisualLayers.LHand" ]
+    - map: [ "enum.HumanoidVisualLayers.RHand" ]
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "cloak" ]
+    - map: [ "belt" ]
+    - map: [ "belt2" ]
+    - map: [ "neck" ]
+    - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
+    - map: [ "eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+    - map: ["enum.HumanoidVisualLayers.Handcuffs"]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+  - type: Body
+  - type: VisualBody
+  - type: InitialBody
+    organs:
+      Torso: CETorsoHuman
+      Head: CEHeadHuman
+      ArmRight: CERightArmHuman
+      ArmLeft: CELeftArmHuman
+      HandRight: CERightHandHuman
+      HandLeft: CELeftHandHuman
+      LegRight: CERightLegHuman
+      LegLeft: CELeftLegHuman
+      FootRight: CERightFootHuman
+      FootLeft: CELeftFootHuman
+      Brain: OrganHumanBrain
+      Eyes: CEOrganHumanEyes
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+    relationships:
+      Torso: [Head, ArmRight, ArmLeft, LegRight, LegLeft, Heart, Lungs, Stomach, Liver, Kidneys]
+      Head: [Brain, Eyes]
+      ArmRight: [HandRight]
+      ArmLeft: [HandLeft]
+      LegRight: [FootRight]
+      LegLeft: [FootLeft]

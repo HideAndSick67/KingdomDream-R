@@ -1,0 +1,155 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Body/Parts/human.yml
+# В Astrocore внешние части реализованы как Organ и VisualOrgan.
+# Нет пока: оригинальное дробление отделённых частей и отдельный женский набор.
+
+- type: entity
+  id: CETorsoHuman
+  parent: [OrganBaseTorso, OrganHumanExternal]
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: torso
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Chest
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: torso
+
+- type: entity
+  id: CEHeadHuman
+  parent: [OrganBaseHead, OrganHumanExternal]
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: head
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Head
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: head
+
+- type: entity
+  id: CERightArmHuman
+  parent: OrganHumanArmRight
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: r_arm
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RArm
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: r_arm
+
+- type: entity
+  id: CELeftArmHuman
+  parent: OrganHumanArmLeft
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: l_arm
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LArm
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: l_arm
+
+- type: entity
+  id: CERightHandHuman
+  parent: OrganHumanHandRight
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: r_hand
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RHand
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: r_hand
+
+- type: entity
+  id: CELeftHandHuman
+  parent: OrganHumanHandLeft
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: l_hand
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LHand
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: l_hand
+
+- type: entity
+  id: CERightLegHuman
+  parent: OrganHumanLegRight
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: r_leg
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RLeg
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: r_leg
+
+- type: entity
+  id: CELeftLegHuman
+  parent: OrganHumanLegLeft
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: l_leg
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LLeg
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: l_leg
+
+- type: entity
+  id: CERightFootHuman
+  parent: OrganHumanFootRight
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: r_foot
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.RFoot
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: r_foot
+
+- type: entity
+  id: CELeftFootHuman
+  parent: OrganHumanFootLeft
+  categories: [ ForkFiltered ]
+  components:
+  - type: Sprite
+    sprite: _CE/Mobs/Species/Human/parts.rsi
+    state: l_foot
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.LFoot
+    data:
+      sprite: _CE/Mobs/Species/Human/parts.rsi
+      state: l_foot
+
+# Слой глаз взят из Resources/Prototypes/_CE/Species/human.yml той же ревизии.
+- type: entity
+  id: CEOrganHumanEyes
+  parent: OrganHumanEyes
+  categories: [ ForkFiltered ]
+  components:
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Eyes
+    data:
+      sprite: _CE/Mobs/Customization/eyes.rsi
+      state: eyes
