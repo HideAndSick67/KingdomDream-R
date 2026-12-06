@@ -1,0 +1,20 @@
+# KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4; Resources/Prototypes/_KD/Reagents/KDRegrowReagent.yml
+# Regrow potion: steeping two potent healing effects in water makes a draught that regrows
+# severed limbs ("Deadpool" style), restores blinded eyes and closes open wounds.
+- type: reagent
+  id: KDRegrowReagent
+  name: kd-reagent-name-regrow
+  desc: kd-reagent-desc-regrow
+  group: CP14HealingEffect
+  flavor: CP14Metallic
+  color: "#4d7a3d"
+  physicalDesc: cp14-reagent-physical-desc-viscous
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.05
+      effects:
+      - !type:KDRegrowWounds
+        amount: 0.5
+      - !type:KDHealEyes
+        amount: 6.0
+  pricePerUnit: 12.0
