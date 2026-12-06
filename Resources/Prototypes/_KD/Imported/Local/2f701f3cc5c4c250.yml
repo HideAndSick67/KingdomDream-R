@@ -1,20 +1,3 @@
-# Черновой импорт KingdomDream. CEMobDamageable, CEMobRespirator и CEMobTemperature перенесены
-# в Resources/Prototypes/_CE/Entities/Mobs/base.yml. Оставлена ещё не адаптированная магическая база.
-
-- type: entity
-  id: CEMobMagical
-  abstract: true
-  categories: [ ForkFiltered ]
-  components:
-  - type: Battery
-    maxCharge: 100
-    startingCharge: 100
-  - type: RadiationReceiver
-  - type: CEEnergyRadiationRegeneration
-  - type: CEEnergyOverchargeDamage
-  - type: CEEnergyDeficitDamage
-  # KD EDIT START
-  - type: KDEnergyAlert
-  - type: BatterySelfRecharger
-    autoRechargeRate: 0.08
-  # KD EDIT END
+# Черновые прототипы физиологии перенесены в Resources/Prototypes/_CE/Entities/Mobs/base.yml.
+# Исходные записи доступны в истории Git.
+[]

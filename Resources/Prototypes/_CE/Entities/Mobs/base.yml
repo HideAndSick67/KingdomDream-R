@@ -67,3 +67,21 @@
       283: 0.9
       273: 0.75
       263: 0.5
+
+# CEMobMagical: заряд, самовосстановление и реакции на выход за пределы запаса.
+- type: entity
+  id: CEMobMagical
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: Battery
+    maxCharge: 100
+    startingCharge: 100
+  - type: RadiationReceiver
+  - type: CEEnergyRadiationRegeneration
+  - type: CEEnergyOverchargeDamage
+  - type: CEEnergyDeficitDamage
+
+  # KDEnergyAlert не подключён без исходного набора иконок.
+  - type: BatterySelfRecharger
+    autoRechargeRate: 0.08

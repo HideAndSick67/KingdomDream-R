@@ -1,7 +1,7 @@
 # Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/Species/base.yml
 # Перенесены поля и компоненты, уже поддержанные нативно. Слои спрайта
 # тела находятся в CEHumanBody, а Hunger/Thirst подключены как KDLegacy*.
-# Нет пока: магического и полиморфного родителей, KD температурного переопределения,
+# Нет пока: полиморфного родителя, KD температурного переопределения,
 # родных HUD/голоса/боли/амбиций, ряда взаимодействий, части визуализаторов и важной
 # логики разрушения. heatEnergyPerStack не поддержан Flammable; Heat 0.5 сохранён.
 # CEBaseSpeciesDummy будет подключён отдельно; это не игровой персонаж.
@@ -12,6 +12,7 @@
   - BaseMob
   - MobCombat
   - CEMobDamageable
+  - CEMobMagical
   - CEMobTemperature
   id: CEBaseMobSpecies
   categories: [ ForkFiltered ]

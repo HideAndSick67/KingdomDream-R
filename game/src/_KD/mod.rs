@@ -37,6 +37,7 @@ mod stamina_effects;
 mod legacy_hunger;
 mod legacy_thirst;
 mod slow_on_damage;
+mod energy_alert;
 mod impact_solution;
 mod sprite_movement;
 
@@ -78,6 +79,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     legacy_hunger::install(world, side);
     legacy_thirst::install(world, side);
     slow_on_damage::install(world, side);
+    energy_alert::install(world, side);
     impact_solution::install(world, side);
     sprite_movement::install(world, side);
     crate::htn::install(world, side);
