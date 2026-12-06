@@ -2,7 +2,8 @@
 //! Content.Server/_CE/Satiation/CESatiationSystem.cs и Content.Shared/_CE/EntityEffects/Effects/CESatiateEntityEffectsSystem.cs,
 //! KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4.
 //! Голод/жажда по прототипу, спад раз в секунду, метаболический эффект и переключение пороговых состояний.
-//! Нет пока: оригинального набора CE-статусов и их индикаторов; эффекты применяются, если они определены в ресурсах.
+//! CE-статусы и индикаторы перенесены. В CEBaseMobSpecies референса этот компонент выключен;
+//! не заменяет отдельные Hunger и Thirst КД (Resources/Prototypes/_CE/Entities/Mobs/Species/base.yml).
 
 use std::{collections::BTreeMap, sync::Arc};
 
