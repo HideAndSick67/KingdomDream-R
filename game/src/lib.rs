@@ -804,6 +804,7 @@ pub fn install_content(world: &mut World, side: Side) {
     status_effect_kinds::install(world, side);
     light_fade::install(world, side);
     ce::speed_modify_status_effect::install(world, side);
+    ce::status_spell::install(world, side);
     movement_mod::install(world, side);
     stun::install(world, side);
     step_trigger::install(world, side);

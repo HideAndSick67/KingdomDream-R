@@ -502,15 +502,25 @@ impl ConditionKind for TagsCondition {
 #[derive(Debug)]
 struct HealthChange {
     damage: DamageSpecifier,
+    groups: BTreeMap<String, FixedPoint2>,
     ignore_resistances: bool,
 }
 
 impl EffectKind for HealthChange {
     fn apply(&self, world: &mut World, target: Entity, scale: f32, _: Option<Entity>) {
         if world.get::<Damageable>(target).is_some() {
+            let mut damage = self.damage.clone();
+            if !self.groups.is_empty() {
+                let catalog = crate::damage::catalog(world);
+                for (group, amount) in &self.groups {
+                    if let Some(types) = catalog.group(group).filter(|types| !types.is_empty()) {
+                        damage = &damage + &DamageSpecifier::from_group(types, *amount);
+                    }
+                }
+            }
             world.change_damage(
                 target,
-                &self.damage.scale(scale),
+                &damage.scale(scale),
                 self.ignore_resistances,
                 false,
                 None,
@@ -617,6 +627,7 @@ pub fn install(world: &mut World, side: Side) {
     world.register_effect("HealthChange", |node| {
         Some(Arc::new(HealthChange {
             damage: field(node, "damage")?,
+            groups: field(node.get("damage")?, "groups").unwrap_or_default(),
             ignore_resistances: crate::entity_effects::flag(node, "ignoreResistances")
                 .unwrap_or(true),
         }))

@@ -21,6 +21,7 @@ pub(crate) mod multi_handed_item;
 pub(crate) mod ore_vein;
 pub(crate) mod skill_points;
 pub(crate) mod speed_modify_status_effect;
+pub(crate) mod status_spell;
 pub(crate) mod thief;
 pub mod z_levels;
 pub(crate) mod z_mapping;
