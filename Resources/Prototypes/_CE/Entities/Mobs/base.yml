@@ -1,0 +1,69 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Mobs/base.yml
+# Damageable.damageContainer из оригинала читается в Astrocore через Injurable.
+# Нет пока: действия при критическом состоянии, предсмертное сообщение, осмотр
+# здоровья, урон от столкновений и пороги разрушения с неперенесёнными Gib/BurnBody.
+
+- type: entity
+  save: false
+  id: CEMobDamageable
+  categories: [ ForkFiltered ]
+  abstract: true
+  components:
+  - type: Damageable
+  - type: Injurable
+    damageContainer: CEBiological
+  - type: Stamina
+  - type: StunVisuals
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      200: Dead
+  - type: Pullable
+
+- type: entity
+  save: false
+  id: CEMobRespirator
+  abstract: true
+  components:
+  - type: Respirator
+    damage:
+      types:
+        Asphyxiation: 2
+    damageRecovery:
+      types:
+        Asphyxiation: -1.0
+
+# currentTemperature оригинала называется temperature в Astrocore.
+- type: entity
+  id: CEMobTemperature
+  abstract: true
+  categories: [ ForkFiltered ]
+  components:
+  - type: AtmosExposed
+  - type: ThermalRegulator
+    metabolismHeat: 800
+    radiatedHeat: 100
+    implicitHeatRegulation: 250
+    sweatHeatRegulation: 500
+    shiveringHeatRegulation: 500
+    normalBodyTemperature: 310.15
+    thermalRegulationTemperatureThreshold: 2
+  - type: Temperature
+    temperature: 310.15
+    specificHeat: 42
+  - type: TemperatureDamage
+    heatDamageThreshold: 325
+    coldDamageThreshold: 275
+    coldDamage:
+      types:
+        Cold: 1 #per second, scales with temperature & other constants
+    heatDamage:
+      types:
+        Heat: 1.5 #per second, scales with temperature & other constants
+  - type: TemperatureSpeed
+    thresholds:
+      283: 0.9
+      273: 0.75
+      263: 0.5
