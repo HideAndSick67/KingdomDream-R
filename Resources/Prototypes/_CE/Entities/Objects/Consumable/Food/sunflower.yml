@@ -1,0 +1,45 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Entities/Objects/Consumable/Food/produce.yml
+# temperature — имя поля Astrocore. Нет пока: InternalTemperature (thickness 0.006, area 0.006).
+
+- type: entity
+  id: CEFoodSunflowerHead
+  parent: FoodInjectableBase
+  categories: [ ForkFiltered ]
+  name: sunflower head
+  description: A cut flower from a cheerful, sun-loving plant. Inside are lots of delicious seeds.
+  components:
+  - type: Item
+    size: Tiny
+    shape:
+    - 0, 0, 0, 1
+  - type: Sprite
+    sprite: _CE/Objects/Consumable/Food/sunflower.rsi
+    layers:
+      - state: base1
+        map: [ "random" ]
+  - type: RandomSprite
+    available:
+      - random:
+          base1: ""
+          base2: ""
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+  - type: SliceableFood
+    count: 3
+    sliceTime: 3
+    slice: CESeedSunflower
+  - type: Temperature
+    temperature: 290
+  # KD edit start
+  - type: CP14MagicEssenceContainer
+    essences:
+      Cycle: 1
+      Life: 1
+      Earth: 2
+      Fire: 1
+  # KD edit end

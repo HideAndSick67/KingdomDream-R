@@ -1,0 +1,8 @@
+# Источник: HideAndSick67/KingdomDream @ bb84097c31a1bab3c6d1712fb9aab865ca1e56c4, Resources/Prototypes/_CE/Stacks/seeds.yml
+
+- type: stack
+  id: CESeedSunflower
+  name: ce-stack-sunflower-seeds
+  spawn: CESeedSunflower
+  icon: { sprite: _CE/Objects/Consumable/Food/sunflower.rsi, state: seeds }
+  maxCount: 30
