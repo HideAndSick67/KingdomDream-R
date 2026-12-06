@@ -38,6 +38,7 @@ mod legacy_hunger;
 mod legacy_thirst;
 mod slow_on_damage;
 mod energy_alert;
+mod high_speed_impact;
 mod mana_change;
 mod impact_solution;
 mod sprite_movement;
@@ -81,6 +82,7 @@ pub(crate) fn install(world: &mut bevy_ecs::world::World, side: crate::Side) {
     legacy_thirst::install(world, side);
     slow_on_damage::install(world, side);
     energy_alert::install(world, side);
+    high_speed_impact::install(world, side);
     if side.is_server() {
         mana_change::install(world);
     }
